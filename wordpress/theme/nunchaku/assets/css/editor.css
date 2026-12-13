@@ -1,0 +1,10 @@
+/* 編集画面の見た目を公開ページに近づける（最小限） */
+.editor-styles-wrapper { font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif; line-height: 1.9; color: #0a0a0a; }
+.editor-styles-wrapper h2 { font-size: 28px; font-weight: 800; line-height: 1.5; }
+.editor-styles-wrapper h3 { font-size: 21px; font-weight: 700; }
+.editor-styles-wrapper .nc-kicker { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #7d7d78; }
+.editor-styles-wrapper .nc-statement { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-size: 36px; line-height: 1.5; }
+.editor-styles-wrapper .nc-steps { counter-reset: s; list-style: none; padding: 0; }
+.editor-styles-wrapper .nc-steps li { counter-increment: s; margin-bottom: 1em; }
+.editor-styles-wrapper .nc-steps li::before { content: counter(s, decimal-leading-zero) ' '; font-weight: 800; }
+.editor-styles-wrapper .nc-row { border-top: 1px solid #ddd; padding: 12px 0; }

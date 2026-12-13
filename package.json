@@ -1,0 +1,14 @@
+{
+  "name": "nunchaku-commando-site",
+  "private": true,
+  "description": "ヌンチャクコマンドー公式サイト（WordPress テーマ・記事・運用スクリプト）",
+  "type": "module",
+  "scripts": {
+    "wp:local": "wp-playground-cli server --port 9400 --php 8.3 --wp latest --mount ./wordpress/theme/nunchaku:/wordpress/wp-content/themes/nunchaku --mount ./wordpress/local/tmp:/wordpress/local-tmp --blueprint ./wordpress/local/blueprint.json --login"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@wp-playground/cli": "^3.1.68",
+    "playwright-core": "^1.66.0"
+  }
+}

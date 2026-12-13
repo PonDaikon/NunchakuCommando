@@ -1,0 +1,6 @@
+node_modules/
+.env.local
+.env
+wordpress/local/tmp/
+wordpress/local/shots/
+*.zip

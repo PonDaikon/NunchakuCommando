@@ -1,0 +1,103 @@
+{
+  "catch": "To the fun no one has seen yet.",
+  "game": {
+    "title": "Hissatsuwaza Hatsudou!",
+    "excerpt": "A card game for 2–5 players: build your field from attributes and categories, and unleash your finishing move before anyone else. Free to play in your browser.",
+    "tagline": "Combine attributes and spells, and unleash your finishing move before anyone else.",
+    "playLabel": "Play free in your browser",
+    "buyLabel": "Buy the tabletop edition on BOOTH",
+    "price": "Free to play",
+    "players": "2–5 (digital: vs CPU and online)",
+    "time": "30–40 min",
+    "age": "10+",
+    "platform": "PC browser (recommended). Basic support for phones and tablets",
+    "credit": "Original game & production: Pondaikon (Nunchaku Commando)",
+    "leadTitle": "Fill your field.<br>Call it the moment the conditions are met.",
+    "lead": [
+      "Hissatsuwaza Hatsudou! is a card game where you lay item cards with attributes and categories on your field, meet the conditions of the skill cards hidden in front of you, and score points. Spell cards that interrupt other players turn every move into a battle of reads. The first player to reach 10 points wins.",
+      "The tabletop edition reached 108% of its crowdfunding goal in 2025. This browser version follows its rules faithfully — no download, no account, just play."
+    ],
+    "shots": ["The battle screen (PC). Your progress on each skill condition is shown beside your field.", "Activating a skill", "Spell check: interrupt, or let it pass?"],
+    "f1alt": "Skill card “Elemental Harmony”",
+    "f1title": "The way to win changes every round.",
+    "f1": [
+      "At the start of each round you receive three skill cards. Conditions vary — “3 or more cards of the same attribute”, “3 or more items + 3 or more spells” and more. The higher the score, the harder the condition. Which of your three you chase changes how you play the very same hand.",
+      "Five attributes — Fire, Water, Wind, Light and Dark — and three categories — Blade, Magic and Spirit. There are 28 different skills."
+    ],
+    "f2alt": "Spell card “Seal of Silence”",
+    "f2title": "Cut in on your opponent’s move.",
+    "f2": [
+      "Every time someone places or discards a card, a “spell check” follows. Claws of Plunder steals the item just played, Seal of Silence cancels a spell, and Element Hunt flips every card of a chosen attribute or category face down. Like calling a tile in mahjong, the game can turn even when it is not your turn.",
+      "There are 9 spells. Spells you cast stay on your field and count toward skills that need spells."
+    ],
+    "cardsTitle": "96 cards",
+    "cards": "34 item cards (17 kinds), 30 spell cards (9 kinds) and 32 skill cards (28 kinds). The digital edition uses the artwork and text of the tabletop cards as they are; the name and text of the selected card are shown in your language.",
+    "cardCaps": ["Element Burst (skill, 5 pts)", "Overcraft (skill, 5 pts)", "Aero Arcana (skill, 5 pts)", "Claws of Plunder (spell)", "Echoing Incantation (spell)", "Fire Spirit (Fire / Spirit)", "Scorchflash Claymore (Fire / Blade)", "Holy Feather (Light / Magic)"],
+    "stepsTitle": "A turn",
+    "steps": [
+      ["Draw", "Draw from the deck until you have 5 cards in hand."],
+      ["Swap (optional)", "Discard any cards you don’t need and draw the same number. Other players may cast spells on what you discard."],
+      ["Play a card", "Place one card from your hand on your field. Another spell check follows."],
+      ["Hissatsuwaza Hatsudou!", "If you meet the condition of one of your hidden skills, declare it and score. The round ends and the next begins. 10 points wins."]
+    ],
+    "modesTitle": "Alone, or with anyone in the world.",
+    "modes": [
+      ["vs CPU", "2–5 players, with Easy, Normal or Hard CPUs. Pick a time-limit preset and learn the rules at your own pace."],
+      ["Random Match", "Online, three players. One button finds opponents, and CPUs fill in when there aren’t enough people. No sign-in needed."],
+      ["Ranked Match", "Three humans, no CPUs. Climb from BRONZE to MASTER with your rating (RP). Requires Google sign-in."],
+      ["Private Match", "Everyone who enters the same passphrase joins a 2–5 player room. Empty seats can be filled with CPUs — great for friends or streaming."],
+      ["Spectate", "Up to 10 spectators per private room. Spectators only see public information — never hands or hidden skills."]
+    ],
+    "progTitle": "The more you play, the more you keep.",
+    "prog": [
+      ["Level & stats", "Matches earn experience and Crystals, and raise your player level. Check your win rate and how often you’ve used each skill on My Page."],
+      ["Achievements, titles & cosmetics", "Use the same skill 10 or 100 times to earn its title. Trade Crystals for icons, nameplates and other cosmetics."],
+      ["Rankings", "Ranked by level, wins, streaks, skills and spells used and more. Only your player name and numbers are shown, and you can opt out."]
+    ],
+    "progTag": "Saving your records requires Google sign-in",
+    "langs": "Switch languages at the top right of the title screen. Matchmaking is not split by language, so players of any language can share a room. Card images remain in Japanese; the selected card’s name and text appear in your language.",
+    "statement": "Every mode, <em>free to play</em>.",
+    "f2p": "vs CPU, online matches and every card — all free."
+  },
+  "pages": {
+    "home": "Home",
+    "news": "News",
+    "blog": "Blog",
+    "blogNote": "Articles are currently published in Japanese.",
+    "about": {
+      "title": "About Nunchaku Commando",
+      "desc": "Nunchaku Commando is a small studio making board games and digital games. Our flagship title is the 2–5 player card game Hissatsuwaza Hatsudou!.",
+      "intro": "Nunchaku Commando is a small studio making board games and digital games. We care about both: the time spent dealing cards around a table, and the ease of opening a browser to play someone anywhere in the world.",
+      "historyTitle": "Our story",
+      "history": [
+        ["Aug 2025", "The crowdfunding campaign for Hissatsuwaza Hatsudou! ended at ¥217,000 against a ¥200,000 goal (108%)."],
+        ["Aug 2025", "Announced our booth at Game Market 2025 Autumn."],
+        ["Oct 2025", "Launched our official website and blog."],
+        ["Dec 2026", "Released the digital edition (browser game) of Hissatsuwaza Hatsudou! as a beta, with vs CPU, online play and five languages. Moved the official site to nunchaku-commando.com."]
+      ],
+      "worksTitle": "Games",
+      "works": "<a href=\"{{link:game/hissatsuwaza-en}}\">Hissatsuwaza Hatsudou!</a> — a 2–5 player card game where you build your field from attributes and categories and unleash your finishing move before anyone else. The tabletop edition is on sale on BOOTH; the digital edition is free to play in your browser.",
+      "teamTitle": "Members",
+      "team": "Centered on Pondaikon, who designs and produces our games, we bring together ideas, photography and plenty of cheering. <a href=\"{{link:page/team-en}}\">Meet the team →</a>",
+      "opTitle": "Operator",
+      "op": "This site and the digital edition of Hissatsuwaza Hatsudou! are operated by Creative Kazoku (sole proprietorship). See the <a href=\"{{link:page/operator}}\">operator information</a> (Japanese)."
+    },
+    "team": {
+      "title": "Team",
+      "desc": "Members of Nunchaku Commando.",
+      "lead": "We bring what we’re good at, and make fun things together."
+    },
+    "contact": {
+      "title": "Contact",
+      "desc": "How to contact Nunchaku Commando (form, email, X).",
+      "intro": "For questions about our games, bug reports, press, events or collaborations, please reach us through any of the following.",
+      "formTitle": "Contact form",
+      "form": "We use Google Forms.",
+      "formButton": "Open the form",
+      "mailTitle": "Email",
+      "billingTitle": "Supporter membership and payments (digital edition)",
+      "billing": "Please contact the operator, Creative Kazoku, at <a href=\"mailto:info@creative-kazoku.jp\">info@creative-kazoku.jp</a>. For orders and shipping of the tabletop edition, please contact us via the <a href=\"https://booth.pm/ja/items/7626059\" target=\"_blank\" rel=\"noreferrer noopener\">BOOTH product page</a>.",
+      "note": "Depending on the inquiry, a reply may take some time or we may be unable to answer."
+    }
+  }
+}

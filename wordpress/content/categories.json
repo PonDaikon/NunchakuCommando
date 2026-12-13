@@ -1,0 +1,11 @@
+[
+  { "slug": "news", "name": "お知らせ", "description": "ヌンチャクコマンドーからのお知らせ。" },
+  { "slug": "update", "name": "アップデート情報", "description": "『必殺技発動！』デジタル版の更新内容。" },
+  { "slug": "guide", "name": "ゲーム攻略", "description": "勝つための考え方とカードの使いどころ。" },
+  { "slug": "beginner", "name": "初心者向けガイド", "description": "はじめて遊ぶ方のための遊び方。" },
+  { "slug": "devlog", "name": "開発日誌", "description": "制作の裏側。" },
+  { "slug": "cards", "name": "カード紹介", "description": "カードの効果と使いどころ。" },
+  { "slug": "boardgame-making", "name": "ボードゲーム制作", "description": "アナログゲームの制作記録。" },
+  { "slug": "event", "name": "イベント情報", "description": "出展・試遊会などのイベント。" },
+  { "slug": "archive-legacy", "name": "過去の記事", "description": "以前のサイトで公開していた、現在は提供していないサービスの記事（非公開）。" }
+]

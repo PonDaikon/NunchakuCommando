@@ -1,0 +1,13 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"features": { "networking": true },
+	"steps": [
+		{ "step": "defineWpConfigConsts", "consts": { "WP_ENVIRONMENT_TYPE": "local", "WPLANG": "ja" } },
+		{ "step": "setSiteLanguage", "language": "ja" },
+		{ "step": "setSiteOptions", "options": { "blogname": "ヌンチャクコマンドー", "blogdescription": "届け、まだ見ぬ『おもしろい』へ。", "timezone_string": "Asia/Tokyo", "date_format": "Y.m.d", "permalink_structure": "/%postname%/" } },
+		{ "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "polylang" }, "options": { "activate": true } },
+		{ "step": "activateTheme", "themeFolderName": "nunchaku" },
+		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; flush_rewrite_rules(); $u = get_user_by('login','admin'); list($pw) = WP_Application_Passwords::create_new_application_password($u->ID, array('name' => 'local-seed')); file_put_contents('/wordpress/local-tmp/app-password.txt', $pw);" }
+	]
+}
