@@ -28,10 +28,10 @@ WP_APP_PASSWORD=（ユーザー → プロフィール → アプリケーショ
 ## 4. 公開（切り替え）の手順と切り戻し
 前提: DNS は Cloudflare のまま。ゲーム（hissatsuwaza.nunchaku-commando.com）・Worker・D1・ログイン・Stripe には触れない。
 1. **バックアップ**: Cloudflare の DNS レコードを書き出す（DNS → Records → Export）。現在の静的サイトは Hissatsuwaza リポジトリの `apps/site` にある（Worker `nunchaku-commando-site`）。
-2. **Xserver**: サーバーパネル → ドメイン設定 → nunchaku-commando.com を追加（「無料独自SSLを利用する」は DNS 切り替え前なので後で）。→ WordPress簡単インストール（管理者のユーザー名・パスワードは原作者が入力）。
+2. **Xserver**: サーバーパネル → ドメイン設定 → nunchaku-commando.com を追加（✅ 2026-12-14・サーバーの IP 85.131.213.131）。**無料独自SSL は「他社ネームサーバーでのDNS認証」で切り替え前に取得済み**（✅ 2026-12-14・Let's Encrypt・apex と www・自動更新）。Cloudflare に TXT `_acme-challenge` と `_acme-challenge.www` を置いている（**更新の認証に使うので消さない**）。→ WordPress簡単インストール（管理者のユーザー名・パスワードは原作者が入力）。
 3. **事前確認**: ブラウザを `--host-resolver-rules="MAP nunchaku-commando.com <XserverのIP>"` で起動し、DNS を変えずに新サイトを確認（テーマのアップロード・Polylang の導入・`tools/wp.mjs languages` と `sync`）。ads.txt を Xserver の「ads.txt設定」で作る（内容は今のサイトと同じ1行）。
-4. **切り替え**: Hissatsuwaza の `apps/site/wrangler.jsonc` からカスタムドメインを外してデプロイ（Worker 自体は残す）→ Cloudflare DNS に apex の A レコード（XserverのIP・プロキシ ON）。SSL/TLS は「フル」。www は apex への転送。
-5. **確認**: トップ・作品ページ・/ads.txt・/robots.txt・/wp-sitemap.xml が 200。AdSense の ads.txt の状態。Xserver の無料独自SSLを有効化（必要なら一時的にプロキシを外す）。
+4. **切り替え**: Hissatsuwaza の `apps/site/wrangler.jsonc` からカスタムドメインを外してデプロイ（Worker 自体は残す）→ Cloudflare DNS に apex の A レコード（XserverのIP・プロキシ ON）。SSL/TLS は **Full (strict)**（✅ 2026-12-14 設定済み。自動モードは無効にした。ゲームと今の静的サイトは Worker なのでこの設定の影響を受けない）。www は apex への転送。
+5. **確認**: トップ・作品ページ・/ads.txt・/robots.txt・/wp-sitemap.xml が 200。AdSense の ads.txt の状態。http→https と www→apex でリダイレクトがループしないこと（Cloudflare の Always Use HTTPS が有効。Xserver 側の「HTTPS転送」は使わない）。
 6. **切り戻し**: A レコードを消し、`apps/site` のカスタムドメインを戻して `npx.cmd wrangler deploy -c apps/site/wrangler.jsonc`。数分で元の静的サイトに戻る。
 
 ## 5. 公開後の設定
