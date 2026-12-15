@@ -78,7 +78,7 @@ function pages(L, t) {
 }
 
 // ---- のび〜るねこ（文言は wordpress/content/games-src/nobiruneko.json。日本語の原本もここから書き出す）
-const videoGrid = (items, note) => `<!-- wp:html -->\n<div class="nc-videos">${items.map(([v, cap]) => `<figure><video src="{{media:nobiruneko/play-${v}.mp4}}" poster="{{media:nobiruneko/play-${v}.webp}}" muted loop playsinline autoplay preload="none" data-autoplay></video><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>\n<!-- /wp:html -->`;
+const videoGrid = (items, note) => `<!-- wp:html -->\n<div class="nc-videos">${items.map(([v, cap]) => `<figure><video src="{{media:nobiruneko/play-${v}.mp4}}" poster="{{media:nobiruneko/play-${v}-poster.webp}}" muted loop playsinline autoplay preload="none" data-autoplay></video><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>\n<!-- /wp:html -->`;
 const wideImg = (src, alt) => `<!-- wp:image {"className":"nc-wideimg"} -->\n<figure class="wp-block-image nc-wideimg"><img src="{{media:${src}}}" alt="${esc(alt)}"/></figure>\n<!-- /wp:image -->`;
 function nobiPage(L, n) {
   const G = n.games;
@@ -102,7 +102,7 @@ function nobiPage(L, n) {
     featured: 'nobiruneko/kv-wide.webp', excerpt: n.excerpt,
     meta: {
       nc_tagline: n.tagline, nc_label: 'NEW TITLE — IN DEVELOPMENT', nc_genre: n.genre, nc_kind: 'digital', nc_digital_status: 'development', nc_analog_status: '',
-      nc_color: '#ee8a78', nc_bg: '#fbf3ea', nc_logo: 'media:nobiruneko/logo.png', nc_hero_mobile: 'media:nobiruneko/kv-tall.webp',
+      nc_color: '#ee8a78', nc_bg: '#fbf3ea', nc_logo: 'media:nobiruneko/logo.png', nc_hero_mobile: 'media:nobiruneko/hero-tall.webp',
       nc_loop_video: '{{media:nobiruneko/play-sumo.mp4}}', nc_pv_url: '', nc_play_url: '', nc_buy_url: '', nc_price_label: '', nc_release: '',
       nc_players: n.players, nc_platform: '', nc_languages: '', nc_credit: n.credit, nc_featured: false,
     },

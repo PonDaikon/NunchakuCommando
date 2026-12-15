@@ -4,12 +4,14 @@
 	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const header = document.querySelector('[data-header]');
 	const hasHero = document.body.classList.contains('has-hero');
+	const heroEl = document.querySelector('.hero, .game-hero');
 
 	// ヘッダー: ファーストビューを過ぎたら白い帯に。下へ速く進むときは隠す
 	let lastY = window.scrollY;
 	const onScroll = () => {
 		const y = window.scrollY;
-		const limit = hasHero ? window.innerHeight * 0.75 : 10;
+		// ファーストビューの下端の少し手前で切り替える（スマホはファーストビューが画面より低い）
+		const limit = hasHero ? (heroEl ? Math.min(heroEl.offsetHeight - 120, window.innerHeight * 0.75) : window.innerHeight * 0.75) : 10;
 		header?.classList.toggle('is-solid', y > limit);
 		if (!document.body.classList.contains('menu-open')) {
 			header?.classList.toggle('is-hidden', y > lastY + 4 && y > window.innerHeight);

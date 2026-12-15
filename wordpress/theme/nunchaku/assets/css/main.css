@@ -750,6 +750,7 @@ body:not(.has-hero) .brand__mark { filter: invert(1); }
 	gap: clamp(12px, 1.6vw, 24px) !important;
 	overflow-x: auto;
 	scroll-snap-type: x mandatory;
+	scroll-padding-inline: var(--gutter);
 	padding-bottom: 12px;
 	margin: 0 calc(var(--gutter) * -1) !important;
 	padding-left: var(--gutter);
@@ -815,7 +816,7 @@ body:not(.has-hero) .brand__mark { filter: invert(1); }
 .game-content, .game { overflow-x: clip; }
 @media (max-width: 760px) {
 	.nc-lead > *, .nc-lead p:not(.nc-kicker) { grid-column: 1 / -1; }
-	.nc-feature .wp-block-media-text__media { width: min(72%, 320px); }
+	.nc-feature .wp-block-media-text__media { width: min(86%, 360px); }
 }
 
 .prose .wp-block-table table { border: 0; }
@@ -830,7 +831,7 @@ body:not(.has-hero) .brand__mark { filter: invert(1); }
    - text-wrap: balance / pretty … 見出しの行の長さをそろえ、本文の最後の行に 1 文字だけ残さない
    ========================================================================== */
 :lang(ja) body, :lang(zh-Hans) body, :lang(zh-Hant) body { line-break: strict; }
-:lang(ja) :is(h1, h2, h3, h4, .studio__statement, .studio__line, .game-tile__title, .hero__tagline, .game-hero__tagline, .section-head__title, .nc-feature h3, .nc-row h3, .closing__copy) {
+:lang(ja) :is(h1, h2, h3, h4, .studio__statement, .studio__line, .game-tile__title, .guides__name, .post-row__title, .post-tile__title, .site-footer__cols a, .hero__tagline, .game-hero__tagline, .section-head__title, .nc-feature h3, .nc-row h3, .closing__copy) {
 	word-break: auto-phrase;
 	text-wrap: balance;
 }
@@ -874,6 +875,11 @@ body:not(.has-hero) .brand__mark { filter: invert(1); }
 .game-tile--spot .game-tile__title { font-size: clamp(32px, 4.4vw, 64px); }
 .game-tile--spot.is-light .game-tile__states li::before { background: var(--game); }
 .game-tile--spot .game-tile__excerpt { color: #4f4549; }
+/* 暗い色の作品が 2 本目に来たとき（作品一覧の並びなど）: 文字を白に */
+.game-tile--spot:not(.is-light) .game-tile__text { color: var(--paper); }
+.game-tile--spot:not(.is-light) :is(.game-tile__label, .game-tile__meta) { color: rgba(255, 255, 255, 0.62); }
+.game-tile--spot:not(.is-light) .game-tile__excerpt { color: rgba(255, 255, 255, 0.78); }
+.game-tile--spot:not(.is-light) .game-tile__states li::before { background: var(--game); }
 [data-colorize] video { filter: grayscale(1) contrast(1.04); transition: filter 1.2s var(--ease), transform 1.6s var(--ease); }
 [data-colorize]:hover video, [data-colorize].is-colored video { filter: grayscale(0) contrast(1); }
 [data-colorize]:hover .game-tile__media video { transform: scale(1.035); }
@@ -938,3 +944,225 @@ body:not(.has-hero) .brand__mark { filter: invert(1); }
 .game--light .nc-statement { color: var(--ink); }
 .game--light .nc-shots figcaption, .game--light .nc-cards figcaption { color: var(--soft) !important; }
 .game--light .game-facts dt { color: var(--soft); }
+
+/* ==========================================================================
+   スマホ（〜760px）専用の設計
+   PC の余白・文字の大きさを縮めるのではなく、片手で読む縦長の画面として組み直す。
+   - ヘッダー: 56px。ロゴの印とメニューの線だけ。画像の上では上端に薄い暗幕
+   - ファーストビュー: 縦長の絵（4:5）を画面の上に置き、下端に文字を重ねる。
+     高さは画面より低くし、次の段（STUDIO・作品）が見えるようにする
+   - 主な行動は「ブラウザで無料プレイ」1 つ。もう 1 つは下線の文字リンク
+   ========================================================================== */
+@media (max-width: 760px) {
+	:root { --header-h: 56px; --gutter: 20px; --space: 88px; --space-s: 56px; }
+	body { font-size: 15px; }
+
+	/* ---------- ヘッダー */
+	.site-header { gap: 12px; }
+	.site-header.is-solid { height: 52px; }
+	.brand { position: relative; z-index: 2; }
+	.brand__mark { width: 34px; height: 34px; }
+	.menu-toggle { width: 44px; height: 44px; justify-content: flex-end; margin-right: -10px; padding-right: 10px; gap: 0; }
+	.menu-toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+	.menu-toggle__bars { width: 24px; }
+	.has-hero .site-header:not(.is-solid)::before {
+		content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none;
+		background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
+	}
+	.is-light-game .site-header:not(.is-solid)::before { background: linear-gradient(rgba(251, 243, 234, 0.92), rgba(251, 243, 234, 0)); }
+	.menu-open .site-header::before { display: none; }
+
+	/* ---------- メニュー（全画面） */
+	.site-nav { justify-content: flex-start; gap: 0; padding: calc(var(--header-h) + 36px) var(--gutter) calc(28px + env(safe-area-inset-bottom)); overflow-y: auto; }
+	.site-nav__list { gap: 0; width: 100%; }
+	.site-nav__list a { display: block; padding: 6px 0; font-size: clamp(34px, 10.5vw, 44px); }
+	.site-nav__lang { width: 100%; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line-light); }
+	.site-nav__lang .lang-switch { gap: 0; font-size: 13px; letter-spacing: 0.1em; }
+	.site-nav__lang .lang-switch a { padding: 10px 12px; }
+	.site-nav__lang .lang-switch li:first-child a { padding-left: 0; }
+
+	/* ---------- ファーストビュー（トップ・作品ページ共通） */
+	.hero, .game-hero {
+		display: block;
+		min-height: 0;
+		padding: calc(125vw - 150px) var(--gutter) 40px;
+	}
+	.hero__media, .game-hero__media {
+		inset: calc(var(--header-h) * 0.4) 0 auto;
+		height: auto;
+		aspect-ratio: 4 / 5;
+	}
+	.hero__img, .game-hero__img { object-position: 50% 30%; }
+	.hero__media::after, .game-hero__media::after {
+		/* 絵の上端・下端を背景の色に溶かす（下端に文字を重ねる） */
+		content: ''; position: absolute; inset: 0;
+		background: linear-gradient(var(--game-bg) 0%, color-mix(in srgb, var(--game-bg) 0%, transparent) 12%, color-mix(in srgb, var(--game-bg) 0%, transparent) 46%, color-mix(in srgb, var(--game-bg) 70%, transparent) 72%, var(--game-bg) 96%);
+	}
+	.hero::after, .game-hero::after { display: none; }
+	.hero__catch { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; animation: none; }
+	.hero__body, .game-hero__body { gap: 14px; max-width: none; }
+	.hero .eyebrow, .game-hero .eyebrow { font-size: 10px; letter-spacing: 0.2em; }
+	.hero__logo, .game-hero__logo { width: min(300px, 78vw); }
+	.hero__name, .game-hero__title { font-size: 40px; }
+	.hero__tagline, .game-hero__tagline { font-size: 15px; line-height: 1.75; letter-spacing: 0.04em; }
+	.hero__actions, .game-hero__actions { display: grid; width: 100%; gap: 16px; margin-top: 6px; justify-items: start; }
+	.hero__actions .btn, .game-hero__actions .btn { width: 100%; min-height: 50px; padding: 0 18px 0 22px; font-size: 14px; }
+	.hero__actions .btn--ghost, .game-hero__actions .btn--ghost {
+		width: auto; min-height: 0; padding: 0 0 3px; gap: 10px;
+		box-shadow: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+		font-size: 13px; color: inherit;
+	}
+	.hero__actions .btn--ghost .btn__arrow, .game-hero__actions .btn--ghost .btn__arrow { width: 14px; height: 14px; }
+	.hero__note, .game-hero__note { font-size: 11px; letter-spacing: 0.06em; line-height: 1.7; }
+	.game--light .game-hero__actions .btn--ghost { --b-fg: var(--ink); }
+	.game--light .game-hero { padding-top: calc(125vw - 112px); }
+	.game--light .game-hero__media::after { background: linear-gradient(var(--game-bg) 0%, color-mix(in srgb, var(--game-bg) 0%, transparent) 12%, color-mix(in srgb, var(--game-bg) 0%, transparent) 60%, color-mix(in srgb, var(--game-bg) 75%, transparent) 84%, var(--game-bg) 99%); }
+
+	/* 画面下のプレイボタン */
+	.play-bar { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) 16px; gap: 12px; }
+	.play-bar__title { font-size: 12px; }
+	.play-bar .btn { min-height: 44px; font-size: 13px; gap: 12px; padding: 0 14px 0 18px; }
+
+	/* ---------- 共通の部品 */
+	.section-head { margin-bottom: 32px; gap: 6px 16px; }
+	.section-head__title { font-size: 28px; }
+	.section-head .link-more { margin-bottom: 0.4em; }
+	.link-more { font-size: 13px; }
+	.btn { min-height: 50px; font-size: 14px; gap: 20px; padding: 0 18px 0 22px; }
+	.eyebrow, .nc-kicker { font-size: 10px; }
+
+	/* ---------- STUDIO */
+	.studio { padding: 64px var(--gutter) 72px; }
+	.studio__label { margin-bottom: 28px; }
+	.studio__label img { width: 40px; height: 40px; }
+	.studio__text { gap: 24px; }
+	.studio__statement { font-size: clamp(24px, 7vw, 30px); line-height: 1.45; }
+	.studio__line--sub { font-size: 0.56em; margin-bottom: 0.5em; }
+	.studio__body { font-size: 14.5px; line-height: 2; }
+
+	/* ---------- 作品 */
+	.works { padding-bottom: 88px; }
+	.works__list { gap: 64px 0; }
+	.game-tile { gap: 20px; }
+	.game-tile__text { gap: 10px; }
+	.game-tile__title { font-size: 26px; }
+	.game-tile__meta { font-size: 11px; letter-spacing: 0.1em; }
+	.game-tile__states { font-size: 12px; gap: 4px 16px; }
+	.game-tile__excerpt { font-size: 14px; line-height: 1.85; }
+	.game-tile--lead .game-tile__media { aspect-ratio: 3 / 2; }
+	.game-tile--lead .game-tile__img { object-position: 70% 50%; }
+	.game-tile--spot { padding-bottom: 40px; gap: 20px; }
+	.game-tile--spot::before { inset: 30% calc(var(--gutter) * -1) 0; border-radius: 28px 28px 0 0; }
+	.game-tile--spot .game-tile__media { aspect-ratio: 16 / 10; border-radius: 20px 0 0 20px; }
+	.game-tile--spot .game-tile__title { font-size: 28px; }
+	.game-tile--left .game-tile__media, .game-tile--right .game-tile__media { aspect-ratio: 1 / 1; }
+
+	/* ---------- ニュース・遊び方・ブログ・最後の一言 */
+	.news { padding-bottom: 88px; }
+	.post-row a { padding: 18px 0; gap: 4px 14px; }
+	.post-row__date { font-size: 12px; }
+	.post-row__cat { font-size: 11px; }
+	.post-row__title { font-size: 15px; line-height: 1.65; }
+	.guides { padding: 80px var(--gutter); gap: 36px 0; }
+	.guides__intro { gap: 20px; }
+	.guides__title { font-size: 30px; }
+	.guides__lead { font-size: 14px; }
+	.guides__list a { grid-template-columns: 36px 1fr; gap: 2px 12px; padding: 20px 0; }
+	.guides__num { font-size: 12px; }
+	.guides__cat { font-size: 11px; }
+	.guides__name { font-size: 16px; line-height: 1.6; }
+	.journal { padding: 80px var(--gutter); }
+	.journal__grid { gap: 44px 0; }
+	.post-tile { gap: 14px; }
+	.post-tile__title { font-size: 16px; }
+	.post-tile--large .post-tile__title { font-size: 20px; }
+	.post-tile__excerpt { font-size: 14px; line-height: 1.85; }
+	.closing { padding: 80px var(--gutter); gap: 32px; }
+	.closing__copy { font-size: clamp(28px, 8.4vw, 36px); }
+	.closing__links { gap: 16px 32px; }
+
+	/* ---------- フッター */
+	.site-footer { padding-top: 56px; }
+	.site-footer__top { padding-bottom: 40px; align-items: center; }
+	.site-footer__copy { display: none; }
+	.site-footer__mark { width: 56px; }
+	.site-footer__cols { gap: 36px 16px; padding: 36px 0; }
+	.site-footer__cols .eyebrow { margin-bottom: 12px; }
+	.site-footer__cols li + li { margin-top: 10px; }
+	.site-footer__cols a { font-size: 13px; line-height: 1.6; display: inline-block; word-break: auto-phrase; }
+	.lang-list a { padding: 0; }
+	.site-footer__cols .lang-list li + li { margin-top: 0; }
+	.eyebrow, .nc-kicker { letter-spacing: 0.18em; }
+	.lang-list { gap: 10px; }
+	.site-footer__bottom { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+	.site-footer__legal { font-size: 11px; }
+
+	/* ---------- 一覧・固定ページ */
+	.page-head { padding: calc(var(--header-h) + 56px) var(--gutter) 36px; gap: 14px; }
+	.page-head__title { font-size: clamp(34px, 10vw, 42px); }
+	.page-head__lead { font-size: 14px; line-height: 1.95; }
+	.page-visual img { aspect-ratio: 3 / 2; }
+	.filter { flex-wrap: nowrap; overflow-x: auto; gap: 22px; padding-bottom: 32px; font-size: 13px; white-space: nowrap; scrollbar-width: none; margin-right: 0; }
+	.filter::-webkit-scrollbar { display: none; }
+	.post-list { padding-bottom: 88px; }
+	.post-list__grid { gap: 48px 0; }
+
+	/* ---------- 記事 */
+	.article-head { padding: calc(var(--header-h) + 48px) var(--gutter) 32px; gap: 16px; }
+	.article-head__meta { font-size: 12px; }
+	.article-head__title { font-size: clamp(24px, 7vw, 28px); line-height: 1.45; }
+	.article-head__lead { font-size: 15px; line-height: 1.95; }
+	.article-visual { padding: 0; margin-bottom: 40px; }
+	.prose { font-size: 15.5px; line-height: 2; }
+	.prose > * + * { margin-top: 1.4em; }
+	.prose h2 { font-size: 21px; margin-top: 2.6em; }
+	.prose h3 { font-size: 18px; margin-top: 2.2em; }
+	.prose th { white-space: normal; }
+	.prose .wp-block-table th { width: 7.4em; font-size: 13px; padding-left: 0; word-break: keep-all; }
+	.prose th, .prose td { padding: 10px 6px; font-size: 14px; }
+	.prose .alignwide { margin-left: calc(var(--gutter) * -1); }
+	.article-game { margin: 56px var(--gutter) 0; padding: 20px; gap: 18px; }
+	.article-game__title { font-size: 22px; }
+	.article-foot { padding: 48px var(--gutter); gap: 16px 28px; }
+	.related, .game-posts { padding: 56px var(--gutter) 80px; }
+	.tiles { gap: 40px; }
+
+	/* ---------- 作品ページの本文 */
+	.nc-lead { padding-top: 72px; padding-bottom: 40px; gap: 18px; }
+	.nc-lead h2 { font-size: clamp(25px, 7.4vw, 30px); line-height: 1.4; }
+	.nc-lead p:not(.nc-kicker) { font-size: 15px; line-height: 2; }
+	.nc-feature.wp-block-media-text { gap: 28px; padding-top: 40px; padding-bottom: 40px; }
+	.nc-feature .wp-block-media-text__content { gap: 14px; }
+	.nc-feature h3 { font-size: 22px; line-height: 1.5; }
+	.nc-feature p { font-size: 14.5px; line-height: 1.95; }
+	.nc-block { padding-top: 48px; padding-bottom: 48px; gap: 18px; }
+	.nc-block > h2 { font-size: clamp(25px, 7.4vw, 30px); margin-bottom: 8px !important; }
+	.nc-steps { gap: 32px; }
+	.nc-steps li { gap: 6px; font-size: 14.5px; line-height: 1.9; }
+	.nc-steps li::before { font-size: 40px; }
+	.nc-steps strong { font-size: 17px; }
+	.nc-row { padding: 20px 0; gap: 6px; }
+	.nc-row h3 { font-size: 17px; }
+	.nc-row p { font-size: 14.5px; line-height: 1.9; }
+	.nc-cards.wp-block-gallery figure.wp-block-image { flex-basis: 42vw !important; }
+	.nc-shots.wp-block-gallery { gap: 12px !important; }
+	.nc-statement { font-size: clamp(26px, 7.6vw, 32px); line-height: 1.55; }
+	.nc-videos { gap: 20px; }
+	.nc-videos video { border-radius: 14px; }
+	.game-facts { padding: 56px var(--gutter); gap: 16px; }
+	.game-facts__title { font-size: 22px; }
+	.game-facts dl div { grid-template-columns: 6.5em 1fr; gap: 12px; padding: 12px 0; }
+	.game-facts dt { font-size: 12px; }
+	.game-facts dd { font-size: 14px; }
+	.game-cta { padding: 72px var(--gutter) 88px; gap: 28px; }
+	.game-cta__logo { width: min(300px, 76vw); }
+	.game-cta__name { font-size: 36px; }
+	.game-cta__actions { display: grid; width: 100%; gap: 12px; }
+	.game-cta__actions .btn { width: 100%; }
+
+	/* ---------- チーム・404 */
+	.team { gap: 64px; padding-bottom: 88px; }
+	.member__name { font-size: 28px; }
+	.member__bio { font-size: 14.5px; }
+	.notfound__title { font-size: 28px; }
+}

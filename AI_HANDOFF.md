@@ -12,6 +12,8 @@
 | `tools/build-translations.mjs` | `i18n/<lang>.json` から作品ページ・主な固定ページの各言語版を生成 |
 | `tools/game-update.mjs` | 『必殺技発動！』の CHANGELOG からアップデート記事の下書きを作る |
 | `tools/shots.mjs` | PC・スマホの撮影（画面の高さごと。読み込めていない画像・横はみ出しも表示） |
+| `tools/shots-sp.mjs` | スマホ幅（360/390/430）の撮影。ファーストビュー＋ページ全体（PowerShell から） |
+| `tools/compose-nobiruneko.mjs` | のび〜るねこの広報画像を Unity の撮影結果から合成 |
 | `wordpress/local/` | 手元の確認用 WordPress Playground（`npm run wp:local` → http://127.0.0.1:9400 ） |
 | `docs/DESIGN.md` / `docs/OPERATIONS.md` | デザイン方針 / 運用・公開・切り替え・切り戻しの手順 |
 
@@ -23,7 +25,7 @@
 ### 手元とGitHubにあるが、本番には未反映
 - テーマ **1.1.0**（STUDIO 見出しの新しい文言と改行・日本語の禁則・作品欄のレイアウト（1本目＝大きく、2本目＝作品色の面＋ループ動画、3本目以降は左右交互）・明るい作品ページ・ジャンル/発売時期の欄）。
 - のび〜るねこの作品ページ（5言語・`wordpress/content/games/nobiruneko*.html`、元データ `games-src/nobiruneko.json`）と素材 `media/nobiruneko/`。
-- スマホ版の全面的な見直し（作業中）。
+- テーマ **1.2.0**: スマホ版の全面的な見直し（ヘッダー 56px・ファーストビューを縦長の絵＋文字に組み直し・主ボタン 1 つ＋文字リンク・全ページの余白と文字の大きさ・フッター・メニュー）。360/390/430px で撮影して確認済み（docs/DESIGN.md「スマホ」）。あわせて: 作品一覧の並びを表示順に／暗い作品が 2 本目に来たときの文字色／カード一覧の左端の余白／動画のポスターが mp4 を指していた不具合（ポスターを play-*-poster.webp に改名）。
 - 反映方法: テーマは zip を管理画面からアップロード（ログインは原作者）、内容は `node tools/wp.mjs sync`。
 ### 本番の問題・確認事項
 - **Cloudflare 経由だと wp-admin・wp-login・wp-json が 403**（Xserver の WordPressセキュリティ設定「国外アクセス制限」が Cloudflare の海外拠点を弾く）。公開ページは問題なし。回避: REST は `.env.local` に `WP_RESOLVE_IP=85.131.213.131`（日本の回線から直接 Xserver へ）、管理画面は `--host-resolver-rules` 付きの Chrome。設定を外すかは原作者の判断待ち。

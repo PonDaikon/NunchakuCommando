@@ -122,3 +122,10 @@ add_filter( 'page_template_hierarchy', function ( array $templates ): array {
 	return $templates;
 } );
 
+
+/** 作品一覧（/games/）はトップと同じ表示順（menu_order の小さい順） */
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( ! is_admin() && $q->is_main_query() && $q->is_post_type_archive( 'game' ) ) {
+		$q->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'DESC' ) );
+	}
+} );

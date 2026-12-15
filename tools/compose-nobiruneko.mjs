@@ -72,6 +72,17 @@ async function toWebp(buf, dest, w, q = 0.86, type = 'image/webp') {
   fs.writeFileSync(dest, Buffer.from(out.split(',')[1], 'base64'));
 }
 
+// ---- 0. スマホのファーストビュー用（縦 4:5・ロゴなし。ロゴはサイト側で重ねる）
+//   ONLY=hero-tall node tools/compose-nobiruneko.mjs でこれだけ作り直せる
+async function heroTall() {
+  await render('hero-tall-1440x1800', 1440, 1800, `
+  <div class="ph" style="inset:0;background-image:url(${img('kv/sumo_07.5_hero.png')});background-size:auto 1800px;background-position:58% 0"></div>
+  <div class="note" style="right:44px;top:240px;font-size:30px;color:rgba(90,70,80,.72)">開発中の画面です</div>`,
+  { web: 'hero-tall.webp', webW: 1080 });
+}
+if (process.env.ONLY === 'hero-tall') { await heroTall(); await browser.close(); process.exit(0); }
+await heroTall();
+
 // ---- 1. 実際のプレイ画面（そのまま。トリミングもしない）
 const SHOTS = [
   ['sumo_07.5_low', 'ねこねこ おおずもう'],
@@ -183,7 +194,7 @@ for (const v of ['sumo', 'tug', 'chairs', 'water']) {
   fs.writeFileSync(tmp, `<body style="margin:0;background:#000"><video id="v" muted preload="auto" src="${pathToFileURL(path.join(WEB, `play-${v}.mp4`)).href}" style="width:1280px;height:720px;display:block"></video></body>`);
   await vp.goto(pathToFileURL(tmp).href);
   await vp.evaluate(() => new Promise((ok) => { const v = document.getElementById('v'); v.addEventListener('seeked', ok, { once: true }); if (v.readyState >= 2) v.currentTime = 1; else v.addEventListener('loadeddata', () => { v.currentTime = 1; }, { once: true }); setTimeout(ok, 8000); }));
-  await toWebp(await vp.screenshot({ type: 'png' }), path.join(WEB, `play-${v}.webp`), 1280, 0.8);
+  await toWebp(await vp.screenshot({ type: 'png' }), path.join(WEB, `play-${v}-poster.webp`)  /* mp4 と別の名前にする（画像のスラッグは拡張子を除いた名前なので、同じ名前だと動画と取り違える） */, 1280, 0.8);
 }
 console.log('動画', VIDEOS.length, '本（サイト用 4 本）');
 for (const f of ['_compose.html', '_poster.html']) fs.rmSync(path.join(OUT, f), { force: true });
