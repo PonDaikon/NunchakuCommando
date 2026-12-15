@@ -1,25 +1,348 @@
-<!--meta {"slug":"devlog-from-table-to-browser","title":"テーブルからブラウザへ — デジタル版の作り方","date":"2026-12-13T17:00:00","categories":["devlog"],"featured":"shot-board.webp","excerpt":"アナログのカードゲームを、ルールに忠実なブラウザゲームにするときに大事にしたこと。","meta":{"nc_related_game":"game:hissatsuwaza"}} -->
+<!--meta {"slug":"devlog-from-table-to-browser","title":"テーブルからブラウザへ — 『必殺技発動！』デジタル版に込めたこだわり","date":"2026-12-13T17:00:00","categories":["devlog"],"featured":"devlog/skill-cutin.webp","excerpt":"アナログのカードゲーム『必殺技発動！』をブラウザで遊べるようにするとき、原作者として何にこだわったのか。テストプレイで感じた違和感と、どう直していったのかを、実際のゲーム画面と一緒に書きました。","meta":{"nc_author":"member:pondaikon","nc_related_game":"game:hissatsuwaza","nc_seo_description":"『必殺技発動！』デジタル版の開発日誌。カットイン演出、呪文チェック、BGM、必殺技の条件表示、成長要素、オンライン対戦、スマホ版まで、原作者ぽん大根がテストプレイで感じた課題と、目指したゲーム体験を紹介します。"}} -->
 <!-- wp:paragraph -->
-<p>『必殺技発動！』のデジタル版は、アナログ版のルールをそのままブラウザで遊べるようにすることを目標に作っています。今回は、その作り方で大事にしていることを紹介します。</p>
+<p>こんにちは、『必殺技発動！』の原作・制作を担当しているぽん大根です。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>『必殺技発動！』は、もともとテーブルを囲んで遊ぶアナログのカードゲームです。デジタル版を作るときに最初に決めたのは、ルールはアナログ版のまま、面倒な処理はすべてゲームに任せること。そして、URLを開くだけで誰でも気軽に遊べるものにすることでした。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>ただ、ルールどおりに動くことと、遊んで楽しいことは別の話でした。最初の版をテストプレイしてみると、カードは正しく動いているのに、誰の番なのか、いまどのフェーズなのか、CPUが何をしたのかがとてもわかりにくい。この記事では、そこから何を考えて、どう直してきたのかを書いてみます。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/before-v01.webp}}" alt="最初期のデジタル版の対戦画面"/><figcaption class="wp-element-caption">最初期の対戦画面</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/board-pc-now.webp}}" alt="現在のデジタル版の対戦画面"/><figcaption class="wp-element-caption">現在の対戦画面</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">何が起きたのかを、目で追えるように</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>最初の版でいちばん気になったのは、カードの動きが追えないことでした。テーブルで遊んでいれば、誰かがカードを出せば手の動きが見えるし、奪われれば自分の前からカードがなくなります。画面の中ではそれが一瞬で終わってしまい、気づくと盤面が変わっている。CPUの動きも速すぎて、呪文が続けて使われると何が起きたのかわかりませんでした。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>派手にしたかったわけではありません。カードがどこから来てどこへ行ったのか、その効果で何が変わったのかを、直感的にわかるようにしたかったんです。そこで、カードを使うとカットインで「誰が、何を使ったか」を見せ、そのカードが行き先へ動いていく様子を見せるようにしました。カットインの帯が完全に消えてから、カードが縮んで本来の場所へ向かいます。帯とカードの動きが重なると、どこを見ればいいのかわからなくなるからです。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">アイテム・呪文・必殺技で、演出の大きさを変える</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>演出の大きさは、カードの種類ごとにあえて差をつけています。アイテムは毎ターン使うので短く。呪文は相手の一手に割り込む特別なカードなので、魔法陣と光の演出をつけて少し長めに見せます。最初は呪文のカットインが短すぎて読み切れなかったので、時間を延ばしました。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/item-cutin.webp}}" alt="アイテム使用のカットイン"/><figcaption class="wp-element-caption">アイテムは短く、すっきりと</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/hunt-cutin.webp}}" alt="属性狩りの呪文発動カットイン。指定した属性が大きく表示されている"/><figcaption class="wp-element-caption">呪文は魔法陣つき。『属性狩り』は指定した属性を大きく表示</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph -->
+<p>中でも『属性狩り』は、指定した属性やカテゴリのカードをまとめて裏向きにする、とても強い呪文です。強いカードは使ったときにしっかり気持ちよくあってほしいので、対象のカード一枚一枚に雷を落とし、画面を軽く揺らすようにしました。雷の音も、鋭い「ピシャァーン！」という音になるよう調整しています。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/hunt-thunder.webp}}" alt="属性狩りで、対象のカードに雷が落ちる演出"/><figcaption class="wp-element-caption">『属性狩り』の対象になったカードに雷が落ちる</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>そして必殺技。ラウンドの決着がつく瞬間なので、カードと技の名前を大きな帯で見せる、いちばん大きな演出にしています。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/skill-cutin.webp}}" alt="必殺技発動のカットイン"/><figcaption class="wp-element-caption">必殺技発動のカットイン</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">呪文の応酬に、置いていかれないように</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>『必殺技発動！』の面白さの中心は、誰かがカードを出したり捨てたりするたびに入る「呪文チェック」です。自分の番でなくても、相手の一手に呪文で割り込める。アナログでは全員に順番に確認していくので、デジタル版でも、呪文を持っているかどうかに関係なく全員に確認の順番が回るようにしています。誰のところで止まったかで、呪文を持っていることがばれないようにするためです。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:video -->
+<figure class="wp-block-video"><video controls preload="none" playsinline poster="{{media:hissatsuwaza/feature-2-poster.webp}}" src="{{media:hissatsuwaza/feature-2.mp4}}"></video><figcaption class="wp-element-caption">呪文チェック（強奪の爪・沈黙の印・属性狩り）※音が出ます</figcaption></figure>
+<!-- /wp:video -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">『沈黙の印』で取り消されたら、カードを元の場所へ戻す</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>呪文を無効にする『沈黙の印』は、テストプレイで特にわかりにくかったカードです。取り消されたはずなのに、どの呪文が取り消されたのか、その呪文で動いたカードがどうなったのかが見えませんでした。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>そこで順番をはっきり決めました。沈黙の印のカットインのあと、取り消される呪文を見せ、その呪文で動いたカードが元の場所へ戻り、取り消しの演出が入り、裏返されていたカードが表に戻る。無効になった呪文カードは、灰色になって砕けます。何が起きて、何が元に戻ったのかを一つずつ見られるようにしました。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/silence-cutin.webp}}" alt="沈黙の印の呪文発動カットイン"/><figcaption class="wp-element-caption">『沈黙の印』で割り込む</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/silence-nullified.webp}}" alt="取り消された強奪の爪が砕ける発動無効の演出"/><figcaption class="wp-element-caption">取り消された呪文は砕け、動いたカードは元の場所へ</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">何を狙った呪文なのかを、並べて見せる</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>場のアイテムを奪う『強奪の爪』や、使われた呪文をもう一度使う『反響する詠唱』は、何を対象にしたかが大事な呪文です。最初は「呪文の発動」と「対象のカード」でカットインが2回に分かれていましたが、遊んでみると冗長に感じました。今は1回のカットインの中で、使った呪文と対象のカードを矢印でつなぎ、そのカードがどこにあったのかも一緒に見せています。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/claw-cutin.webp}}" alt="強奪の爪と、奪う対象のカードが並んだカットイン"/><figcaption class="wp-element-caption">『強奪の爪』と、奪うカード</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/echo-cutin.webp}}" alt="反響する詠唱と、もう一度使う呪文が並んだカットイン"/><figcaption class="wp-element-caption">『反響する詠唱』と、もう一度使う呪文</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph -->
+<p>『反響する詠唱』で別の呪文がもう一度発動するときは、その呪文の演出もあらためて再生します。呪文がつながっていく流れを、一つずつ追えるようにするためです。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">テンポよく進めても、駆け引きは残す</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>呪文チェックは回数が多いので、使える呪文がない人の番は自動で進むようにしています。演出が増えて状況がわかるようになったので、CPUの確認待ちも短くしました。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>ただ、いつもすぐに順番が進む人は「呪文を持っていない」と読まれてしまいます。そこでオンライン対戦では「自動パス」をオフにできるようにしました。オフにすると、使える呪文がなくても確認で一度止まるので、持っているふりができます。テーブルで迷っているふりをするような駆け引きも、デジタル版に残したかったんです。</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">ルールは勝手に決めない</h2>
+<h2 class="wp-block-heading">場面が変わると、音楽も変わる</h2>
 <!-- /wp:heading -->
+
 <!-- wp:paragraph -->
-<p>印刷版の説明書やルールブックの原稿を突き合わせると、書かれていない場面や資料によって違う場面が見つかります。そうした点はデジタル版の側で勝手に決めず、質問の一覧にまとめて原作者に確認し、答えが出るまでは切り替えられる設定にしています。呪文チェックの途中で別の呪文が使われたときの扱いも、確認して決めたルールのひとつです。</p>
+<p>BGMは、すべてこのゲームのためのオリジナル曲に差し替えました。曲は場面ごとに切り替わります。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>タイトル・ロビー：「opening」</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>対戦中：「The Last King's Rest」</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ラウンド前の作戦タイム：「The Unresolved Ostinato」</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>誰かが勝利まであと4点以内に迫ったとき：「The Shadow's Awakening」</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>自分の必殺技の条件がそろったとき：「The Shadow's Final Stand」</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>勝利したとき：「Hard-Won Victory」</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>こだわったのは、自分の必殺技の条件がそろった瞬間に曲が変わることです。必殺技を宣言できるのは自分の番ですが、曲は相手の番でも、呪文チェックの途中でも、条件がそろった時点で切り替わります。逆に、呪文で崩されれば元の曲に戻ります。曲が変わった瞬間の「来た！」という高揚と、自分の番まで守りきれるかという緊張を、音でも感じてもらえたらと思っています。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>効果音も見直しました。最初のテストではBGMが大きすぎて、音量を2%まで下げても効果音が聞こえにくいほどでした。そこでBGMの最大音量を大きく下げ、カードを引く、捨てる、奪う、取り消すといった出来事ごとに効果音を用意しています。ふだんの操作の音は控えめに、大事な場面の音にはメリハリをつけるようにしました。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:video -->
+<figure class="wp-block-video"><video controls preload="none" playsinline poster="{{media:hissatsuwaza/feature-4-poster.webp}}" src="{{media:hissatsuwaza/feature-4.mp4}}"></video><figcaption class="wp-element-caption">必殺技の発動と、勝利 ※音が出ます</figcaption></figure>
+<!-- /wp:video -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">必殺技まで、あと何枚？</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>最初の版の必殺技の条件表示は簡略化しすぎていて、何を集めればいいのかがすぐにはわかりませんでした。今は、必要な属性やカテゴリを属性の色（火は赤、水は青、風は緑、光は金、闇は紫）とアイコンで常に表示し、ゲージと「あと○枚」で足りない枚数がわかるようにしています。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/conditions.webp}}" alt="必殺技の条件表示。属性の色、カテゴリのアイコン、ゲージ、あと何枚かが表示されている"/><figcaption class="wp-element-caption">必殺技の条件表示</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">制限時間は、急かすためのものではない</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>制限時間も、最初は短すぎました。カードの効果を読みながら考えたり、友達と話しながら遊んだりする余裕がほしい。このゲームの制限時間は、プレイヤーを急かすためのものではありません。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>そこで時間を見直し、毎ラウンドの始めには、手札と必殺技を落ち着いて確認できる「作戦タイム」を入れました。全員が「必殺技確認OK！」を押すと、最初のターンが始まります。CPUも、人が考えるような自然な間で動くようにしています。初めての人がいきなり負け続けないよう、CPU対戦の強さの初期設定は「やさしい」です。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/board-prep.webp}}" alt="ラウンド開始前の作戦タイムの画面"/><figcaption class="wp-element-caption">ラウンドの始めの「作戦タイム」</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">ラウンドが終わったら、全員の手の内を見せ合う</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ラウンドが終わると、全員の手札と必殺技を盤面にそのまま公開します。「あと少しで○○を発動できたのに！」というプレイヤー同士の会話も、このゲームの大事な楽しさだと思っているからです。結果の一覧を開かなくても、盤面を見ればそのまま振り返れるようにしました。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/round-review.webp}}" alt="ラウンド終了後、全員の手札が公開された盤面"/><figcaption class="wp-element-caption">ラウンド終了後の盤面（開発途中の画面）</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">強さは買えない。積み上がるのは、遊んだ記録</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>基本プレイは無料で、カードは最初から全部使えます。お金やレベルで強くなるゲームにはしたくなかったので、対戦の強さと、収集や見た目の楽しみははっきり分けました。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Googleアカウントでログイン（無料）して対戦すると、経験値と魔晶石を受け取り、プレイヤーレベルが上がっていきます。魔晶石はアイコンやネームプレートと交換できますが、変わるのは見た目だけで、対戦の有利・不利はありません。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/reward.webp}}" alt="対戦後の報酬画面。経験値と魔晶石、レベルアップが表示されている"/><figcaption class="wp-element-caption">対戦のあとに経験値と魔晶石</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/mypage.webp}}" alt="マイページのプロフィールと戦績"/><figcaption class="wp-element-caption">マイページ（プロフィール・戦績）</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph -->
+<p>称号は、勝利数などの実績のほかに、28種類の必殺技それぞれにも用意しました。必殺技ごとに発動回数が記録され、10回、100回と使い込むと称号を獲得できます。お気に入りの必殺技を、どれだけ使ってきたかが残ります。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/titles.webp}}" alt="必殺技ごとの発動回数と称号の進み具合"/><figcaption class="wp-element-caption">必殺技ごとの実績</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>ランキングでは、レベルや勝利数のほか、必殺技ごとの発動回数、『沈黙の印』で取り消した回数、『属性狩り』で裏向きにした枚数といった、このゲームならではの項目でも競えます。腕試しをしたい人には、CPUなしの3人対戦で対戦レートが変わる「ランクマッチ」もあります。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/ranking.webp}}" alt="ランキング画面"/><figcaption class="wp-element-caption">ランキング（開発用のテスト画面です。表示されている名前はテスト用のものです）</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">友達とも、知らない誰かとも、海の向こうの人とも</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>友達とは、合言葉で部屋を作る「プライベートマッチ」で、2〜5人で遊べます。観戦もでき、終わったら同じ設定でもう一戦。知らない人と遊びたいときは3人対戦の「ランダムマッチ」があり、人数が足りないときはCPUが入ります。このCPUは、人が対戦を楽しめるように弱めに調整しています。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>言語は、日本語・English・한국어・简体中文・繁體中文の5つに対応しました。海外の人にも遊んでもらいたいからです。カードの画像は日本語のままですが、カードを選ぶと、選んだ言語で名前と効果が表示されます。マッチングは言語で分けていないので、違う言語の人とも同じ部屋で遊べます。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/title-pc.webp}}" alt="タイトル画面。CPU対戦とオンライン対戦の入口が並んでいる"/><figcaption class="wp-element-caption">タイトル画面。右上で言語を切り替えられます</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">スマホ版は、小さくしたPC版にしない</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>推奨環境はPCのブラウザですが、スマホでも遊べるように調整を続けています。最初から決めていたのは、PCの画面をそのまま縮めたものにはしない、ということでした。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>スマホでテストプレイしてみると、問題がいくつも見つかりました。操作ボタンが手札を半分以上隠してしまう。状況表示が大きすぎて盤面を圧迫する。画面上部で呪文チェックの表示とタイマーが重なる。相手の場のカードが、2枚目から縦に積み上がっていく。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>そこで、手札と操作ボタンはそれぞれの場所をきちんと確保し、状況表示はふだん1行だけにして開閉できるようにしました。画面上部からはラウンド数などの表示を外し、相手の場は1段目を左から埋めてから2段目へ、自分の場は横1段に並べています。カードの操作も、タップで詳細を開いて「使う」を押す形に統一しました。結果画面は画面内に収まるようにし、得点をタップすると、その人が使った必殺技を確認できます。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"className":"is-phone"} -->
+<div class="wp-block-columns is-phone"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/phone-title.webp}}" alt="スマホ縦画面のタイトル"/><figcaption class="wp-element-caption">スマホのタイトル画面</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image -->
+<figure class="wp-block-image"><img src="{{media:devlog/phone-board.webp}}" alt="スマホ縦画面の対戦画面。手札と操作ボタンが下にまとまっている"/><figcaption class="wp-element-caption">スマホの対戦画面（縦）</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph -->
+<p>縦画面・横画面のどちらでも遊べますが、画面が小さいぶん、まだPCと同じ快適さとは言えません。じっくり遊ぶときは、PCのブラウザがおすすめです。</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">見えてはいけないものは、送らない</h2>
+<h2 class="wp-block-heading">これから</h2>
 <!-- /wp:heading -->
+
 <!-- wp:paragraph -->
-<p>オンライン対戦では、ゲームの進行はサーバーが管理します。ほかの人の手札、伏せた必殺技、山札の順番は、各プレイヤーのブラウザに送りません。観戦者にも、公開されている情報だけで作った画面を送っています。</p>
+<p>デジタル版はまだベータ版です。これからも、遊んでくれた人の声と、自分でテストプレイして感じたことをもとに直していきます。</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading -->
-<h2 class="wp-block-heading">遊んでもらって、すぐ直す</h2>
-<!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>今はベータ版として、実装・確認・公開・プレイテスト・改善のサイクルを短く回しています。ゲームの中の「不具合報告」から届いた対戦の記録は、同じ場面を再現してから直します。更新の内容は<a href="{{link:page/news}}">ニュース</a>でお知らせしています。</p>
+<p>遊び方は<a href="{{link:post/how-to-play-hissatsuwaza}}">はじめての『必殺技発動！』</a>、呪文の使いどころは<a href="{{link:post/spell-check-basics}}">呪文チェックの考え方</a>と<a href="{{link:post/spell-cards-guide}}">呪文カード全9種の効果と使いどころ</a>で紹介しています。最近の変更は<a href="{{link:post/hissatsuwaza-v0-14}}">v0.14 アップデート</a>をご覧ください。</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://hissatsuwaza.nunchaku-commando.com/" target="_blank" rel="noopener">ブラウザで遊ぶ（無料）</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->

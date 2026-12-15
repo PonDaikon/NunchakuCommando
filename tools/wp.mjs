@@ -129,6 +129,7 @@ export async function sync(api, { only } = {}) {
     for (const [k, v] of Object.entries(meta)) {
       if (typeof v === 'string' && v.startsWith('media:')) out[k] = (await media(v.slice(6))).id;
       else if (typeof v === 'string' && v.startsWith('game:')) out[k] = (await api.get(`/wp/v2/game?slug=${v.slice(5)}&_fields=id`))[0]?.id ?? 0;
+      else if (typeof v === 'string' && v.startsWith('member:')) out[k] = (await api.get(`/wp/v2/member?slug=${v.slice(7)}&_fields=id`))[0]?.id ?? 0;
       else out[k] = await expand(v);
     }
     return out;

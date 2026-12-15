@@ -246,6 +246,7 @@ function nc_json_ld(): void {
 		$data[] = $game;
 	} elseif ( is_singular( 'post' ) ) {
 		$id     = get_queried_object_id();
+		$auth   = nc_post_author( $id );
 		$data[] = array(
 			'@context'      => 'https://schema.org',
 			'@type'         => 'BlogPosting',
@@ -253,7 +254,7 @@ function nc_json_ld(): void {
 			'datePublished' => get_the_date( 'c', $id ),
 			'dateModified'  => get_the_modified_date( 'c', $id ),
 			'image'         => nc_og_image(),
-			'author'        => array( '@type' => 'Organization', 'name' => get_bloginfo( 'name' ) ),
+			'author'        => $auth ? array( '@type' => 'Person', 'name' => get_the_title( $auth ) ) : array( '@type' => 'Organization', 'name' => get_bloginfo( 'name' ) ),
 			'publisher'     => array( '@type' => 'Organization', 'name' => get_bloginfo( 'name' ), 'logo' => array( '@type' => 'ImageObject', 'url' => NC_URI . '/assets/img/logo-emblem-black.png' ) ),
 			'mainEntityOfPage' => get_permalink( $id ),
 		);

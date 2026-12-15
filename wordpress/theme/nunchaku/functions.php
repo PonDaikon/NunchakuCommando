@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NC_VERSION', '1.3.0' );
+define( 'NC_VERSION', '1.3.1' );
 define( 'NC_DIR', get_template_directory() );
 define( 'NC_URI', get_template_directory_uri() );
 

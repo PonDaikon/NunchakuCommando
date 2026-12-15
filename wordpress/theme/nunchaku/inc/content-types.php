@@ -108,6 +108,7 @@ function nc_game_fields(): array {
 /** 記事（post）のカスタムフィールド */
 function nc_post_fields(): array {
 	return array(
+		'nc_author'          => array( 'label' => '著者（メンバーから選ぶ。空ならサイト名）', 'type' => 'member' ),
 		'nc_related_game'    => array( 'label' => '関連する作品（攻略記事などから作品へ誘導）', 'type' => 'game' ),
 		'nc_seo_description' => array( 'label' => '検索結果の説明文（空なら抜粋）', 'type' => 'textarea' ),
 		'nc_noindex'         => array( 'label' => '検索エンジンに表示しない（noindex）', 'type' => 'checkbox' ),
@@ -140,7 +141,7 @@ add_action( 'init', function () {
 	);
 	foreach ( $sets as $post_type => $fields ) {
 		foreach ( $fields as $key => $f ) {
-			$is_int  = in_array( $f['type'], array( 'image', 'game' ), true );
+			$is_int  = in_array( $f['type'], array( 'image', 'game', 'member' ), true );
 			$is_bool = 'checkbox' === $f['type'];
 			register_post_meta(
 				$post_type,
@@ -171,6 +172,7 @@ function nc_sanitize_field( $v, array $f ) {
 			return sanitize_textarea_field( (string) $v );
 		case 'image':
 		case 'game':
+		case 'member':
 			return absint( $v );
 		case 'checkbox':
 			return (bool) $v;
@@ -244,6 +246,14 @@ function nc_render_fields( WP_Post $post, array $fields ): void {
 				}
 				echo '</select>';
 				break;
+			case 'member':
+				$members = get_posts( array( 'post_type' => 'member', 'numberposts' => 50, 'post_status' => 'publish', 'lang' => 'ja' ) );
+				echo '<select id="' . $id . '" name="' . $id . '"><option value="0">（なし）</option>';
+				foreach ( $members as $m ) {
+					echo '<option value="' . esc_attr( (string) $m->ID ) . '"' . selected( (int) $v, $m->ID, false ) . '>' . esc_html( get_the_title( $m ) ) . '</option>';
+				}
+				echo '</select>';
+				break;
 			default:
 				echo '<input type="' . ( 'url' === $f['type'] ? 'url' : 'text' ) . '" id="' . $id . '" name="' . $id . '" value="' . esc_attr( (string) $v ) . '" class="large-text">';
 		}
@@ -296,3 +306,9 @@ add_action( 'manage_game_posts_custom_column', function ( $col, $post_id ) {
 		echo esc_html( implode( ' / ', nc_game_states( $post_id ) ) );
 	}
 }, 10, 2 );
+
+/** 記事の著者（nc_author のメンバー）。未設定・非公開なら 0 */
+function nc_post_author( int $post_id ): int {
+	$m = (int) get_post_meta( $post_id, 'nc_author', true );
+	return ( $m && 'member' === get_post_type( $m ) && 'publish' === get_post_status( $m ) ) ? $m : 0;
+}

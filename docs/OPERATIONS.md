@@ -4,6 +4,8 @@
 手元の `.env.local`（`.gitignore` 済み）にだけ置く。
 
 ## 1. 記事・ページの更新（Claude Code から）
+
+記事を書く・直す前に `docs/EDITORIAL.md`（編集方針）を読む。
 1. `wordpress/content/` のファイルを追加・編集する（先頭の `<!--meta {...} -->` にスラッグ・タイトル・カテゴリー・アイキャッチ・日付）。
    - 本文の `{{media:ファイル名}}` は `wordpress/content/media/` の画像（自動でアップロード）、`{{link:post/スラッグ}}` `{{link:page/スラッグ}}` `{{link:game/スラッグ}}` はそのページの URL に置き換わる。
 2. `node tools/wp.mjs check` → `node tools/wp.mjs sync [--only posts]`。スラッグで照合して作成・更新する（削除はしない。消すときは管理画面でゴミ箱へ）。

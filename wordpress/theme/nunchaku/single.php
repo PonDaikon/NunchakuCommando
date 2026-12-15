@@ -8,6 +8,7 @@ while ( have_posts() ) :
 	$pid  = get_the_ID();
 	$cat  = nc_primary_category( $pid );
 	$game = (int) get_post_meta( $pid, 'nc_related_game', true );
+	$auth = nc_post_author( $pid );
 	?>
 	<article class="article">
 		<header class="article-head">
@@ -19,6 +20,12 @@ while ( have_posts() ) :
 				<?php endif; ?>
 			</p>
 			<h1 class="article-head__title"><?php the_title(); ?></h1>
+			<?php if ( $auth ) : ?>
+				<p class="byline">
+					<?php if ( has_post_thumbnail( $auth ) ) : ?><?php echo get_the_post_thumbnail( $auth, 'thumbnail', array( 'class' => 'byline__avatar', 'alt' => '' ) ); ?><?php endif; ?>
+					<span class="byline__text"><span class="byline__label"><?php nc_e( '文' ); ?></span> <span class="byline__name"><?php echo esc_html( get_the_title( $auth ) ); ?></span></span>
+				</p>
+			<?php endif; ?>
 			<?php if ( has_excerpt() ) : ?>
 				<p class="article-head__lead"><?php echo esc_html( get_the_excerpt() ); ?></p>
 			<?php endif; ?>

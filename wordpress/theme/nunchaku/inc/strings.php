@@ -50,6 +50,7 @@ function nc_strings(): array {
 		'関連記事'     => array( 'Related articles', '관련 글', '相关文章', '相關文章' ),
 		'記事一覧へ'    => array( 'All articles', '글 목록으로', '文章列表', '文章列表' ),
 		'更新'       => array( 'Updated', '업데이트', '更新', '更新' ),
+		'文'         => array( 'By', '글', '文', '文' ),
 		'X でシェア'   => array( 'Share on X', 'X에 공유', '分享到 X', '分享到 X' ),
 		'X で最新情報を見る' => array( 'Follow updates on X', 'X에서 최신 소식 보기', '在 X 上查看最新消息', '在 X 上查看最新消息' ),
 		'まだ記事がありません。' => array( 'No articles yet.', '아직 글이 없습니다.', '暂无文章。', '暫無文章。' ),
