@@ -159,3 +159,11 @@ add_action( 'wp', function () {
 	add_filter( 'option_blogname', fn() => 'Nunchaku Commando', 99 );
 	add_filter( 'option_blogdescription', fn( $v ) => nc_t( (string) $v ), 99 );
 } );
+
+/** hreflang に x-default（日本語版）を加える（Polylang の無料版は出さないため） */
+add_filter( 'pll_rel_hreflang_attributes', function ( $hreflangs ) {
+	if ( is_array( $hreflangs ) && ! isset( $hreflangs['x-default'] ) && isset( $hreflangs['ja'] ) ) {
+		$hreflangs['x-default'] = $hreflangs['ja'];
+	}
+	return $hreflangs;
+} );

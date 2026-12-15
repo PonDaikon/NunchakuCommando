@@ -25,7 +25,7 @@ $wide   = in_array( $type, array( 'lead', 'spot' ), true );
 $tall   = (int) get_post_meta( $gid, 'nc_hero_mobile', true );
 $light  = nc_game_is_light( $gid );
 ?>
-<article class="game-tile game-tile--<?php echo esc_attr( $type . ( $light ? ' is-light' : '' ) ); ?>" style="<?php echo esc_attr( nc_game_style( $gid ) ); ?>" data-reveal data-colorize>
+<article data-ga-game="<?php echo esc_attr( nc_ga_game_key( $gid ) ); ?>" class="game-tile game-tile--<?php echo esc_attr( $type . ( $light ? ' is-light' : '' ) ); ?>" style="<?php echo esc_attr( nc_game_style( $gid ) ); ?>" data-reveal data-colorize>
 	<a class="game-tile__media" href="<?php echo esc_url( get_permalink( $g ) ); ?>" tabindex="-1" aria-hidden="true">
 		<?php if ( 'lead' === $type && $loop ) : ?>
 			<?php // 1 本目: キービジュアルは そのまま。実際の プレイ映像を 右下に 小さく 重ねる ?>

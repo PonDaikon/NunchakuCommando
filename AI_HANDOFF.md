@@ -18,12 +18,14 @@
 | `tools/compose-nobiruneko.mjs` | のび〜るねこの広報画像を Unity の撮影結果から合成 |
 | `wordpress/local/` | 手元の確認用 WordPress Playground（`npm run wp:local` → http://127.0.0.1:9400 ） |
 | `docs/DESIGN.md` / `docs/OPERATIONS.md` | デザイン方針 / 運用・公開・切り替え・切り戻しの手順 |
+| `docs/ANALYTICS.md` | **アクセス解析（GA4）・Cookie の同意・Search Console** の設定と実装（ゲームと共通のプロパティ） |
 | `docs/EDITORIAL.md` | **記事の編集方針**（開発日誌は原作者の視点で書く。AI の作業報告や CHANGELOG の文章化にしない）。記事を書く前に必ず読む |
 
 ## 現在の状態（2026-12-15 更新）
 ### 本番に公開済み（https://nunchaku-commando.com ・ Xserver の WordPress）
 - **2026-12-15 に本番を切り替え済み**（Cloudflare の apex → Xserver 85.131.213.131、プロキシ ON、Full (strict)）。旧静的サイト（Hissatsuwaza `apps/site` の Worker）は残してある（切り戻しは docs/OPERATIONS.md 4.6）。
-- **テーマ nunchaku 1.3.1**（2026-12-15 公開）: 記事の著者（`nc_author`＝メンバー。`tools/wp.mjs` の meta に `member:<slug>`）。見出しの下に「文 ぽん大根」とアイコン、構造化データの author が Person に。本文の動画（`wp:video`）と2列の画像（`wp:columns`、スマホは1列・`is-phone` は2列のまま）のスタイル。
+- **テーマ nunchaku 1.4.0・GA4・Search Console**（2026-12-15 公開）: GA4 プロパティ「ヌンチャクコマンドー」（G-GPKVD4K0NR、ゲームと共通）。`assets/js/analytics.js` で作品ページの閲覧・無料プレイ／BOOTH のクリック・動画の再生と進み具合・言語切り替えを作品名と位置つきで計測。EEA・英国・スイスは同意するまで計測しない（5言語のバナー、フッターの「Cookie の設定」）。ログイン中の管理者は計測しない。hreflang に x-default（日本語）を追加。プライバシーポリシーの「2. アクセス解析」を更新（本番に同期済み）。Search Console はドメインプロパティで所有権確認（Cloudflare に TXT を追加のみ）・サイトマップ送信・GA4 とリンク。本番で PC のイベントの受信（リアルタイム）とサイト→ゲームのセッションの継続を確認。詳細は docs/ANALYTICS.md。
+- テーマ 1.3.1（2026-12-15 公開）: 記事の著者（`nc_author`＝メンバー。`tools/wp.mjs` の meta に `member:<slug>`）。見出しの下に「文 ぽん大根」とアイコン、構造化データの author が Person に。本文の動画（`wp:video`）と2列の画像（`wp:columns`、スマホは1列・`is-phone` は2列のまま）のスタイル。
 - **開発日誌「テーブルからブラウザへ — 『必殺技発動！』デジタル版に込めたこだわり」**（2026-12-15 全面改稿・URL は /devlog-from-table-to-browser/ のまま）: ぽん大根の一人称で、演出・呪文チェック・音楽・条件表示と制限時間・成長要素・オンラインと5言語・スマホ版。Hissatsuwaza の記録（原作者の指示・CHANGELOG・設計比較画像）に基づく。画像は `media/devlog/`（録画からの静止画と、手元の環境での撮影。ランキングの画面はテスト用の名前である旨をキャプションに明記）、動画は特長動画 2・4 を再利用。公開後に PC（1440）・スマホ（390）で画像20枚・動画2本・横はみ出しなしを確認。
 - テーマ 1.3.0（2026-12-15 公開）: 実際のプレイ映像。1本目の作品（必殺技発動！）はキービジュアルのまま右下に小さな窓でループ（`nc_loop_video`／`nc_loop_poster`）、作品ページの特長に音を出せる動画（`.nc-feature--video`・`.nc-sound`）。どの動画も `preload="none"`＋画面に入ってから読み込み・再生、外れたら停止、動きを減らす設定では自動再生せず再生バーを表示。
 - テーマ 1.2.1 までの内容: STUDIO の新しい見出し・本文と改行、日本語の禁則、作品欄（1本目＝大きく、2本目＝作品色の面＋ループ動画、3本目以降は左右交互）、明るい作品ページ、スマホ版の全面的な見直し、作品ごとの OGP 画像（`nc_og_image`）。
@@ -37,6 +39,8 @@
 - 反映方法: テーマは zip（`tar.exe -a -c -f nunchaku.zip nunchaku` を `wordpress/theme` で）を管理画面からアップロード（ログインは原作者。Chrome は `--host-resolver-rules` で Xserver に直接）、内容は PowerShell で `$env:WP_RESOLVE_IP='85.131.213.131'; node tools/wp.mjs sync`（新しい画像のリンクを解決するため 2 回）。
 - 公開後の確認（2026-12-15・1.3.0）: PC（1440）・スマホ（390）・動きを減らす設定で、最初の読み込みで mp4 を 1 本も取りに行かないこと、画面に入った動画だけ読み込んで再生・外れたら停止、音のボタン、5 言語の動画とポスターがすべて 200、実機の Chrome で再生されることを確認。
 ### 本番の問題・確認事項
+- **GA4 のキーイベントが未設定**（play_click・booth_click・match_start・match_complete）。GA4 は受信したイベントが管理画面の一覧に出てから（最長24時間）指定する仕組みのため、2026-12-16 以降に 管理 → データの表示 → イベント → 最近のイベント で星を付ける。
+- 実機スマホでの GA の受信は未確認（スマホ幅 390 の同意バナーの表示は、EEA を模擬してサイト〔手元〕とゲーム〔本番〕で確認済み）。
 - **Cloudflare 経由だと wp-admin・wp-login・wp-json が 403**（Xserver の WordPressセキュリティ設定「国外アクセス制限」が Cloudflare の海外拠点を弾く）。公開ページは問題なし。回避: REST は `.env.local` に `WP_RESOLVE_IP=85.131.213.131`（日本の回線から直接 Xserver へ）、管理画面は `--host-resolver-rules` 付きの Chrome。設定を外すかは原作者の判断待ち。
 - WordPress 7.2 の更新通知あり（未更新）。CloudSecure WP Security 有効。
 - 管理者ユーザー名が CreativeKazoku のサイトと同じ（パスワードを使い回していないか原作者が確認）。

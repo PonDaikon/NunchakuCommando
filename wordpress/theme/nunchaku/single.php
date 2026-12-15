@@ -42,7 +42,7 @@ while ( have_posts() ) :
 			$play = (string) get_post_meta( $game, 'nc_play_url', true );
 			$buy  = (string) get_post_meta( $game, 'nc_buy_url', true );
 			?>
-			<aside class="article-game" style="<?php echo esc_attr( nc_game_style( $game ) ); ?>">
+			<aside class="article-game" data-ga-game="<?php echo esc_attr( nc_ga_game_key( $game ) ); ?>" style="<?php echo esc_attr( nc_game_style( $game ) ); ?>">
 				<div class="article-game__media"><?php echo nc_thumb( $game, 'nc-card' ); // phpcs:ignore ?></div>
 				<div class="article-game__text">
 					<p class="nc-kicker"><?php nc_e( 'この記事のゲーム' ); ?></p>

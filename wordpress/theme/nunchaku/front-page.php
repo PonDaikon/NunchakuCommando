@@ -25,7 +25,7 @@ $nc_catch = get_bloginfo( 'description' ) ? get_bloginfo( 'description' ) : '届
 	$price   = (string) get_post_meta( $gid, 'nc_price_label', true );
 	$states  = nc_game_states( $gid );
 	?>
-	<section class="hero" style="<?php echo esc_attr( nc_game_style( $gid ) ); ?>">
+	<section class="hero" data-ga-game="<?php echo esc_attr( nc_ga_game_key( $gid ) ); ?>" style="<?php echo esc_attr( nc_game_style( $gid ) ); ?>">
 		<div class="hero__media" data-parallax>
 			<picture>
 				<?php if ( $mobile ) : ?>

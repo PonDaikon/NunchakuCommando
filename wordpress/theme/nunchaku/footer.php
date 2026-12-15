@@ -45,6 +45,9 @@ $nc_games = get_posts( array( 'post_type' => 'game', 'posts_per_page' => 6, 'ord
 				<?php endif; ?>
 				<li><a href="<?php echo esc_url( nc_page_url( 'privacy-policy' ) ); ?>"><?php nc_e( 'プライバシーポリシー' ); ?></a></li>
 				<li><a href="<?php echo esc_url( nc_page_url( 'operator' ) ); ?>"><?php nc_e( '運営者情報' ); ?></a></li>
+				<?php if ( nc_ga_id() ) : ?>
+					<li><a href="#" data-nc-consent><?php nc_e( 'Cookie の設定' ); ?></a></li>
+				<?php endif; ?>
 			</ul>
 		</div>
 		<div class="site-footer__lang">

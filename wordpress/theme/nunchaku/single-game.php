@@ -37,7 +37,7 @@ while ( have_posts() ) :
 	?>
 	<article class="game<?php echo nc_game_is_light( $gid ) ? ' game--light' : ''; ?>" style="<?php echo esc_attr( nc_game_style( $gid ) ); ?>">
 
-		<header class="game-hero">
+		<header class="game-hero" data-ga-game="<?php echo esc_attr( nc_ga_game_key( get_the_ID() ) ); ?>">
 			<div class="game-hero__media" data-parallax>
 				<picture>
 					<?php if ( $mobile ) : ?>

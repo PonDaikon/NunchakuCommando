@@ -186,16 +186,53 @@ add_action( 'wp_head', function () {
 	nc_json_ld();
 }, 2 );
 
-/** Google アナリティクス 4（測定 ID が入っているときだけ） */
+/** Google アナリティクス 4 の測定 ID（未設定・形式が違う・ログイン中なら空） */
+function nc_ga_id(): string {
+	// 既定はヌンチャクコマンドーのプロパティ（公式サイトと必殺技発動！で共通。docs/ANALYTICS.md）。カスタマイザーで上書きできる
+	$id = (string) nc_opt( 'nc_ga4_id', 'G-GPKVD4K0NR' );
+	return ( preg_match( '/^G-[A-Z0-9]+$/', $id ) && ! is_user_logged_in() ) ? $id : '';
+}
+
+/** 解析で使う作品の名前（言語によらず日本語版のスラッグ） */
+function nc_ga_game_key( int $id ): string {
+	$ja = function_exists( 'pll_get_post' ) ? (int) pll_get_post( $id, 'ja' ) : 0;
+	return (string) get_post_field( 'post_name', $ja ? $ja : $id );
+}
+
+/** 解析で使う作品の題名（日本語版） */
+function nc_ga_game_title( int $id ): string {
+	$ja = function_exists( 'pll_get_post' ) ? (int) pll_get_post( $id, 'ja' ) : 0;
+	return html_entity_decode( get_the_title( $ja ? $ja : $id ), ENT_QUOTES, 'UTF-8' );
+}
+
+/**
+ * Google アナリティクス 4（測定 ID があるときだけ）。同意・読み込み・イベントは assets/js/analytics.js（docs/ANALYTICS.md）
+ */
 add_action( 'wp_head', function () {
-	$id = nc_opt( 'nc_ga4_id' );
-	if ( ! $id || ! preg_match( '/^G-[A-Z0-9]+$/', $id ) || is_user_logged_in() ) {
+	$id = nc_ga_id();
+	if ( ! $id ) {
 		return;
 	}
-	printf(
-		"<script async src=\"https://www.googletagmanager.com/gtag/js?id=%1\$s\"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','%1\$s');</script>\n",
-		esc_attr( $id )
+	$games = array();
+	foreach ( get_posts( array( 'post_type' => 'game', 'numberposts' => 100, 'post_status' => 'publish', 'lang' => '' ) ) as $g ) {
+		$games[] = array(
+			'slug'  => nc_ga_game_key( $g->ID ),
+			'title' => nc_ga_game_title( $g->ID ),
+			'play'  => (string) get_post_meta( $g->ID, 'nc_play_url', true ),
+			'buy'   => (string) get_post_meta( $g->ID, 'nc_buy_url', true ),
+		);
+	}
+	$type = is_front_page() ? 'top' : ( is_singular( 'game' ) ? 'game' : ( is_singular( 'post' ) ? 'post' : ( is_page() ? 'page' : ( is_post_type_archive( 'game' ) ? 'game_list' : ( is_404() ? '404' : 'archive' ) ) ) ) );
+	$cfg  = array(
+		'id'       => $id,
+		'privacy'  => nc_page_url( 'privacy-policy' ),
+		'pageType' => $type,
+		'game'     => is_singular( 'game' ) ? array( 'slug' => nc_ga_game_key( get_queried_object_id() ), 'title' => nc_ga_game_title( get_queried_object_id() ) ) : null,
+		'games'    => $games,
+		'config'   => array( 'content_group' => $type ),
 	);
+	echo '<script>window.NC_GA=' . wp_json_encode( $cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . ';</script>' . "\n";
+	echo '<script src="' . esc_url( NC_URI . '/assets/js/analytics.js?ver=' . NC_VERSION . '.' . filemtime( NC_DIR . '/assets/js/analytics.js' ) ) . '" defer></script>' . "\n";
 }, 3 );
 
 /** 構造化データ（事実として確かなものだけ） */
