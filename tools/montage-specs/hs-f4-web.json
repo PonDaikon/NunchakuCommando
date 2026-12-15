@@ -1,0 +1,3 @@
+{ "fps": 30, "audio": true, "segments": [{"src":"G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4","from":388.4,"to":402.9}],
+  "outputs": [ { "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/feature-4.mp4", "width": 1280, "height": 720, "bitrate": 2400000 } ],
+  "posters": [ { "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/feature-4-poster.webp", "at": 9.4, "width": 1280, "quality": 0.82 } ] }

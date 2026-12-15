@@ -1,0 +1,253 @@
+{
+  "_note": "必殺技発動！の作品ページ「特徴」（実際のプレイ映像つき）。tools/build-translations.mjs が 日本語の原本（hissatsuwaza.html の nc:features の間）と 各言語版に 書き出す。映像は wordpress/content/media/hissatsuwaza/feature-<n>.mp4（G:/Hissatsuwaza/tools/promo で 収録・編集）",
+  "ja": {
+    "soundOn": "音を出す",
+    "soundOff": "音を消す",
+    "items": [
+      {
+        "kicker": "FEATURE 01 — ELEMENTS & ITEMS",
+        "title": "属性とカテゴリを、<br>自分の場にそろえる。",
+        "body": [
+          "アイテムカードには、火・水・風・光・闇の5つの属性と、剣技・魔法・精霊の3つのカテゴリがあります。毎ターン手札を入れ替えながら1枚ずつ場に出し、手元に伏せた必殺技の条件に近づけていきます。",
+          "ラウンドの始めに受け取る必殺技は3枚。条件は「同じ属性のカードが3枚以上」「アイテム3枚以上＋呪文3枚以上」などさまざまで、どれを狙うかで同じ手札でも打つ手が変わります。"
+        ],
+        "cap": "手札の入れ替えと、アイテムカードの使用"
+      },
+      {
+        "kicker": "FEATURE 02 — SPELL CHECK",
+        "title": "相手の一手に、呪文で割り込む。",
+        "body": [
+          "誰かがカードを場に出したり捨てたりするたびに「呪文チェック」が入ります。出されたアイテムを奪う『強奪の爪』、呪文を無効にする『沈黙の印』、属性やカテゴリを指定してまとめて裏向きにする『属性狩り』。麻雀の「鳴き」のように、自分の番でなくても勝負が動きます。"
+        ],
+        "cap": "呪文チェック（強奪の爪・沈黙の印・属性狩り）"
+      },
+      {
+        "kicker": "FEATURE 03 — ECHO",
+        "title": "使われた呪文を、もう一度。",
+        "body": [
+          "『反響する詠唱』は、場か捨て札にある呪文カードを1枚手札に加え、条件を満たしていればそのまま自分の場に出せる呪文です。一度使われた呪文が、思わぬタイミングでもう一度飛んできます。",
+          "呪文は9種類。使った呪文は自分の場に残り、呪文の枚数を条件にする必殺技にも数えられます。"
+        ],
+        "cap": "反響する詠唱で、呪文をもう一度使う"
+      },
+      {
+        "kicker": "FEATURE 04 — SIGNATURE MOVES",
+        "title": "条件がそろった瞬間、<br>必殺技発動！",
+        "body": [
+          "伏せていた必殺技の条件を満たしたら、自分の番に宣言して得点します。点数の高い必殺技ほど条件は難しく、発動するとカットインの演出とともにそのラウンドが終わります。合計10点を先に獲得したプレイヤーの勝利です。",
+          "必殺技は28種類あります。"
+        ],
+        "cap": "必殺技の発動と、勝利"
+      },
+      {
+        "kicker": "FEATURE 05 — PROGRESSION",
+        "title": "対戦のたびに、<br>経験値と魔晶石。",
+        "body": [
+          "Google ログインして対戦すると、経験値と魔晶石を受け取り、プレイヤーレベルが上がります。条件を満たすと実績を達成して称号を獲得。魔晶石はアイコンやネームプレートなどの装飾品と交換できます。",
+          "装飾品は見た目だけで、対戦の有利・不利はありません。"
+        ],
+        "cap": "対戦報酬（経験値・魔晶石・レベルアップ）"
+      }
+    ]
+  },
+  "en": {
+    "soundOn": "Sound on",
+    "soundOff": "Mute",
+    "items": [
+      {
+        "kicker": "FEATURE 01 — ELEMENTS & ITEMS",
+        "title": "Line up attributes and categories on your field.",
+        "body": [
+          "Item cards carry one of five attributes — Fire, Water, Wind, Light and Dark — and one of three categories — Blade, Magic and Spirit. Each turn you swap cards in your hand and place one on your field, edging closer to the conditions of the skills you hold face down.",
+          "You receive three skill cards at the start of each round. Conditions vary — “3 or more cards of the same attribute”, “3 or more items + 3 or more spells” and more — so which one you chase changes how you play the very same hand."
+        ],
+        "cap": "Swapping cards and playing items"
+      },
+      {
+        "kicker": "FEATURE 02 — SPELL CHECK",
+        "title": "Cut in on your opponent’s move.",
+        "body": [
+          "Every time someone places or discards a card, a “spell check” follows. Claws of Plunder steals the item just played, Seal of Silence cancels a spell, and Element Hunt flips every card of a chosen attribute or category face down. Like calling a tile in mahjong, the game can turn even when it is not your turn."
+        ],
+        "cap": "Spell check (Claws of Plunder, Seal of Silence, Element Hunt)"
+      },
+      {
+        "kicker": "FEATURE 03 — ECHO",
+        "title": "Cast a used spell once more.",
+        "body": [
+          "Echoing Incantation adds one spell card from the field or the discard pile to your hand — and if its conditions are met, you may play it onto your field right away. A spell that has already been used can come flying back when no one expects it.",
+          "There are 9 spells. Spells you cast stay on your field and count toward skills that need spells."
+        ],
+        "cap": "Using a spell again with Echoing Incantation"
+      },
+      {
+        "kicker": "FEATURE 04 — SIGNATURE MOVES",
+        "title": "The moment it all lines up — unleash your skill!",
+        "body": [
+          "When you meet the condition of a face-down skill, declare it on your turn to score. The more points a skill is worth, the harder its condition. A cut-in plays and the round ends. The first player to reach 10 points in total wins.",
+          "There are 28 different skills."
+        ],
+        "cap": "Unleashing a skill — and winning"
+      },
+      {
+        "kicker": "FEATURE 05 — PROGRESSION",
+        "title": "Every match earns XP and Crystals.",
+        "body": [
+          "Sign in with Google and every match earns XP and Crystals and raises your player level. Meet the conditions to unlock achievements and earn titles. Trade Crystals for icons, nameplates and other cosmetics.",
+          "Cosmetics are purely visual and never affect a match."
+        ],
+        "cap": "Match rewards: XP, Crystals and a level-up"
+      }
+    ]
+  },
+  "ko": {
+    "soundOn": "소리 켜기",
+    "soundOff": "소리 끄기",
+    "items": [
+      {
+        "kicker": "FEATURE 01 — ELEMENTS & ITEMS",
+        "title": "속성과 카테고리를 자신의 필드에 모은다.",
+        "body": [
+          "아이템 카드에는 불・물・바람・빛・어둠의 5가지 속성과 검술・마법・정령의 3가지 카테고리가 있습니다. 매 턴 패를 교체하며 한 장씩 필드에 내고, 손에 엎어 둔 필살기의 조건에 가까워져 갑니다.",
+          "라운드 시작에 받는 필살기는 3장. 조건은 「같은 속성의 카드가 3장 이상」「아이템 3장 이상＋주문 3장 이상」 등 다양해서, 무엇을 노리느냐에 따라 같은 패라도 두는 수가 달라집니다."
+        ],
+        "cap": "패 교체와 아이템 카드 사용"
+      },
+      {
+        "kicker": "FEATURE 02 — SPELL CHECK",
+        "title": "상대의 한 수에 주문으로 끼어든다.",
+        "body": [
+          "누군가 카드를 필드에 내거나 버릴 때마다 「주문 체크」가 들어갑니다. 방금 낸 아이템을 빼앗는 『강탈의 발톱』, 주문을 무효로 만드는 『침묵의 인장』, 속성이나 카테고리를 지정해 한꺼번에 뒤집는 『속성 사냥』. 마작의 「울기」처럼, 자기 차례가 아니어도 승부가 움직입니다."
+        ],
+        "cap": "주문 체크 (강탈의 발톱・침묵의 인장・속성 사냥)"
+      },
+      {
+        "kicker": "FEATURE 03 — ECHO",
+        "title": "사용된 주문을 한 번 더.",
+        "body": [
+          "『메아리치는 영창』은 필드나 버린 카드에 있는 주문 카드 1장을 패에 넣고, 조건을 만족하면 그대로 자신의 필드에 낼 수 있는 주문입니다. 한 번 사용된 주문이 뜻밖의 타이밍에 다시 날아옵니다.",
+          "주문은 9종류. 사용한 주문은 자신의 필드에 남아, 주문의 장수를 조건으로 하는 필살기에도 셀 수 있습니다."
+        ],
+        "cap": "메아리치는 영창으로 주문을 한 번 더"
+      },
+      {
+        "kicker": "FEATURE 04 — SIGNATURE MOVES",
+        "title": "조건이 갖춰진 순간, 필살기 발동!",
+        "body": [
+          "엎어 둔 필살기의 조건을 만족하면 자신의 차례에 선언하고 득점합니다. 점수가 높은 필살기일수록 조건이 어렵고, 발동하면 컷인 연출과 함께 그 라운드가 끝납니다. 합계 10점을 먼저 얻은 플레이어가 승리합니다.",
+          "필살기는 28종류입니다."
+        ],
+        "cap": "필살기 발동과 승리"
+      },
+      {
+        "kicker": "FEATURE 05 — PROGRESSION",
+        "title": "대전할 때마다 경험치와 마정석.",
+        "body": [
+          "Google 로그인 후 대전하면 경험치와 마정석을 받고 플레이어 레벨이 오릅니다. 조건을 만족하면 업적을 달성해 칭호를 획득. 마정석은 아이콘이나 네임플레이트 등의 장식품과 교환할 수 있습니다.",
+          "장식품은 겉모습만 바뀌며, 대전의 유불리에는 영향이 없습니다."
+        ],
+        "cap": "대전 보상(경험치·마정석·레벨 업)"
+      }
+    ]
+  },
+  "zh-hans": {
+    "soundOn": "开启声音",
+    "soundOff": "关闭声音",
+    "items": [
+      {
+        "kicker": "FEATURE 01 — ELEMENTS & ITEMS",
+        "title": "在自己的场上凑齐属性与类别。",
+        "body": [
+          "道具卡拥有火・水・风・光・暗5种属性，以及剑技・魔法・精灵3种类别。每回合一边替换手牌，一边把一张卡打到场上，逐步接近面朝下放在手边的必杀技的条件。",
+          "每轮开始时会拿到3张必杀技卡。条件有“同属性的卡3张以上”“道具3张以上＋咒文3张以上”等多种，瞄准哪一张，同样的手牌也会打出不同的策略。"
+        ],
+        "cap": "替换手牌与使用道具卡"
+      },
+      {
+        "kicker": "FEATURE 02 — SPELL CHECK",
+        "title": "用咒文打断对手的一步。",
+        "body": [
+          "每当有人把卡牌打到场上或弃掉时，都会进行“咒文检查”。夺走刚打出道具的《强夺之爪》、使咒文无效的《沉默之印》、指定属性或类别将其全部翻面的《属性狩猎》。就像麻将里的“鸣牌”，即使不是自己的回合，局势也会变化。"
+        ],
+        "cap": "咒文检查（强夺之爪・沉默之印・属性狩猎）"
+      },
+      {
+        "kicker": "FEATURE 03 — ECHO",
+        "title": "让用过的咒文再来一次。",
+        "body": [
+          "《回响咏唱》可以把场上或弃牌堆中的1张咒文卡加入手牌，满足条件时还能直接打到自己的场上。已经用过的咒文，会在意想不到的时机再次飞来。",
+          "咒文共9种。使用过的咒文会留在自己的场上，也计入以咒文数量为条件的必杀技。"
+        ],
+        "cap": "用回响咏唱再次使用咒文"
+      },
+      {
+        "kicker": "FEATURE 04 — SIGNATURE MOVES",
+        "title": "条件凑齐的瞬间，必杀技发动！",
+        "body": [
+          "满足面朝下的必杀技的条件后，在自己的回合宣言即可得分。分数越高的必杀技条件越难，发动后会播放插入演出，并结束这一轮。最先累计获得10分的玩家获胜。",
+          "必杀技共有28种。"
+        ],
+        "cap": "必杀技的发动与胜利"
+      },
+      {
+        "kicker": "FEATURE 05 — PROGRESSION",
+        "title": "每次对战，都能获得经验值与魔晶石。",
+        "body": [
+          "使用 Google 登录后对战，可获得经验值与魔晶石，提升玩家等级。满足条件即可达成成就、获得称号。魔晶石可以兑换头像、名牌等装饰品。",
+          "装饰品只改变外观，不影响对战的优劣。"
+        ],
+        "cap": "对战奖励（经验值・魔晶石・等级提升）"
+      }
+    ]
+  },
+  "zh-hant": {
+    "soundOn": "開啟聲音",
+    "soundOff": "關閉聲音",
+    "items": [
+      {
+        "kicker": "FEATURE 01 — ELEMENTS & ITEMS",
+        "title": "在自己的場上湊齊屬性與類別。",
+        "body": [
+          "道具卡擁有火・水・風・光・暗5種屬性，以及劍技・魔法・精靈3種類別。每回合一邊替換手牌，一邊把一張卡打到場上，逐步接近面朝下放在手邊的必殺技的條件。",
+          "每輪開始時會拿到3張必殺技卡。條件有「同屬性的卡3張以上」「道具3張以上＋咒文3張以上」等多種，瞄準哪一張，同樣的手牌也會打出不同的策略。"
+        ],
+        "cap": "替換手牌與使用道具卡"
+      },
+      {
+        "kicker": "FEATURE 02 — SPELL CHECK",
+        "title": "用咒文打斷對手的一步。",
+        "body": [
+          "每當有人把卡牌打到場上或棄掉時，都會進行「咒文檢查」。奪走剛打出道具的《強奪之爪》、使咒文無效的《沉默之印》、指定屬性或類別將其全部翻面的《屬性狩獵》。就像麻將裡的「鳴牌」，即使不是自己的回合，局勢也會變化。"
+        ],
+        "cap": "咒文檢查（強奪之爪・沉默之印・屬性狩獵）"
+      },
+      {
+        "kicker": "FEATURE 03 — ECHO",
+        "title": "讓用過的咒文再來一次。",
+        "body": [
+          "《回響詠唱》可以把場上或棄牌堆中的1張咒文卡加入手牌，滿足條件時還能直接打到自己的場上。已經用過的咒文，會在意想不到的時機再次飛來。",
+          "咒文共9種。使用過的咒文會留在自己的場上，也計入以咒文數量為條件的必殺技。"
+        ],
+        "cap": "用回響詠唱再次使用咒文"
+      },
+      {
+        "kicker": "FEATURE 04 — SIGNATURE MOVES",
+        "title": "條件湊齊的瞬間，必殺技發動！",
+        "body": [
+          "滿足面朝下的必殺技的條件後，在自己的回合宣言即可得分。分數越高的必殺技條件越難，發動後會播放插入演出，並結束這一輪。最先累計獲得10分的玩家獲勝。",
+          "必殺技共有28種。"
+        ],
+        "cap": "必殺技的發動與勝利"
+      },
+      {
+        "kicker": "FEATURE 05 — PROGRESSION",
+        "title": "每次對戰，都能獲得經驗值與魔晶石。",
+        "body": [
+          "使用 Google 登入後對戰，可獲得經驗值與魔晶石，提升玩家等級。滿足條件即可達成成就、獲得稱號。魔晶石可以兌換頭像、名牌等裝飾品。",
+          "裝飾品只改變外觀，不影響對戰的優劣。"
+        ],
+        "cap": "對戰獎勵（經驗值・魔晶石・等級提升）"
+      }
+    ]
+  }
+}

@@ -87,6 +87,7 @@ function nc_game_fields(): array {
 		'nc_hero_mobile'    => array( 'label' => 'キービジュアル（スマホ用・縦長）', 'type' => 'image', 'help' => '未設定ならアイキャッチ画像を使う' ),
 		'nc_og_image'       => array( 'label' => 'SNS で共有したときの画像（OGP・1200×630）', 'type' => 'image', 'help' => '未設定ならアイキャッチ画像を使う' ),
 		'nc_loop_video'     => array( 'label' => 'トップページの作品欄で流す短い動画（MP4 の URL）', 'type' => 'url', 'help' => '音なし・くり返し再生。未設定ならアイキャッチ画像' ),
+		'nc_loop_poster'    => array( 'label' => '短い動画のポスター画像', 'type' => 'image', 'help' => '動画を読み込むまで・自動再生できないとき・動きを減らす設定のときに表示。未設定ならアイキャッチ画像' ),
 		'nc_pv_url'         => array( 'label' => 'プロモーション動画の URL', 'type' => 'url', 'help' => 'YouTube の URL、または MP4 の URL。未設定なら動画の欄を表示しない' ),
 		'nc_play_url'       => array( 'label' => 'プレイ URL（デジタル版）', 'type' => 'url' ),
 		'nc_play_label'     => array( 'label' => 'プレイボタンの文言', 'type' => 'text', 'help' => '例: ブラウザで無料プレイ' ),

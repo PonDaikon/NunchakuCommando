@@ -1,0 +1,2 @@
+{ "fps": 60, "audio": true, "segments": [{"src":"G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4","from":402.9,"to":414.6,"crop":[0.15,0,0.7,1]}],
+  "outputs": [ { "path": "G:/Hissatsuwaza/tools/promo/out/edited/feature-5-1080p60.mp4", "width": 1920, "height": 1080, "bitrate": 16000000 } ] }

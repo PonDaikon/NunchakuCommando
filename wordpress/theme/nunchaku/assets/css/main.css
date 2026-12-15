@@ -1166,3 +1166,53 @@ body:not(.has-hero) .brand__mark { filter: invert(1); }
 	.member__bio { font-size: 14.5px; }
 	.notfound__title { font-size: 28px; }
 }
+
+/* ==========================================================================
+   実際のプレイ映像（1.3.0）
+   - トップの 1 本目: キービジュアルは そのまま、右下に 小さな 窓で プレイ映像
+   - 作品ページの 特徴: 図の かわりに 短い プレイ映像（音は ボタンで 出せる）
+   ========================================================================== */
+.game-tile__media { position: relative; }
+.game-tile__clip {
+	position: absolute; right: clamp(12px, 1.8vw, 28px); bottom: clamp(12px, 1.8vw, 28px);
+	width: 40%; aspect-ratio: 16 / 9; overflow: hidden;
+	border-radius: clamp(8px, 0.9vw, 14px); background: #0d0b14;
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); outline: 1px solid rgba(255, 255, 255, 0.28); outline-offset: -1px;
+}
+.game-tile__clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-colorize]:hover .game-tile__clip video { transform: none; }
+.game-tile__clip-label {
+	position: absolute; left: 10px; top: 8px;
+	font-family: var(--display); font-size: 10px; font-weight: 700; font-stretch: 112%; letter-spacing: 0.22em;
+	color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); pointer-events: none;
+}
+@media (max-width: 760px) {
+	.game-tile__clip { width: 50%; right: var(--gutter); bottom: 14px; border-radius: 8px; }
+	.game-tile__clip-label { left: 8px; top: 6px; font-size: 9px; }
+}
+
+.nc-feature--video .wp-block-media-text__media { width: 100%; }
+.nc-feature--video .nc-video { position: relative; display: block; }
+.nc-feature--video video {
+	display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+	border-radius: clamp(10px, 1.2vw, 18px); background: #000;
+	box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+.nc-feature--video figcaption { margin-top: 10px; font-size: 12px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.56); }
+.nc-sound {
+	position: absolute; right: 12px; bottom: 12px; /* 右上は ゲームの ターン表示に 重なるので 右下 */
+	display: inline-flex; align-items: center; gap: 6px;
+	padding: 7px 12px 7px 10px; border: 0; border-radius: 999px;
+	background: rgba(10, 8, 16, 0.62); color: #fff; font-size: 12px; font-weight: 700; line-height: 1;
+	backdrop-filter: blur(6px); cursor: pointer; transition: background 0.3s;
+}
+.nc-sound[hidden] { display: none; }
+.nc-sound:hover, .nc-sound:focus-visible { background: rgba(10, 8, 16, 0.85); }
+.nc-sound svg { width: 16px; height: 16px; }
+.nc-sound[aria-pressed="true"] { background: var(--game, #f2b024); color: #111; }
+.nc-sound .is-on, .nc-sound[aria-pressed="true"] .is-off { display: none; }
+.nc-sound[aria-pressed="true"] .is-on { display: inline; }
+@media (max-width: 760px) {
+	.nc-feature--video .wp-block-media-text__media { width: 100%; }
+	.nc-sound { right: 8px; bottom: 8px; padding: 6px 10px 6px 8px; font-size: 11px; }
+}

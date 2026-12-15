@@ -6,6 +6,7 @@
  * 並び方（作品が増えても崩れないよう、順番で形を決める）
  *   1 本目 lead  : 横長の大きな絵（左）＋ 文字（右）
  *   2 本目 spot  : 作品の色の面を敷き、横長の大きな絵（右・画面の端まで）＋ 文字（左）。短い動画があれば流す
+ *   （1 本目に 短い動画が あるときは、キービジュアルの 右下に 小さな 窓で 流す）
  *   3 本目以降   : 縦長の絵を左右にずらして交互に
  *
  * @var array $args { game: WP_Post, index: int }
@@ -17,6 +18,8 @@ $states = nc_game_states( $gid );
 $meta   = nc_game_meta_line( $gid );
 $label  = (string) get_post_meta( $gid, 'nc_label', true );
 $loop   = (string) get_post_meta( $gid, 'nc_loop_video', true );
+$lposter = (int) get_post_meta( $gid, 'nc_loop_poster', true );
+$poster = $lposter ? (string) wp_get_attachment_image_url( $lposter, 'nc-wide' ) : (string) get_the_post_thumbnail_url( $gid, 'nc-wide' );
 $type   = 0 === $i ? 'lead' : ( 1 === $i ? 'spot' : ( 0 === $i % 2 ? 'right' : 'left' ) );
 $wide   = in_array( $type, array( 'lead', 'spot' ), true );
 $tall   = (int) get_post_meta( $gid, 'nc_hero_mobile', true );
@@ -24,8 +27,13 @@ $light  = nc_game_is_light( $gid );
 ?>
 <article class="game-tile game-tile--<?php echo esc_attr( $type . ( $light ? ' is-light' : '' ) ); ?>" style="<?php echo esc_attr( nc_game_style( $gid ) ); ?>" data-reveal data-colorize>
 	<a class="game-tile__media" href="<?php echo esc_url( get_permalink( $g ) ); ?>" tabindex="-1" aria-hidden="true">
-		<?php if ( $wide && $loop ) : ?>
-			<video class="game-tile__img" src="<?php echo esc_url( $loop ); ?>" poster="<?php echo esc_url( (string) get_the_post_thumbnail_url( $gid, 'nc-wide' ) ); ?>" muted loop playsinline autoplay preload="none" data-autoplay></video>
+		<?php if ( 'lead' === $type && $loop ) : ?>
+			<?php // 1 本目: キービジュアルは そのまま。実際の プレイ映像を 右下に 小さく 重ねる ?>
+			<?php echo nc_thumb( $gid, 'nc-wide', 'game-tile__img' ); // phpcs:ignore ?>
+			<span class="game-tile__clip"><video src="<?php echo esc_url( $loop ); ?>" poster="<?php echo esc_url( $poster ); ?>" muted loop playsinline preload="none" data-autoplay></video><span class="game-tile__clip-label">GAMEPLAY</span></span>
+		<?php elseif ( $wide && $loop ) : ?>
+			<?php // 音なし・くり返し。再生は main.js が 画面に 入っている 間だけ（autoplay 属性は 付けない: 最初に まとめて 読み込まない・動きを減らす 設定を 守る） ?>
+			<video class="game-tile__img" src="<?php echo esc_url( $loop ); ?>" poster="<?php echo esc_url( $poster ); ?>" muted loop playsinline preload="none" data-autoplay></video>
 		<?php elseif ( ! $wide && $tall ) : ?>
 			<?php echo wp_get_attachment_image( $tall, 'nc-tall', false, array( 'class' => 'game-tile__img', 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) ); ?>
 		<?php else : ?>

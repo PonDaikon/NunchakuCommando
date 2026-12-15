@@ -32,7 +32,7 @@
     "devTitle": "いま、開発中です。",
     "dev": [["遊べる人数", "1台で1〜4人。CPU が加わって、最大8匹で遊ぶミニゲームもあります。"], ["オンライン対戦", "開発・テスト中です。"], ["発売時期・対応機種", "未定です。決まりしだい、このページと X でお知らせします。"]],
     "statement": "伸びるほど、<em>おもしろい</em>。",
-    "games": {"sumo": "ねこねこ おおずもう", "tug": "のびのび つなひき", "chairs": "ねこいすとりゲーム", "ball": "けいとだま サッカー", "water": "びしょぬれ だいさくせん", "fish": "おさかな そうだつせん", "tiles": "あしもとが なくなるにゃ！", "spin": "ぐるぐる パニック", "plush": "ぬいぐるみ だいさくせん", "race": "ねこねこ しょうがいぶつ レース"},
+    "games": {"sumo": "ねこねこ おおずもう", "tug": "のびのび つなひき", "chairs": "ねこいすとりゲーム", "ball": "けいとだま サッカー", "water": "びしょぬれ だいさくせん", "fish": "おさかな そうだつせん", "tiles": "あしもとが なくなるにゃ！", "spin": "ぐるぐる パニック", "plush": "ぬいぐるみ だいさくせん", "race": "ねこねこ しょうがいぶつ レース", "territory": "ナワバリ大作戦"},
     "alt": {"stages": "ミニゲームのステージ9種類の全体図", "chars": "着せかえた猫たち8匹の正面の姿", "shot": "『のび〜るねこ』のプレイ画面"}
   },
   "en": {
@@ -67,7 +67,7 @@
     "devTitle": "Now in development.",
     "dev": [["Players", "1–4 on one device. Some minigames add CPU cats for up to 8."], ["Online play", "In development and testing."], ["Release date and platforms", "Not decided yet. We will announce them on this page and on X."]],
     "statement": "The more it stretches, the more <em>fun</em> it gets.",
-    "games": {"sumo": "Cat Sumo", "tug": "Stretchy Tug-of-War", "chairs": "Cat Musical Chairs", "ball": "Yarn-Ball Soccer", "water": "Soaking Wet Battle", "fish": "Fish Scramble", "tiles": "The Floor Is Vanishing!", "spin": "Spin Panic", "plush": "Plush Toy Operation", "race": "Cat Obstacle Race"},
+    "games": {"sumo": "Cat Sumo", "tug": "Stretchy Tug-of-War", "chairs": "Cat Musical Chairs", "ball": "Yarn-Ball Soccer", "water": "Soaking Wet Battle", "fish": "Fish Scramble", "tiles": "The Floor Is Vanishing!", "spin": "Spin Panic", "plush": "Plush Toy Operation", "race": "Cat Obstacle Race", "territory": "Turf Takeover"},
     "alt": {"stages": "Overview of nine minigame stages", "chars": "Eight dressed-up cats seen from the front", "shot": "Nobiru Neko gameplay screen"}
   },
   "ko": {
@@ -102,7 +102,7 @@
     "devTitle": "지금, 개발 중입니다.",
     "dev": [["플레이 인원", "기기 1대로 1~4명. CPU가 더해져 최대 8마리로 즐기는 미니게임도 있습니다."], ["온라인 대전", "개발·테스트 중입니다."], ["발매 시기·대응 기종", "미정입니다. 정해지는 대로 이 페이지와 X에서 알려 드리겠습니다."]],
     "statement": "늘어날수록, <em>재미있다</em>.",
-    "games": {"sumo": "냥냥 스모", "tug": "쭈욱쭈욱 줄다리기", "chairs": "냥이 의자 뺏기", "ball": "털실 공 축구", "water": "흠뻑 젖는 대작전", "fish": "생선 쟁탈전", "tiles": "발밑이 사라진다냥!", "spin": "빙글빙글 패닉", "plush": "인형 대작전", "race": "냥냥 장애물 레이스"},
+    "games": {"sumo": "냥냥 스모", "tug": "쭈욱쭈욱 줄다리기", "chairs": "냥이 의자 뺏기", "ball": "털실 공 축구", "water": "흠뻑 젖는 대작전", "fish": "생선 쟁탈전", "tiles": "발밑이 사라진다냥!", "spin": "빙글빙글 패닉", "plush": "인형 대작전", "race": "냥냥 장애물 레이스", "territory": "영역 대작전"},
     "alt": {"stages": "미니게임 스테이지 9종의 전경", "chars": "옷을 갈아입은 고양이 8마리의 정면 모습", "shot": "『노비루 네코』 플레이 화면"}
   },
   "zh-hans": {
@@ -137,7 +137,7 @@
     "devTitle": "目前正在开发中。",
     "dev": [["游戏人数", "一台设备1～4人。部分迷你游戏会加入电脑猫，最多8只一起玩。"], ["在线对战", "正在开发和测试中。"], ["发售时间・对应平台", "尚未确定。确定后会在本页面和 X 上公布。"]],
     "statement": "伸得越长，越<em>有趣</em>。",
-    "games": {"sumo": "猫猫相扑大赛", "tug": "伸伸拔河", "chairs": "猫咪抢椅子", "ball": "毛线球足球", "water": "湿透大作战", "fish": "鱼儿争夺战", "tiles": "脚下的地板不见了喵！", "spin": "转圈圈恐慌", "plush": "玩偶大作战", "race": "猫猫障碍赛跑"},
+    "games": {"sumo": "猫猫相扑大赛", "tug": "伸伸拔河", "chairs": "猫咪抢椅子", "ball": "毛线球足球", "water": "湿透大作战", "fish": "鱼儿争夺战", "tiles": "脚下的地板不见了喵！", "spin": "转圈圈恐慌", "plush": "玩偶大作战", "race": "猫猫障碍赛跑", "territory": "地盘大作战"},
     "alt": {"stages": "9种迷你游戏关卡的全景", "chars": "8只换装后的猫咪正面", "shot": "《Nobiru Neko》游戏画面"}
   },
   "zh-hant": {
@@ -172,7 +172,7 @@
     "devTitle": "目前正在開發中。",
     "dev": [["遊戲人數", "一台裝置1～4人。部分迷你遊戲會加入電腦貓，最多8隻一起玩。"], ["線上對戰", "正在開發和測試中。"], ["發售時間・對應平台", "尚未確定。確定後會在本頁面和 X 上公布。"]],
     "statement": "伸得越長，越<em>有趣</em>。",
-    "games": {"sumo": "貓貓相撲大賽", "tug": "伸伸拔河", "chairs": "貓咪搶椅子", "ball": "毛線球足球", "water": "濕透大作戰", "fish": "魚兒爭奪戰", "tiles": "腳下的地板不見了喵！", "spin": "轉圈圈恐慌", "plush": "玩偶大作戰", "race": "貓貓障礙賽跑"},
+    "games": {"sumo": "貓貓相撲大賽", "tug": "伸伸拔河", "chairs": "貓咪搶椅子", "ball": "毛線球足球", "water": "濕透大作戰", "fish": "魚兒爭奪戰", "tiles": "腳下的地板不見了喵！", "spin": "轉圈圈恐慌", "plush": "玩偶大作戰", "race": "貓貓障礙賽跑", "territory": "地盤大作戰"},
     "alt": {"stages": "9種迷你遊戲關卡的全景", "chars": "8隻換裝後的貓咪正面", "shot": "《Nobiru Neko》遊戲畫面"}
   }
 }

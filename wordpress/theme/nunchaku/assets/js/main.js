@@ -53,17 +53,38 @@
 	}
 
 	// 音なしの短い動画: 画面に入っている間だけ再生（動きを減らす設定なら止めたまま）
+	// preload="none" のまま置き、画面に近づいてから読み込む（最初に まとめて 読み込まない）。自動再生できなければ ポスターのまま
 	const loops = document.querySelectorAll('video[data-autoplay]');
 	if (reduce) {
-		loops.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+		// 動きを減らす設定: 自動では 動かさない。作品ページの 動画だけ 操作できるように（再生バーで 操作）
+		loops.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); if (v.closest('.nc-feature--video')) v.controls = true; });
+		document.querySelectorAll('.nc-sound').forEach((b) => { b.hidden = true; }); // 再生バーの 音量で 足りる（下に 重なるので 隠す）
 	} else if ('IntersectionObserver' in window) {
 		const vo = new IntersectionObserver((entries) => {
 			for (const e of entries) {
-				if (e.isIntersecting) { const p = e.target.play(); if (p) p.catch(() => {}); } else e.target.pause();
+				const v = e.target;
+				if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
 			}
 		}, { threshold: 0.2 });
 		loops.forEach((v) => { v.removeAttribute('autoplay'); vo.observe(v); });
 	}
+	// 作品ページの プレイ映像: 音を 出す／消す（音を 出せるのは 1 本だけ）
+	document.querySelectorAll('.nc-sound').forEach((b) => {
+		const v = b.parentElement.querySelector('video');
+		if (!v) return;
+		b.addEventListener('click', () => {
+			const on = v.muted;
+			document.querySelectorAll('.nc-sound[aria-pressed="true"]').forEach((o) => {
+				if (o === b) return;
+				o.setAttribute('aria-pressed', 'false');
+				const ov = o.parentElement.querySelector('video');
+				if (ov) ov.muted = true;
+			});
+			v.muted = !on;
+			b.setAttribute('aria-pressed', on ? 'true' : 'false');
+			if (on) { if (v.preload === 'none') v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); }
+		});
+	});
 
 	// キービジュアルをゆっくり動かす
 	const par = document.querySelector('[data-parallax]');

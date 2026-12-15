@@ -88,6 +88,8 @@ async function heroWide() {
   { web: 'hero-wide.webp', webW: 2400 });
 }
 if (process.env.ONLY === 'hero') { await heroTall(); await heroWide(); await browser.close(); process.exit(0); }
+// ONLY=video node tools/compose-nobiruneko.mjs で 動画と ポスターだけ（画像は そのまま）
+if (process.env.ONLY !== 'video') {
 await heroTall();
 await heroWide();
 
@@ -185,6 +187,8 @@ await toWebp(fs.readFileSync(path.join(OUT, 'og-1200x630.png')), path.join(WEB, 
   console.log('作成 logo-transparent');
 }
 
+}
+
 // ---- 7. 動画（原寸 1080p はそのまま保管。サイトには 720p の軽い版）
 const VIDEOS = ['sumo', 'tug', 'chairs', 'water', 'fish', 'ball', 'snow', 'plush', 'spin', 'race', 'territory'];
 for (const v of VIDEOS) {
@@ -193,11 +197,16 @@ for (const v of VIDEOS) {
     if (fs.existsSync(f)) fs.copyFileSync(f, path.join(OUT, 'video', v + s + '.mp4'));
   }
 }
-for (const v of ['sumo', 'tug', 'chairs', 'water']) fs.copyFileSync(path.join(VID, v + '_web.mp4'), path.join(WEB, `play-${v}.mp4`));
+// サイトの 4 本（2026-12-15: 障害物レース・ナワバリ・つなひき・びしょぬれ。おおずもう・いすとりは掲載をやめたが、原本は Promo に保管）
+// 障害物レース・ナワバリは 撮り直し（Promo/capture-20261215-video3。群れを 追う カメラ）から、いちばん 良い 区間を 選んだ
+const VID3 = path.join(PROMO, 'capture-20261215-video3', 'video');
+const SITE = { race: path.join(VID3, 'race_pack_web_00.mp4'), territory: path.join(VID3, 'territory_zone_web_10.mp4'), tug: path.join(VID, 'tug_web.mp4'), water: path.join(VID, 'water_web.mp4') };
+for (const [v, f] of Object.entries(SITE)) fs.copyFileSync(f, path.join(WEB, `play-${v}.mp4`));
+for (const f of fs.readdirSync(VID3)) fs.copyFileSync(path.join(VID3, f), path.join(OUT, 'video', f));
 
 // 動画のポスター画像（動画の 1 秒目）
 const vp = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-for (const v of ['sumo', 'tug', 'chairs', 'water']) {
+for (const v of Object.keys(SITE)) {
   const tmp = path.join(OUT, '_poster.html');
   fs.writeFileSync(tmp, `<body style="margin:0;background:#000"><video id="v" muted preload="auto" src="${pathToFileURL(path.join(WEB, `play-${v}.mp4`)).href}" style="width:1280px;height:720px;display:block"></video></body>`);
   await vp.goto(pathToFileURL(tmp).href);

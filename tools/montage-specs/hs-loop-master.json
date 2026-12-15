@@ -1,0 +1,50 @@
+{
+ "fps": 60,
+ "audio": true,
+ "loopBlend": 0.4,
+ "segments": [
+  {
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
+   "from": 12.9,
+   "to": 15.5
+  },
+  {
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
+   "from": 18.6,
+   "to": 20.6
+  },
+  {
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
+   "from": 23.5,
+   "to": 27.3
+  },
+  {
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
+   "from": 57.3,
+   "to": 59.7
+  },
+  {
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
+   "from": 95.5,
+   "to": 97.7
+  },
+  {
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
+   "from": 396.7,
+   "to": 399.8
+  },
+  {
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
+   "from": 400,
+   "to": 402.4
+  }
+ ],
+ "outputs": [
+  {
+   "path": "G:/Hissatsuwaza/tools/promo/out/edited/loop-digest-1080p60.mp4",
+   "width": 1920,
+   "height": 1080,
+   "bitrate": 16000000
+  }
+ ]
+}

@@ -6,6 +6,7 @@
  "nc_kind":"both","nc_digital_status":"beta","nc_analog_status":"sale",
  "nc_color":"#f2b024","nc_bg":"#0d0b14",
  "nc_logo":"media:hissatsuwaza-logo.png","nc_hero_mobile":"media:hissatsuwaza-kv-tall.webp",
+ "nc_loop_video":"{{media:hissatsuwaza/loop.mp4}}","nc_loop_poster":"media:hissatsuwaza/loop-poster.webp",
  "nc_pv_url":"",
  "nc_play_url":"https://hissatsuwaza.nunchaku-commando.com/","nc_play_label":"ブラウザで無料プレイ",
  "nc_buy_url":"https://booth.pm/ja/items/7626059","nc_buy_label":"アナログ版を BOOTH で購入",
@@ -42,35 +43,27 @@
 <!-- /wp:image --></figure>
 <!-- /wp:gallery -->
 
-<!-- wp:media-text {"mediaType":"image","className":"nc-feature"} -->
-<div class="wp-block-media-text is-stacked-on-mobile nc-feature"><figure class="wp-block-media-text__media"><img src="{{media:cards/SK28.webp}}" alt="必殺技カード「元素の調和」"/></figure><div class="wp-block-media-text__content"><!-- wp:paragraph {"className":"nc-kicker"} -->
-<p class="nc-kicker">FEATURE 01 — SIGNATURE MOVES</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">勝ち筋は、毎ラウンド変わる。</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>ラウンドの始めに、必殺技カードを3枚ずつ受け取ります。条件は「同じ属性のカードが3枚以上」「アイテム3枚以上＋呪文3枚以上」などさまざま。点数の高い必殺技ほど条件は難しくなります。手元の3枚のどれを狙うかで、同じ手札でも打つ手が変わります。</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>属性は火・水・風・光・闇の5種類、カテゴリは剣技・魔法・精霊の3種類。必殺技は28種類あります。</p>
-<!-- /wp:paragraph --></div></div>
-<!-- /wp:media-text -->
+<!-- nc:features -->
+<!-- wp:html -->
+<div class="wp-block-media-text is-stacked-on-mobile nc-feature nc-feature--video"><figure class="wp-block-media-text__media"><span class="nc-video"><video src="{{media:hissatsuwaza/feature-1.mp4}}" poster="{{media:hissatsuwaza/feature-1-poster.webp}}" muted loop playsinline preload="none" data-autoplay aria-label="手札の入れ替えと、アイテムカードの使用"></video><button type="button" class="nc-sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span class="is-off">音を出す</span><span class="is-on">音を消す</span></button></span><figcaption>手札の入れ替えと、アイテムカードの使用</figcaption></figure><div class="wp-block-media-text__content"><p class="nc-kicker">FEATURE 01 — ELEMENTS & ITEMS</p><h3 class="wp-block-heading">属性とカテゴリを、<br>自分の場にそろえる。</h3><p>アイテムカードには、火・水・風・光・闇の5つの属性と、剣技・魔法・精霊の3つのカテゴリがあります。毎ターン手札を入れ替えながら1枚ずつ場に出し、手元に伏せた必殺技の条件に近づけていきます。</p><p>ラウンドの始めに受け取る必殺技は3枚。条件は「同じ属性のカードが3枚以上」「アイテム3枚以上＋呪文3枚以上」などさまざまで、どれを狙うかで同じ手札でも打つ手が変わります。</p></div></div>
+<!-- /wp:html -->
 
-<!-- wp:media-text {"mediaPosition":"right","mediaType":"image","className":"nc-feature"} -->
-<div class="wp-block-media-text has-media-on-the-right is-stacked-on-mobile nc-feature"><div class="wp-block-media-text__content"><!-- wp:paragraph {"className":"nc-kicker"} -->
-<p class="nc-kicker">FEATURE 02 — SPELL CHECK</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">相手の一手に、呪文で割り込む。</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>誰かがカードを場に出したり捨てたりするたびに「呪文チェック」が入ります。出されたアイテムを奪う『強奪の爪』、呪文を無効にする『沈黙の印』、属性やカテゴリを指定してまとめて裏向きにする『属性狩り』。麻雀の「鳴き」のように、自分の番でなくても勝負が動きます。</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>呪文は9種類。使った呪文は自分の場に残り、呪文の枚数を条件にする必殺技にも数えられます。</p>
-<!-- /wp:paragraph --></div><figure class="wp-block-media-text__media"><img src="{{media:cards/SP4.webp}}" alt="呪文カード「沈黙の印」"/></figure></div>
-<!-- /wp:media-text -->
+<!-- wp:html -->
+<div class="wp-block-media-text has-media-on-the-right is-stacked-on-mobile nc-feature nc-feature--video"><div class="wp-block-media-text__content"><p class="nc-kicker">FEATURE 02 — SPELL CHECK</p><h3 class="wp-block-heading">相手の一手に、呪文で割り込む。</h3><p>誰かがカードを場に出したり捨てたりするたびに「呪文チェック」が入ります。出されたアイテムを奪う『強奪の爪』、呪文を無効にする『沈黙の印』、属性やカテゴリを指定してまとめて裏向きにする『属性狩り』。麻雀の「鳴き」のように、自分の番でなくても勝負が動きます。</p></div><figure class="wp-block-media-text__media"><span class="nc-video"><video src="{{media:hissatsuwaza/feature-2.mp4}}" poster="{{media:hissatsuwaza/feature-2-poster.webp}}" muted loop playsinline preload="none" data-autoplay aria-label="呪文チェック（強奪の爪・沈黙の印・属性狩り）"></video><button type="button" class="nc-sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span class="is-off">音を出す</span><span class="is-on">音を消す</span></button></span><figcaption>呪文チェック（強奪の爪・沈黙の印・属性狩り）</figcaption></figure></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="wp-block-media-text is-stacked-on-mobile nc-feature nc-feature--video"><figure class="wp-block-media-text__media"><span class="nc-video"><video src="{{media:hissatsuwaza/feature-3.mp4}}" poster="{{media:hissatsuwaza/feature-3-poster.webp}}" muted loop playsinline preload="none" data-autoplay aria-label="反響する詠唱で、呪文をもう一度使う"></video><button type="button" class="nc-sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span class="is-off">音を出す</span><span class="is-on">音を消す</span></button></span><figcaption>反響する詠唱で、呪文をもう一度使う</figcaption></figure><div class="wp-block-media-text__content"><p class="nc-kicker">FEATURE 03 — ECHO</p><h3 class="wp-block-heading">使われた呪文を、もう一度。</h3><p>『反響する詠唱』は、場か捨て札にある呪文カードを1枚手札に加え、条件を満たしていればそのまま自分の場に出せる呪文です。一度使われた呪文が、思わぬタイミングでもう一度飛んできます。</p><p>呪文は9種類。使った呪文は自分の場に残り、呪文の枚数を条件にする必殺技にも数えられます。</p></div></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="wp-block-media-text has-media-on-the-right is-stacked-on-mobile nc-feature nc-feature--video"><div class="wp-block-media-text__content"><p class="nc-kicker">FEATURE 04 — SIGNATURE MOVES</p><h3 class="wp-block-heading">条件がそろった瞬間、<br>必殺技発動！</h3><p>伏せていた必殺技の条件を満たしたら、自分の番に宣言して得点します。点数の高い必殺技ほど条件は難しく、発動するとカットインの演出とともにそのラウンドが終わります。合計10点を先に獲得したプレイヤーの勝利です。</p><p>必殺技は28種類あります。</p></div><figure class="wp-block-media-text__media"><span class="nc-video"><video src="{{media:hissatsuwaza/feature-4.mp4}}" poster="{{media:hissatsuwaza/feature-4-poster.webp}}" muted loop playsinline preload="none" data-autoplay aria-label="必殺技の発動と、勝利"></video><button type="button" class="nc-sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span class="is-off">音を出す</span><span class="is-on">音を消す</span></button></span><figcaption>必殺技の発動と、勝利</figcaption></figure></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="wp-block-media-text is-stacked-on-mobile nc-feature nc-feature--video"><figure class="wp-block-media-text__media"><span class="nc-video"><video src="{{media:hissatsuwaza/feature-5.mp4}}" poster="{{media:hissatsuwaza/feature-5-poster.webp}}" muted loop playsinline preload="none" data-autoplay aria-label="対戦報酬（経験値・魔晶石・レベルアップ）"></video><button type="button" class="nc-sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span class="is-off">音を出す</span><span class="is-on">音を消す</span></button></span><figcaption>対戦報酬（経験値・魔晶石・レベルアップ）</figcaption></figure><div class="wp-block-media-text__content"><p class="nc-kicker">FEATURE 05 — PROGRESSION</p><h3 class="wp-block-heading">対戦のたびに、<br>経験値と魔晶石。</h3><p>Google ログインして対戦すると、経験値と魔晶石を受け取り、プレイヤーレベルが上がります。条件を満たすと実績を達成して称号を獲得。魔晶石はアイコンやネームプレートなどの装飾品と交換できます。</p><p>装飾品は見た目だけで、対戦の有利・不利はありません。</p></div></div>
+<!-- /wp:html -->
+<!-- /nc:features -->
 
 <!-- wp:group {"className":"nc-block"} -->
 <div class="wp-block-group nc-block"><!-- wp:paragraph {"className":"nc-kicker"} -->
