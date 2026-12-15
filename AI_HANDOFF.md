@@ -20,13 +20,14 @@
 ## 現在の状態（2026-12-15 更新）
 ### 本番に公開済み（https://nunchaku-commando.com ・ Xserver の WordPress）
 - **2026-12-15 に本番を切り替え済み**（Cloudflare の apex → Xserver 85.131.213.131、プロキシ ON、Full (strict)）。旧静的サイト（Hissatsuwaza `apps/site` の Worker）は残してある（切り戻しは docs/OPERATIONS.md 4.6）。
-- テーマ nunchaku **1.0.0**・Polylang 3.9.3・5言語・記事/作品（必殺技発動！のみ）/固定ページ・ads.txt（Xserver の ads.txt設定）。
+- **テーマ nunchaku 1.2.1**（2026-12-15 公開）: STUDIO の新しい見出し・本文と改行、日本語の禁則、作品欄（1本目＝大きく、2本目＝作品色の面＋ループ動画、3本目以降は左右交互）、明るい作品ページ、スマホ版の全面的な見直し、作品ごとの OGP 画像（`nc_og_image`）。
+- **のび〜るねこ**（2026-12-15 公開）: トップと作品一覧に掲載、作品ページ 5 言語（/games/nobiruneko/ ・ /en/games/nobiruneko-en/ など）、画像・動画（`media/nobiruneko/`）。PC の絵はロゴなしの `hero-wide.webp`、スマホは `hero-tall.webp`、共有は `og.jpg`。
+- 必殺技発動！の掲載ビジュアルは変更なし。Polylang 3.9.3・5言語・記事/固定ページ・ads.txt（Xserver の ads.txt設定）。
+- 公開後の確認（2026-12-15）: 公開URLで PC（1440）・スマホ（360/390/430）を撮影、全ページ画像の読み込みOK・横はみ出しなし、5言語表示OK、動画 4 本が Chrome で再生されること・Cloudflare 経由で mp4 の範囲リクエスト（206）が通ることを確認。
 - 管理者ユーザー名は creative.kazoku。アプリケーションパスワード「claude-sync」は `.env.local` にだけ保存。
 ### 手元とGitHubにあるが、本番には未反映
-- テーマ **1.1.0**（STUDIO 見出しの新しい文言と改行・日本語の禁則・作品欄のレイアウト（1本目＝大きく、2本目＝作品色の面＋ループ動画、3本目以降は左右交互）・明るい作品ページ・ジャンル/発売時期の欄）。
-- のび〜るねこの作品ページ（5言語・`wordpress/content/games/nobiruneko*.html`、元データ `games-src/nobiruneko.json`）と素材 `media/nobiruneko/`。
-- テーマ **1.2.0**: スマホ版の全面的な見直し（ヘッダー 56px・ファーストビューを縦長の絵＋文字に組み直し・主ボタン 1 つ＋文字リンク・全ページの余白と文字の大きさ・フッター・メニュー）。360/390/430px で撮影して確認済み（docs/DESIGN.md「スマホ」）。あわせて: 作品一覧の並びを表示順に／暗い作品が 2 本目に来たときの文字色／カード一覧の左端の余白／動画のポスターが mp4 を指していた不具合（ポスターを play-*-poster.webp に改名）。
-- 反映方法: テーマは zip を管理画面からアップロード（ログインは原作者）、内容は `node tools/wp.mjs sync`。
+- なし（2026-12-15 時点で本番とリポジトリは一致。本番の WordPress 上で直接変えた内容はない）。
+- 反映方法: テーマは zip（`tar.exe -a -c -f nunchaku.zip nunchaku` を `wordpress/theme` で）を管理画面からアップロード（ログインは原作者。Chrome は `--host-resolver-rules` で Xserver に直接）、内容は PowerShell で `$env:WP_RESOLVE_IP='85.131.213.131'; node tools/wp.mjs sync`（新しい画像のリンクを解決するため 2 回）。
 ### 本番の問題・確認事項
 - **Cloudflare 経由だと wp-admin・wp-login・wp-json が 403**（Xserver の WordPressセキュリティ設定「国外アクセス制限」が Cloudflare の海外拠点を弾く）。公開ページは問題なし。回避: REST は `.env.local` に `WP_RESOLVE_IP=85.131.213.131`（日本の回線から直接 Xserver へ）、管理画面は `--host-resolver-rules` 付きの Chrome。設定を外すかは原作者の判断待ち。
 - WordPress 7.2 の更新通知あり（未更新）。CloudSecure WP Security 有効。
@@ -37,7 +38,7 @@
 
 ### のび〜るねこ 広報素材（Unity・G:\Unity\NobiruNeko）
 - 撮影専用の Editor スクリプト `Assets/_PromoCapture/Editor/PromoCapture.cs`（製品版のビルドには入らない。ゲームの仕様・物理・バランスは変更していない）で 13 ミニゲームの静止画・キャラクターの正面・プレイ動画 11 本（1080p と Web 用 720p）を収録。
-- 完成素材: `Promo/deliverables/`（キービジュアル横/縦・キャラクター・ステージ・OGP・ロゴ・スクリーンショット10・動画）。合成は `tools/compose-nobiruneko.mjs`。キービジュアル等の合成画像には「開発中の画面」と明記、スクリーンショットと動画は無加工のプレイ画面。原本は Git に入れない（`Promo/README.md` に撮り直し方）。
+- 完成素材: `Promo/deliverables/`（サイト用はほかに `hero-wide`・`hero-tall`＝ロゴなし。`ONLY=hero node tools/compose-nobiruneko.mjs` で作り直せる）（キービジュアル横/縦・キャラクター・ステージ・OGP・ロゴ・スクリーンショット10・動画）。合成は `tools/compose-nobiruneko.mjs`。キービジュアル等の合成画像には「開発中の画面」と明記、スクリーンショットと動画は無加工のプレイ画面。原本は Git に入れない（`Promo/README.md` に撮り直し方）。
 - 未定の事項（発売日・機種・オンライン対戦）は「未定／開発・テスト中」とだけ書く。
 
 ## 作業記録

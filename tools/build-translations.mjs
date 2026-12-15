@@ -99,10 +99,10 @@ function nobiPage(L, n) {
   const ja = L === 'ja';
   const m = {
     slug: ja ? 'nobiruneko' : `nobiruneko-${L}`, ...(ja ? {} : { lang: L, translationOf: 'nobiruneko' }), title: n.title, menu_order: 2,
-    featured: 'nobiruneko/kv-wide.webp', excerpt: n.excerpt,
+    featured: 'nobiruneko/hero-wide.webp', excerpt: n.excerpt,
     meta: {
       nc_tagline: n.tagline, nc_label: 'NEW TITLE — IN DEVELOPMENT', nc_genre: n.genre, nc_kind: 'digital', nc_digital_status: 'development', nc_analog_status: '',
-      nc_color: '#ee8a78', nc_bg: '#fbf3ea', nc_logo: 'media:nobiruneko/logo.png', nc_hero_mobile: 'media:nobiruneko/hero-tall.webp',
+      nc_color: '#ee8a78', nc_bg: '#fbf3ea', nc_logo: 'media:nobiruneko/logo.png', nc_hero_mobile: 'media:nobiruneko/hero-tall.webp', nc_og_image: 'media:nobiruneko/og.jpg',
       nc_loop_video: '{{media:nobiruneko/play-sumo.mp4}}', nc_pv_url: '', nc_play_url: '', nc_buy_url: '', nc_price_label: '', nc_release: '',
       nc_players: n.players, nc_platform: '', nc_languages: '', nc_credit: n.credit, nc_featured: false,
     },

@@ -40,9 +40,9 @@ for (const w of widths) {
       window.scrollTo(0, 0);
     });
     await page.waitForTimeout(1500);
-    const info = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, h: document.documentElement.scrollHeight }));
+    const info = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, h: document.documentElement.scrollHeight, broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.currentSrc || i.src) }));
     for (let y = 0, k = 1; y < info.h; y += 1500, k++) await page.screenshot({ path: `${out}/${name}-full-${String(k).padStart(2, '0')}.png`, fullPage: true, clip: { x: 0, y, width: w, height: Math.min(1500, info.h - y) } });
-    console.log(w, p, `高さ ${info.h}px`, info.over > 0 ? `横はみ出し ${info.over}px` : '');
+    console.log(w, p, `高さ ${info.h}px`, info.over > 0 ? `横はみ出し ${info.over}px` : '', info.broken.length ? 'BROKEN ' + info.broken.join(' ') : 'img ok');
   }
   await ctx.close();
 }

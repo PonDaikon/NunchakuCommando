@@ -73,6 +73,14 @@ function nc_meta_description(): string {
 
 /** OGP 画像の URL */
 function nc_og_image(): string {
+	// 作品ごとに用意した共有用の画像（nc_og_image）を優先する
+	$og = is_singular() ? absint( get_post_meta( get_queried_object_id(), 'nc_og_image', true ) ) : 0;
+	if ( $og ) {
+		$src = wp_get_attachment_image_src( $og, 'full' );
+		if ( $src ) {
+			return $src[0];
+		}
+	}
 	if ( is_singular() && has_post_thumbnail() ) {
 		$src = wp_get_attachment_image_src( get_post_thumbnail_id(), 'nc-card' );
 		if ( $src ) {

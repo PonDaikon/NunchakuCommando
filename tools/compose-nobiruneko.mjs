@@ -73,15 +73,23 @@ async function toWebp(buf, dest, w, q = 0.86, type = 'image/webp') {
 }
 
 // ---- 0. スマホのファーストビュー用（縦 4:5・ロゴなし。ロゴはサイト側で重ねる）
-//   ONLY=hero-tall node tools/compose-nobiruneko.mjs でこれだけ作り直せる
+//   ONLY=hero node tools/compose-nobiruneko.mjs で hero-tall / hero-wide だけ作り直せる
 async function heroTall() {
   await render('hero-tall-1440x1800', 1440, 1800, `
   <div class="ph" style="inset:0;background-image:url(${img('kv/sumo_07.5_hero.png')});background-size:auto 1800px;background-position:58% 0"></div>
   <div class="note" style="right:44px;top:240px;font-size:30px;color:rgba(90,70,80,.72)">開発中の画面です</div>`,
   { web: 'hero-tall.webp', webW: 1080 });
 }
-if (process.env.ONLY === 'hero-tall') { await heroTall(); await browser.close(); process.exit(0); }
+// 作品ページ・作品欄の横長の絵（ロゴなし。PC のファーストビューはサイト側でロゴを重ねるので、kv-wide を使うとロゴが二重になる）
+async function heroWide() {
+  await render('hero-wide-3840x2160', 3840, 2160, `
+  <div class="ph" style="inset:0;background-image:url(${img('kv/sumo_07.5_hero.png')})"></div>
+  <div class="note" style="right:60px;bottom:40px;font-size:34px">開発中の画面です</div>`,
+  { web: 'hero-wide.webp', webW: 2400 });
+}
+if (process.env.ONLY === 'hero') { await heroTall(); await heroWide(); await browser.close(); process.exit(0); }
 await heroTall();
+await heroWide();
 
 // ---- 1. 実際のプレイ画面（そのまま。トリミングもしない）
 const SHOTS = [

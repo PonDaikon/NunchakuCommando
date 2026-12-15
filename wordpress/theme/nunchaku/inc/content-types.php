@@ -85,6 +85,7 @@ function nc_game_fields(): array {
 		'nc_bg'             => array( 'label' => '作品ページの背景色', 'type' => 'color', 'help' => '例: #0d0b14。明るい色にすると、文字が黒の明るいページになる' ),
 		'nc_logo'           => array( 'label' => 'タイトルロゴ（画像）', 'type' => 'image', 'help' => '背景が透明な PNG / WebP' ),
 		'nc_hero_mobile'    => array( 'label' => 'キービジュアル（スマホ用・縦長）', 'type' => 'image', 'help' => '未設定ならアイキャッチ画像を使う' ),
+		'nc_og_image'       => array( 'label' => 'SNS で共有したときの画像（OGP・1200×630）', 'type' => 'image', 'help' => '未設定ならアイキャッチ画像を使う' ),
 		'nc_loop_video'     => array( 'label' => 'トップページの作品欄で流す短い動画（MP4 の URL）', 'type' => 'url', 'help' => '音なし・くり返し再生。未設定ならアイキャッチ画像' ),
 		'nc_pv_url'         => array( 'label' => 'プロモーション動画の URL', 'type' => 'url', 'help' => 'YouTube の URL、または MP4 の URL。未設定なら動画の欄を表示しない' ),
 		'nc_play_url'       => array( 'label' => 'プレイ URL（デジタル版）', 'type' => 'url' ),
