@@ -40,8 +40,8 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp ) {
 	// トップページの文章（日本語。各言語の訳は inc/strings.php）
 	$wp->add_section( 'nc_home', array( 'title' => 'トップページ', 'priority' => 31 ) );
 	$home = array(
-		'nc_home_statement' => array( 'スタジオの紹介（見出し）', 'ボードゲームとデジタルゲームをつくる、小さな制作サークルです。' ),
-		'nc_home_about'     => array( 'スタジオの紹介（本文）', 'カードを配る手ざわりも、ブラウザで世界中とつながる手軽さも。遊ぶ人の顔を思い浮かべながら、まだ誰も知らない「おもしろい」を探しています。' ),
+		'nc_home_statement' => array( 'スタジオの紹介（見出し）。改行した位置で行を分ける', "アナログからデジタルまで\nおもしろいを、カタチに" ),
+		'nc_home_about'     => array( 'スタジオの紹介（本文）。改行した位置で行を分ける', "ボードゲームもデジタルゲームも、遊びの可能性は無限大。\nまだ誰も知らない『おもしろい』を探し続けるゲーム制作サークルです。" ),
 	);
 	foreach ( $home as $key => [ $label, $default ] ) {
 		$wp->add_setting( $key, array( 'default' => $default, 'sanitize_callback' => 'sanitize_textarea_field' ) );

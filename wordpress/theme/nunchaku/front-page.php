@@ -85,8 +85,8 @@ $nc_catch = get_bloginfo( 'description' ) ? get_bloginfo( 'description' ) : '届
 		<img src="<?php echo esc_url( NC_URI . '/assets/img/logo-emblem-black.png' ); ?>" alt="" width="96" height="96" loading="lazy">
 	</div>
 	<div class="studio__text" data-reveal>
-		<p class="studio__statement"><?php echo esc_html( nc_t( nc_opt( 'nc_home_statement', 'ボードゲームとデジタルゲームをつくる、小さな制作サークルです。' ) ) ); ?></p>
-		<p class="studio__body"><?php echo esc_html( nc_t( nc_opt( 'nc_home_about', 'カードを配る手ざわりも、ブラウザで世界中とつながる手軽さも。遊ぶ人の顔を思い浮かべながら、まだ誰も知らない「おもしろい」を探しています。' ) ) ); ?></p>
+		<h2 class="studio__statement"><?php echo nc_lines( nc_t( nc_opt( 'nc_home_statement', "アナログからデジタルまで\nおもしろいを、カタチに" ) ), array( 'studio__line--sub' ) ); // phpcs:ignore ?></h2>
+		<p class="studio__body"><?php echo nc_lines( nc_t( nc_opt( 'nc_home_about', "ボードゲームもデジタルゲームも、遊びの可能性は無限大。\nまだ誰も知らない『おもしろい』を探し続けるゲーム制作サークルです。" ) ) ); // phpcs:ignore ?></p>
 		<a class="link-more" href="<?php echo esc_url( nc_page_url( 'about' ) ); ?>"><?php nc_e( 'ヌンチャクコマンドーについて' ); ?><span aria-hidden="true">→</span></a>
 	</div>
 </section>

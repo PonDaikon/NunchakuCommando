@@ -22,8 +22,10 @@ while ( have_posts() ) :
 	$facts     = array_filter(
 		array(
 			nc_t( '種類' )     => nc_game_kind_label( $gid ),
+			nc_t( 'ジャンル' )   => $m( 'nc_genre' ),
 			nc_t( '状態' )     => implode( ' / ', $states ),
 			nc_t( '価格' )     => $m( 'nc_price_label' ),
+			nc_t( '発売・公開時期' ) => $m( 'nc_release' ),
 			nc_t( 'プレイ人数' ) => $m( 'nc_players' ),
 			nc_t( 'プレイ時間' ) => $m( 'nc_time' ),
 			nc_t( '対象年齢' )   => $m( 'nc_age' ),
@@ -33,7 +35,7 @@ while ( have_posts() ) :
 		)
 	);
 	?>
-	<article class="game" style="<?php echo esc_attr( nc_game_style( $gid ) ); ?>">
+	<article class="game<?php echo nc_game_is_light( $gid ) ? ' game--light' : ''; ?>" style="<?php echo esc_attr( nc_game_style( $gid ) ); ?>">
 
 		<header class="game-hero">
 			<div class="game-hero__media" data-parallax>

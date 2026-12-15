@@ -127,6 +127,18 @@ function nc_phrase( string $s ): string {
 }
 
 /**
+ * 改行で行を分けて出す（1 行ずつ塊にし、行の中は文節で折る）。
+ * $classes[n] は n 行目に足すクラス。
+ */
+function nc_lines( string $s, array $classes = array() ): string {
+	$out = '';
+	foreach ( preg_split( '/\R/u', trim( $s ) ) as $n => $line ) {
+		$out .= '<span class="studio__line' . ( isset( $classes[ $n ] ) ? ' ' . esc_attr( $classes[ $n ] ) : '' ) . '">' . nc_phrase( $line ) . '</span>';
+	}
+	return $out;
+}
+
+/**
  * カテゴリーをスラッグで探す（言語で絞り込まない）。
  * Polylang は通常のカテゴリー検索を今の言語に絞るため、カテゴリーが日本語にしかないと他の言語で見つからない。
  */

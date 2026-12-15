@@ -64,6 +64,8 @@ add_action( 'init', function () {
 function nc_game_fields(): array {
 	return array(
 		'nc_tagline'        => array( 'label' => 'キャッチコピー', 'type' => 'text', 'help' => '作品ページのキービジュアルに重ねる一文' ),
+		'nc_label'          => array( 'label' => 'トップページの作品欄に添える英字', 'type' => 'text', 'help' => '例: NOW PLAYING / NEW TITLE' ),
+		'nc_genre'          => array( 'label' => 'ジャンル', 'type' => 'text', 'help' => '例: マルチプレイ・パーティーアクション' ),
 		'nc_kind'           => array(
 			'label'   => '種類',
 			'type'    => 'select',
@@ -80,15 +82,17 @@ function nc_game_fields(): array {
 			'options' => array( '' => '（なし）', 'development' => '開発中', 'preorder' => '予約受付中', 'sale' => '発売中', 'soldout' => '在庫切れ', 'ended' => '販売終了' ),
 		),
 		'nc_color'          => array( 'label' => 'メインカラー', 'type' => 'color', 'help' => 'ボタン・見出しの差し色（例: #f2b024）' ),
-		'nc_bg'             => array( 'label' => '作品ページの背景色', 'type' => 'color', 'help' => '暗い色を推奨（例: #0d0b14）' ),
+		'nc_bg'             => array( 'label' => '作品ページの背景色', 'type' => 'color', 'help' => '例: #0d0b14。明るい色にすると、文字が黒の明るいページになる' ),
 		'nc_logo'           => array( 'label' => 'タイトルロゴ（画像）', 'type' => 'image', 'help' => '背景が透明な PNG / WebP' ),
 		'nc_hero_mobile'    => array( 'label' => 'キービジュアル（スマホ用・縦長）', 'type' => 'image', 'help' => '未設定ならアイキャッチ画像を使う' ),
+		'nc_loop_video'     => array( 'label' => 'トップページの作品欄で流す短い動画（MP4 の URL）', 'type' => 'url', 'help' => '音なし・くり返し再生。未設定ならアイキャッチ画像' ),
 		'nc_pv_url'         => array( 'label' => 'プロモーション動画の URL', 'type' => 'url', 'help' => 'YouTube の URL、または MP4 の URL。未設定なら動画の欄を表示しない' ),
 		'nc_play_url'       => array( 'label' => 'プレイ URL（デジタル版）', 'type' => 'url' ),
 		'nc_play_label'     => array( 'label' => 'プレイボタンの文言', 'type' => 'text', 'help' => '例: ブラウザで無料プレイ' ),
 		'nc_buy_url'        => array( 'label' => '購入 URL（アナログ版など）', 'type' => 'url' ),
 		'nc_buy_label'      => array( 'label' => '購入ボタンの文言', 'type' => 'text', 'help' => '例: BOOTH で購入' ),
 		'nc_price_label'    => array( 'label' => '価格の表示', 'type' => 'text', 'help' => '例: 基本プレイ無料' ),
+		'nc_release'        => array( 'label' => '発売・公開時期', 'type' => 'text', 'help' => '未定なら空のまま（表示しない）' ),
 		'nc_players'        => array( 'label' => 'プレイ人数', 'type' => 'text' ),
 		'nc_time'           => array( 'label' => 'プレイ時間', 'type' => 'text' ),
 		'nc_age'            => array( 'label' => '対象年齢', 'type' => 'text' ),

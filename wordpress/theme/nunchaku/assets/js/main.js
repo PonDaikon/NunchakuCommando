@@ -50,6 +50,19 @@
 		document.querySelectorAll('[data-colorize]').forEach((el) => co.observe(el));
 	}
 
+	// 音なしの短い動画: 画面に入っている間だけ再生（動きを減らす設定なら止めたまま）
+	const loops = document.querySelectorAll('video[data-autoplay]');
+	if (reduce) {
+		loops.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+	} else if ('IntersectionObserver' in window) {
+		const vo = new IntersectionObserver((entries) => {
+			for (const e of entries) {
+				if (e.isIntersecting) { const p = e.target.play(); if (p) p.catch(() => {}); } else e.target.pause();
+			}
+		}, { threshold: 0.2 });
+		loops.forEach((v) => { v.removeAttribute('autoplay'); vo.observe(v); });
+	}
+
 	// キービジュアルをゆっくり動かす
 	const par = document.querySelector('[data-parallax]');
 	if (par && !reduce) {

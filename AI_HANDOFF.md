@@ -15,10 +15,28 @@
 | `wordpress/local/` | 手元の確認用 WordPress Playground（`npm run wp:local` → http://127.0.0.1:9400 ） |
 | `docs/DESIGN.md` / `docs/OPERATIONS.md` | デザイン方針 / 運用・公開・切り替え・切り戻しの手順 |
 
-## 現在の状態（2026-12-14）
-- テーマ・内容・訳文を手元の Playground で作成し、PC・スマホで撮影して確認済み（未公開）。
-- 本番（nunchaku-commando.com）はまだ Cloudflare Workers の静的サイト（Hissatsuwaza リポジトリの `apps/site`）。**切り替えは未実施**。
-- 次: Xserver にドメイン追加 → WordPress を入れる（管理者パスワードは原作者が入力）→ テーマ・内容を反映 → hosts の書き換え相当（ブラウザの `--host-resolver-rules`）で確認 → Cloudflare の apex を Xserver へ → ads.txt と AdSense を確認。手順は docs/OPERATIONS.md。
+## 現在の状態（2026-12-15 更新）
+### 本番に公開済み（https://nunchaku-commando.com ・ Xserver の WordPress）
+- **2026-12-15 に本番を切り替え済み**（Cloudflare の apex → Xserver 85.131.213.131、プロキシ ON、Full (strict)）。旧静的サイト（Hissatsuwaza `apps/site` の Worker）は残してある（切り戻しは docs/OPERATIONS.md 4.6）。
+- テーマ nunchaku **1.0.0**・Polylang 3.9.3・5言語・記事/作品（必殺技発動！のみ）/固定ページ・ads.txt（Xserver の ads.txt設定）。
+- 管理者ユーザー名は creative.kazoku。アプリケーションパスワード「claude-sync」は `.env.local` にだけ保存。
+### 手元とGitHubにあるが、本番には未反映
+- テーマ **1.1.0**（STUDIO 見出しの新しい文言と改行・日本語の禁則・作品欄のレイアウト（1本目＝大きく、2本目＝作品色の面＋ループ動画、3本目以降は左右交互）・明るい作品ページ・ジャンル/発売時期の欄）。
+- のび〜るねこの作品ページ（5言語・`wordpress/content/games/nobiruneko*.html`、元データ `games-src/nobiruneko.json`）と素材 `media/nobiruneko/`。
+- スマホ版の全面的な見直し（作業中）。
+- 反映方法: テーマは zip を管理画面からアップロード（ログインは原作者）、内容は `node tools/wp.mjs sync`。
+### 本番の問題・確認事項
+- **Cloudflare 経由だと wp-admin・wp-login・wp-json が 403**（Xserver の WordPressセキュリティ設定「国外アクセス制限」が Cloudflare の海外拠点を弾く）。公開ページは問題なし。回避: REST は `.env.local` に `WP_RESOLVE_IP=85.131.213.131`（日本の回線から直接 Xserver へ）、管理画面は `--host-resolver-rules` 付きの Chrome。設定を外すかは原作者の判断待ち。
+- WordPress 7.2 の更新通知あり（未更新）。CloudSecure WP Security 有効。
+- 管理者ユーザー名が CreativeKazoku のサイトと同じ（パスワードを使い回していないか原作者が確認）。
+- AdSense の ads.txt の状態は AdSense 管理画面で原作者が確認。
+- Hissatsuwaza リポジトリの `apps/site/wrangler.jsonc`（routes を空にした変更）が未コミット。
+- **WordPress 上で直接変えた内容は、可能な限り `wordpress/content/` にも反映してコミットする**（REST の sync は手元→本番の一方向。本番で直した文章は手元のファイルにも書き戻す）。作業の終わりには必ず AI_HANDOFF.md を更新して Push する。
+
+### のび〜るねこ 広報素材（Unity・G:\Unity\NobiruNeko）
+- 撮影専用の Editor スクリプト `Assets/_PromoCapture/Editor/PromoCapture.cs`（製品版のビルドには入らない。ゲームの仕様・物理・バランスは変更していない）で 13 ミニゲームの静止画・キャラクターの正面・プレイ動画 11 本（1080p と Web 用 720p）を収録。
+- 完成素材: `Promo/deliverables/`（キービジュアル横/縦・キャラクター・ステージ・OGP・ロゴ・スクリーンショット10・動画）。合成は `tools/compose-nobiruneko.mjs`。キービジュアル等の合成画像には「開発中の画面」と明記、スクリーンショットと動画は無加工のプレイ画面。原本は Git に入れない（`Promo/README.md` に撮り直し方）。
+- 未定の事項（発売日・機種・オンライン対戦）は「未定／開発・テスト中」とだけ書く。
 
 ## 作業記録
 ### 2026-12-13〜14 WordPress へのリニューアル（準備）

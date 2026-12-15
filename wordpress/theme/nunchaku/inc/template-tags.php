@@ -61,6 +61,17 @@ function nc_contrast_ink( string $hex ): string {
 	return ( 0.299 * $r + 0.587 * $g + 0.114 * $b ) > 150 ? '#0a0a0a' : '#ffffff';
 }
 
+/** 作品ページの背景が明るい色か（明るいなら文字を黒にする） */
+function nc_game_is_light( int $id ): bool {
+	$bg = (string) get_post_meta( $id, 'nc_bg', true );
+	return $bg && '#0a0a0a' === nc_contrast_ink( $bg );
+}
+
+/** 作品の小見出し（種類・ジャンル） */
+function nc_game_meta_line( int $id ): string {
+	return implode( ' ／ ', array_filter( array( nc_game_kind_label( $id ), (string) get_post_meta( $id, 'nc_genre', true ) ) ) );
+}
+
 /** トップのファーストビューに出す作品（現在の言語） */
 function nc_featured_game(): ?WP_Post {
 	$q = get_posts(

@@ -92,6 +92,9 @@ add_filter( 'body_class', function ( $classes ) {
 	if ( is_front_page() || is_singular( 'game' ) ) {
 		$classes[] = 'has-hero';
 	}
+	if ( is_singular( 'game' ) && nc_game_is_light( get_queried_object_id() ) ) {
+		$classes[] = 'is-light-game';
+	}
 	return $classes;
 } );
 

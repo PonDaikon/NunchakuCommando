@@ -4,6 +4,7 @@
 //   WP_URL=https://nunchaku-commando.com
 //   WP_USER=（管理者のユーザー名）
 //   WP_APP_PASSWORD=（ユーザー → プロフィール → アプリケーションパスワード で作った値）
+//   WP_RESOLVE_IP=85.131.213.131（DNS 切り替え前だけ。本番のホスト名のまま Xserver に接続する）
 // 手元の Playground では WP_URL=http://127.0.0.1:9400 / WP_USER=admin / WP_COOKIE=playground_auto_login_already_happened=1（自動ログインの転送を止める）
 //   パスワードは wordpress/local/tmp/app-password.txt。WP_ENV_FILE=wordpress/local/tmp/.env で別のファイルを読む
 //
@@ -12,6 +13,7 @@
 //   node tools/wp.mjs sync [--only posts]   … wordpress/content/ の内容を反映（スラッグで照合して作成・更新。削除はしない）
 //   node tools/wp.mjs languages             … Polylang の言語を作る（初回だけ）
 import fs from 'node:fs';
+import dns from 'node:dns';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -32,7 +34,19 @@ export function loadEnv() {
   return env;
 }
 
+// 切り替え前の確認用: WP_RESOLVE_IP を書くと、WP_URL のホスト名だけをその IP へ接続する（DNS・hosts は変えない。TLS の検証はホスト名のまま）
+function pinHost(hostname, ip) {
+  const orig = dns.lookup;
+  dns.lookup = function (name, opts, cb) {
+    if (typeof opts === 'function') { cb = opts; opts = {}; }
+    if (name !== hostname) return orig.call(this, name, opts, cb);
+    const family = ip.includes(':') ? 6 : 4;
+    return opts && opts.all ? process.nextTick(cb, null, [{ address: ip, family }]) : process.nextTick(cb, null, ip, family);
+  };
+}
+
 export function client(env = loadEnv()) {
+  if (env.WP_RESOLVE_IP) pinHost(new URL(env.WP_URL).hostname, env.WP_RESOLVE_IP);
   const base = env.WP_URL.replace(/\/$/, '') + '/wp-json';
   const auth = 'Basic ' + Buffer.from(`${env.WP_USER}:${env.WP_APP_PASSWORD.replace(/\s+/g, '')}`).toString('base64');
   async function req(method, p, body, headers = {}) {

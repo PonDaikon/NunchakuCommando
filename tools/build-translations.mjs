@@ -44,7 +44,7 @@ function gamePage(L, t) {
     slug: `hissatsuwaza-${L}`, lang: L, translationOf: 'hissatsuwaza', title: g.title, menu_order: 1,
     featured: 'hissatsuwaza-kv-wide.webp', excerpt: g.excerpt,
     meta: {
-      nc_tagline: g.tagline, nc_kind: 'both', nc_digital_status: 'beta', nc_analog_status: 'sale',
+      nc_tagline: g.tagline, nc_label: 'NOW PLAYING', nc_genre: { en: 'Card game', ko: '카드 게임', 'zh-hans': '卡牌游戏', 'zh-hant': '卡牌遊戲' }[L] || '', nc_kind: 'both', nc_digital_status: 'beta', nc_analog_status: 'sale',
       nc_color: '#f2b024', nc_bg: '#0d0b14', nc_logo: 'media:hissatsuwaza-logo.png', nc_hero_mobile: 'media:hissatsuwaza-kv-tall.webp',
       nc_pv_url: '', nc_play_url: `https://hissatsuwaza.nunchaku-commando.com/?lang=${L === 'zh-hans' ? 'zh-Hans' : L === 'zh-hant' ? 'zh-Hant' : L}`,
       nc_play_label: g.playLabel, nc_buy_url: 'https://booth.pm/ja/items/7626059', nc_buy_label: g.buyLabel, nc_price_label: g.price,
@@ -75,6 +75,44 @@ function pages(L, t) {
     h('X'), p('<a href="https://x.com/Nun_C_" target="_blank" rel="noreferrer noopener">@Nun_C_</a>'),
     h(P.contact.billingTitle), p(P.contact.billing), p(P.contact.note),
   ]);
+}
+
+// ---- のび〜るねこ（文言は wordpress/content/games-src/nobiruneko.json。日本語の原本もここから書き出す）
+const videoGrid = (items, note) => `<!-- wp:html -->\n<div class="nc-videos">${items.map(([v, cap]) => `<figure><video src="{{media:nobiruneko/play-${v}.mp4}}" poster="{{media:nobiruneko/play-${v}.webp}}" muted loop playsinline autoplay preload="none" data-autoplay></video><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>\n<!-- /wp:html -->`;
+const wideImg = (src, alt) => `<!-- wp:image {"className":"nc-wideimg"} -->\n<figure class="wp-block-image nc-wideimg"><img src="{{media:${src}}}" alt="${esc(alt)}"/></figure>\n<!-- /wp:image -->`;
+function nobiPage(L, n) {
+  const G = n.games;
+  const blocks = [
+    group('nc-lead', [p('OVERVIEW', 'nc-kicker'), h(n.leadTitle), ...n.lead.map((x) => p(x))]),
+    group('nc-block', [p('GAMEPLAY', 'nc-kicker'), h(n.videoTitle), videoGrid([['sumo', G.sumo], ['tug', G.tug], ['chairs', G.chairs], ['water', G.water]]), p(n.videoNote, 'nc-note')]),
+    feature(false, 'nobiruneko/shot-sumo.webp', G.sumo, [p('FEATURE 01 — STRETCH', 'nc-kicker'), h(n.f1title, 3), ...n.f1.map((x) => p(x))]),
+    feature(true, 'nobiruneko/shot-tug.webp', G.tug, [p('FEATURE 02 — GRAB', 'nc-kicker'), h(n.f2title, 3), ...n.f2.map((x) => p(x))]),
+    feature(false, 'nobiruneko/shot-chairs.webp', G.chairs, [p('FEATURE 03 — TUMBLE', 'nc-kicker'), h(n.f3title, 3), ...n.f3.map((x) => p(x))]),
+    group('nc-block', [p('MINIGAMES', 'nc-kicker'), h(n.stagesTitle), p(n.stages), wideImg('nobiruneko/stages.webp', n.alt.stages), p(n.composedNote, 'nc-note')]),
+    group('nc-block', [p('CHARACTERS', 'nc-kicker'), h(n.charTitle), p(n.char), wideImg('nobiruneko/characters.webp', n.alt.chars), p(n.composedNote, 'nc-note')]),
+    group('nc-block', [p('SCREENSHOTS', 'nc-kicker'), h(n.shotsTitle),
+      gallery('nc-shots', ['ball', 'water', 'fish', 'tiles', 'spin', 'plush', 'race', 'sumo', 'tug'].map((k) => img(`nobiruneko/shot-${k}.webp`, `${n.alt.shot} — ${G[k]}`, G[k]))), p(n.shotsNote, 'nc-note')]),
+    group('nc-block', [p('HOW TO PLAY', 'nc-kicker'), h(n.stepsTitle), list(n.steps.map(([a, b]) => `<strong>${a}</strong>${b}`), 'nc-steps', true)]),
+    group('nc-block nc-index', [p('NOW IN DEVELOPMENT', 'nc-kicker'), h(n.devTitle), ...n.dev.map(([a, b]) => row(a, b))]),
+    p(n.statement, 'nc-statement'),
+  ];
+  const ja = L === 'ja';
+  const m = {
+    slug: ja ? 'nobiruneko' : `nobiruneko-${L}`, ...(ja ? {} : { lang: L, translationOf: 'nobiruneko' }), title: n.title, menu_order: 2,
+    featured: 'nobiruneko/kv-wide.webp', excerpt: n.excerpt,
+    meta: {
+      nc_tagline: n.tagline, nc_label: 'NEW TITLE — IN DEVELOPMENT', nc_genre: n.genre, nc_kind: 'digital', nc_digital_status: 'development', nc_analog_status: '',
+      nc_color: '#ee8a78', nc_bg: '#fbf3ea', nc_logo: 'media:nobiruneko/logo.png', nc_hero_mobile: 'media:nobiruneko/kv-tall.webp',
+      nc_loop_video: '{{media:nobiruneko/play-sumo.mp4}}', nc_pv_url: '', nc_play_url: '', nc_buy_url: '', nc_price_label: '', nc_release: '',
+      nc_players: n.players, nc_platform: '', nc_languages: '', nc_credit: n.credit, nc_featured: false,
+    },
+  };
+  fs.writeFileSync(path.join(C, 'games', ja ? 'nobiruneko.html' : `nobiruneko.${L}.html`), meta(m) + blocks.join('\n\n') + '\n');
+}
+{
+  const src = JSON.parse(fs.readFileSync(path.join(C, 'games-src', 'nobiruneko.json'), 'utf8'));
+  for (const L of ['ja', 'en', 'ko', 'zh-hans', 'zh-hant']) nobiPage(L, src[L]);
+  console.log('wrote nobiruneko (5 languages)');
 }
 
 for (const f of fs.readdirSync(path.join(C, 'i18n')).filter((f) => f.endsWith('.json'))) {

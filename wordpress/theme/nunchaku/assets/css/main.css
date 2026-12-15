@@ -822,3 +822,119 @@ body:not(.has-hero) .brand__mark { filter: invert(1); }
 .prose .wp-block-table th, .prose .wp-block-table td { border: 0; border-bottom: 1px solid var(--line); }
 .prose .wp-block-table tr:first-child th, .prose .wp-block-table tr:first-child td { border-top: 1px solid var(--line); }
 .prose .wp-block-table th { width: 11em; color: var(--stone); font-weight: 600; font-size: 14px; }
+
+/* ==========================================================================
+   日本語の改行（行頭に句読点・閉じかっこを置かない／語の途中で折らない）
+   - line-break: strict … 行頭禁則を厳しく（小さい「ゃ」「ー」なども行頭に来ない）
+   - word-break: auto-phrase … 見出しは文節で折る（対応ブラウザのみ。非対応は通常の折り返し）
+   - text-wrap: balance / pretty … 見出しの行の長さをそろえ、本文の最後の行に 1 文字だけ残さない
+   ========================================================================== */
+:lang(ja) body, :lang(zh-Hans) body, :lang(zh-Hant) body { line-break: strict; }
+:lang(ja) :is(h1, h2, h3, h4, .studio__statement, .studio__line, .game-tile__title, .hero__tagline, .game-hero__tagline, .section-head__title, .nc-feature h3, .nc-row h3, .closing__copy) {
+	word-break: auto-phrase;
+	text-wrap: balance;
+}
+:lang(ja) :is(p, li, dd, figcaption) { text-wrap: pretty; }
+/* 改行を指定した見出し: 1 行ずつ塊にし、その中は文節で折る */
+.studio__line { display: block; }
+.nobr { display: inline-block; }
+
+/* スタジオの見出し（1 行目は小さく、2 行目を大きく） */
+.studio__statement { max-width: none; }
+.studio__line--sub { font-size: 0.6em; letter-spacing: 0.08em; margin-bottom: 0.3em; }
+.studio__body .studio__line + .studio__line { margin-top: 0.2em; }
+
+/* ==========================================================================
+   作品欄: 2 本目（spot）… 作品の色の面を敷き、大きな絵を右へ寄せる
+   ========================================================================== */
+.game-tile__label { font-family: var(--display); font-size: 11px; font-weight: 700; font-stretch: 112%; letter-spacing: 0.24em; color: var(--stone); }
+.game-tile--spot {
+	grid-column: 1 / -1;
+	position: relative;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 24px;
+	align-items: center;
+	padding: clamp(56px, 8vw, 128px) 0;
+	isolation: isolate;
+}
+.game-tile--spot::before {
+	content: ''; position: absolute; z-index: -1;
+	inset: 0 calc(var(--gutter) * -1) 0 16.66%;
+	background: var(--game-bg, var(--mist));
+	border-radius: clamp(28px, 4vw, 64px) 0 0 clamp(28px, 4vw, 64px);
+}
+.game-tile--spot .game-tile__media {
+	grid-column: 5 / -1; grid-row: 1;
+	aspect-ratio: 16 / 9;
+	margin-right: calc(var(--gutter) * -1);
+	border-radius: clamp(20px, 2.6vw, 40px) 0 0 clamp(20px, 2.6vw, 40px);
+	box-shadow: 0 30px 80px rgba(90, 60, 70, 0.18);
+}
+.game-tile--spot .game-tile__text { grid-column: 1 / span 4; grid-row: 1; padding-left: 0; }
+.game-tile--spot .game-tile__title { font-size: clamp(32px, 4.4vw, 64px); }
+.game-tile--spot.is-light .game-tile__states li::before { background: var(--game); }
+.game-tile--spot .game-tile__excerpt { color: #4f4549; }
+[data-colorize] video { filter: grayscale(1) contrast(1.04); transition: filter 1.2s var(--ease), transform 1.6s var(--ease); }
+[data-colorize]:hover video, [data-colorize].is-colored video { filter: grayscale(0) contrast(1); }
+[data-colorize]:hover .game-tile__media video { transform: scale(1.035); }
+@media (hover: none) { [data-colorize]:hover video { filter: grayscale(1) contrast(1.04); } [data-colorize].is-colored video { filter: none; } }
+@media (max-width: 900px) {
+	.game-tile--spot { grid-template-columns: 1fr; padding: 0 0 48px; gap: 28px; }
+	.game-tile--spot::before { inset: 22% calc(var(--gutter) * -1) 0; border-radius: 32px 32px 0 0; }
+	.game-tile--spot .game-tile__media, .game-tile--spot .game-tile__text { grid-column: 1 / -1; grid-row: auto; }
+	.game-tile--spot .game-tile__media { aspect-ratio: 4 / 3; margin: 0 calc(var(--gutter) * -1) 0 0; }
+}
+
+/* ==========================================================================
+   明るい作品ページ（作品の背景色が明るいとき。例: のび〜るねこ）
+   ========================================================================== */
+.is-light-game { background: var(--paper); }
+.is-light-game .site-header { color: var(--ink); }
+.is-light-game .site-header .brand__mark { filter: invert(1); }
+.is-light-game .site-header.is-solid { background: rgba(255, 255, 255, 0.94); color: var(--ink); }
+.is-light-game .site-header.is-solid .brand__mark { filter: invert(1); }
+.is-light-game.menu-open .site-header { color: var(--paper); }
+.is-light-game.menu-open .site-header .brand__mark { filter: none; }
+.game--light { color: var(--ink); --soft: rgba(40, 28, 34, 0.74); --hair: rgba(60, 40, 50, 0.16); }
+.game--light .eyebrow--light { color: var(--soft); }
+.game--light .game-hero__logo { filter: drop-shadow(0 10px 30px rgba(120, 80, 90, 0.25)); }
+.game--light .game-hero__note { color: var(--soft); }
+.game--light .game-hero::after {
+	background:
+		linear-gradient(to top, var(--game-bg) 0%, color-mix(in srgb, var(--game-bg) 60%, transparent) 26%, transparent 55%),
+		linear-gradient(to right, color-mix(in srgb, var(--game-bg) 88%, transparent) 0%, color-mix(in srgb, var(--game-bg) 40%, transparent) 38%, transparent 60%);
+}
+.game--light .game-content strong { color: var(--ink); }
+.game--light .nc-lead p:not(.nc-kicker),
+.game--light .nc-feature p,
+.game--light .nc-block > p:not(.nc-kicker),
+.game--light .nc-steps li,
+.game--light .nc-row p { color: var(--soft); }
+.game--light .nc-steps strong { color: var(--ink); }
+.game--light .nc-row { border-color: var(--hair); }
+.game--light .nc-feature .wp-block-media-text__media img { box-shadow: 0 24px 60px rgba(120, 80, 90, 0.22); border-radius: 24px; }
+.game--light .game-facts, .game--light .game-facts dl div, .game--light .game-cta { border-color: var(--hair); }
+.game--light .game-facts dd { color: var(--ink); }
+.game--light .game-facts dt { color: var(--soft); }
+.game--light .play-bar { background: rgba(255, 255, 255, 0.92); color: var(--ink); }
+.game--light .btn--ghost { --b-fg: var(--ink); border-color: var(--ink); }
+.game--light .game-posts, .game--light .related { border-color: var(--hair); }
+
+/* 実際のプレイ画面のギャラリー（明るい作品ページ） */
+.game--light .nc-shots img { border-radius: 18px; }
+.game--light figcaption { color: var(--soft); }
+
+/* プレイ動画（音なし・くり返し） */
+.nc-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); }
+.nc-videos figure { margin: 0; display: grid; gap: 10px; }
+.nc-videos video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; background: #e9dfd6; }
+.nc-videos figcaption { font-size: 13px; }
+@media (max-width: 760px) { .nc-videos { grid-template-columns: 1fr; } }
+
+/* 広報用に構成した画像（キャラクター・ステージ）: 大きく 1 枚で */
+.nc-wideimg { margin: 0; }
+.nc-wideimg img { width: 100%; height: auto; border-radius: clamp(18px, 2vw, 32px); }
+.nc-note { font-size: 12px !important; letter-spacing: 0.06em; color: var(--soft, rgba(255, 255, 255, 0.6)) !important; }
+.game--light .nc-statement { color: var(--ink); }
+.game--light .nc-shots figcaption, .game--light .nc-cards figcaption { color: var(--soft) !important; }
+.game--light .game-facts dt { color: var(--soft); }

@@ -20,6 +20,12 @@ function nc_strings(): array {
 		'ボードゲームとデジタルゲームをつくる、小さな制作サークルです。' => array( 'We are a small studio making board games and digital games.', '보드게임과 디지털 게임을 만드는 작은 제작 서클입니다.', '我们是一个制作桌游与电子游戏的小型创作社团。', '我們是一個製作桌遊與電子遊戲的小型創作社團。' ),
 		'カードを配る手ざわりも、ブラウザで世界中とつながる手軽さも。遊ぶ人の顔を思い浮かべながら、まだ誰も知らない「おもしろい」を探しています。' => array( 'The feel of dealing cards at a table, and the ease of meeting players worldwide in a browser. We picture the people who will play, and keep looking for kinds of fun nobody has found yet.', '카드를 나눠 주는 손맛도, 브라우저로 전 세계와 이어지는 간편함도. 플레이할 사람들의 얼굴을 떠올리며, 아직 아무도 모르는 "재미"를 찾고 있습니다.', '无论是发牌的手感，还是在浏览器中与世界相连的便利。我们想象着玩家的面孔，寻找尚无人知晓的“有趣”。', '無論是發牌的手感，還是在瀏覽器中與世界相連的便利。我們想像著玩家的面孔，尋找尚無人知曉的「有趣」。' ),
 
+		"アナログからデジタルまで\nおもしろいを、カタチに" => array( "From analog to digital\nShaping fun into form", "아날로그부터 디지털까지\n재미를, 형태로", "从桌游到电子游戏\n把有趣，变成作品", "從桌遊到電子遊戲\n把有趣，變成作品" ),
+		"ボードゲームもデジタルゲームも、遊びの可能性は無限大。\nまだ誰も知らない『おもしろい』を探し続けるゲーム制作サークルです。" => array( "Board games or digital games, the possibilities for play are endless.\nWe are a game studio that keeps searching for kinds of fun nobody has found yet.", "보드게임도 디지털 게임도, 놀이의 가능성은 무한대.\n아직 아무도 모르는 \"재미\"를 계속 찾아가는 게임 제작 서클입니다.", "无论桌游还是电子游戏，游戏的可能性都是无限的。\n我们是一个不断寻找尚无人知晓的“有趣”的游戏创作社团。", "無論桌遊還是電子遊戲，遊戲的可能性都是無限的。\n我們是一個不斷尋找尚無人知曉的「有趣」的遊戲創作社團。" ),
+
+		'ジャンル'     => array( 'Genre', '장르', '游戏类型', '遊戲類型' ),
+		'発売・公開時期' => array( 'Release', '발매 시기', '发售时间', '發售時間' ),
+
 		'本文へ移動'   => array( 'Skip to content', '본문으로 이동', '跳到正文', '跳到正文' ),
 		'メインメニュー' => array( 'Main menu', '메인 메뉴', '主菜单', '主選單' ),
 		'メニュー'    => array( 'Menu', '메뉴', '菜单', '選單' ),

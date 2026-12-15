@@ -10,7 +10,9 @@ const pages = opt('pages', '/,/games/hissatsuwaza/,/blog/,/how-to-play-hissatsuw
 const maxFrames = Number(opt('frames', '24'));
 const exe = process.env.BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 fs.mkdirSync(out, { recursive: true });
-const b = await chromium.launch({ executablePath: exe, headless: true });
+// --resolve <IP>: DNS 切り替え前に、本番のホスト名のまま別の IP（Xserver）を撮る
+const resolveIp = opt('resolve');
+const b = await chromium.launch({ executablePath: exe, headless: true, args: resolveIp ? [`--host-resolver-rules=MAP ${new URL(base).hostname} ${resolveIp}`] : [] });
 const modes = { pc: { viewport: { width: 1440, height: 900 } }, sp: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } };
 for (const [m, ctxOpt] of Object.entries(modes)) {
   const ctx = await b.newContext(ctxOpt);
