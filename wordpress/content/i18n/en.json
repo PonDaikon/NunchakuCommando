@@ -14,7 +14,7 @@
     "credit": "Game design & production: Pondaikon (Nunchaku Commando)",
     "leadTitle": "Build your strategy.<br>Unleash your signature strike.",
     "lead": [
-      "SIGNATURE STRIKE! is a free-to-play browser card game for 2–5 players. Combine elements and card types on your field to meet the conditions of your Signature Strikes, then call it out to score. The first player to 10 points wins.",
+      "SIGNATURE STRIKE! is a free-to-play browser card game for 2–5 players. Combine elements and card types on your field to meet the conditions of your Signature Strikes, then call it out to score. The first player to 7 points wins.",
       "Your rivals won’t just sit and watch. Spell cards let anyone cut in at any moment to steal an item, cancel a spell or flip a whole set of cards face down. Reading the table matters as much as the hand you draw.",
       "Challenge friends, compete in ranked matches, or hone your skills against the CPU. There is nothing to install: open your browser and play. You only need to sign in with Google for ranked matches and to save your progress."
     ],
@@ -52,7 +52,7 @@
       ],
       [
         "Strike!",
-        "Met the conditions of a Signature Strike you are holding? Declare it and score. That ends the round. Reach 10 points to win."
+        "Met the conditions of a Signature Strike you are holding? Declare it and score. That ends the round. Reach 7 points to win (10 under the Legacy Rules)."
       ]
     ],
     "modesTitle": "Play solo, with friends, or against the world.",
@@ -212,7 +212,7 @@
     "guide": {
       "title": "How to play SIGNATURE STRIKE! in five minutes",
       "excerpt": "The three kinds of cards, how a turn works, and how to win.",
-      "intro": "In SIGNATURE STRIKE!, you line up cards on your field and score by meeting the conditions of the Signature Strikes hidden in front of you. The first player to 10 points wins.",
+      "intro": "In SIGNATURE STRIKE!, you line up cards on your field and score by meeting the conditions of the Signature Strikes hidden in front of you. The first player to 7 points wins.",
       "cardsTitle": "Three kinds of cards",
       "cards": [
         [
@@ -257,7 +257,7 @@
         "The round ends as soon as someone unleashes a Signature Strike. Only one player can score each round.",
         "If the deck runs out, the round ends in a draw at the end of that turn and nobody scores.",
         "Signature Strikes you have scored stay with you. All other cards are shuffled back and dealt again.",
-        "The first player to 10 points wins. For five players we recommend playing to 7 points, or the highest score after three rounds."
+        "The browser version is a race to 7 points (Standard Rules). In private matches and CPU matches you can also choose the Legacy Rules, a race to 10 points, as in the tabletop version. For five players we recommend playing to 7 points, or the highest score after three rounds."
       ],
       "firstTitle": "Start with a CPU match",
       "first": "The game shows how close you are to each Signature Strike, so you can learn as you play. We suggest starting with the Easy CPU, or with the in-game tutorial."

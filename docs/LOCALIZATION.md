@@ -29,7 +29,7 @@
 | `wordpress/content/games-src/hissatsuwaza-features.json` / `nobiruneko.json` | 「特徴」・のび〜るねこの文章 |
 | `wordpress/content/languages.json` | `draft`（まだ公開しない言語）・`gameLegalLocalized`（ゲーム本番に各言語の法務ページがあるか）・`mediaDir` |
 | `wordpress/content/categories.json` | カテゴリー名の訳（`i18n`） |
-| `wordpress/content/media/i18n2/<言語>/` | ロゴ・実際のゲーム画面。`tools/i18n-media.mjs` で作る。撮り直したら `languages.json` の `mediaDir` を次の番号に（同じ名前の画像は差し替わらない） |
+| `wordpress/content/media/i18n3/<言語>/` | ロゴ・実際のゲーム画面。`tools/i18n-media.mjs` で作る。撮り直したら `languages.json` の `mediaDir` を次の番号に（同じ名前の画像は差し替わらない） |
 | `wordpress/content/game-assets.json`・`media/game/<言語>/` | ゲームから取り込んだカード画像・メインビジュアル・共有画像（**自動。手で直さない**） |
 | `wordpress/theme/nunchaku/inc/strings.php` / `strings-th.php` | テーマの文言 |
 | `tools/build-translations.mjs` | 上の文章から `content/{games,pages,members,posts}/*.<言語>.html` を書き出す（**書き出されたファイルは直接直さない**） |
@@ -62,6 +62,7 @@ $env:WP_RESOLVE_IP='85.131.213.131'; node tools/sync-game-assets.mjs --publish  
 4. `languages.json` の `draft` に入れて反映 → `node tools/wp.mjs languages`（Polylang に言語を足す）→ sync → 確認 → 公開。
 
 ## 残っていること
-- 「豪華な呪文発動演出」の紹介文は用意済み（`games-src/hissatsuwaza-spellfx.json`）。ゲーム本番に公開したら `languages.json` の `gameSpellFx` を `true` にして `node tools/build-translations.mjs` → sync。
+- 「サポーター会員限定演出」の紹介文は `games-src/hissatsuwaza-spellfx.json`（`languages.json` の `gameSpellFx: true` で表示。2026-12-16 公開）。
+- 勝利条件: ブラウザ版の標準は**7点先取**、アナログ版と「レガシールール」は10点先取。アナログ版の記事・説明書は書き換えない。
 - 「特徴」の 03（反響する詠唱）・05（報酬）の映像は日本語版（注記つき）。
 - 訳はネイティブの確認を受けていない。

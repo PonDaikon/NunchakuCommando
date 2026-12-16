@@ -4,49 +4,49 @@
  "loopBlend": 0.4,
  "segments": [
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
-   "from": 44.6,
-   "to": 47.3
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
+   "from": 44.8,
+   "to": 47.5
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
-   "from": 51.15,
-   "to": 56.4
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
+   "from": 51.35,
+   "to": 56.6
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
-   "from": 195.05,
-   "to": 197.2
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
+   "from": 195.25,
+   "to": 197.4
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
-   "from": 198.6,
-   "to": 204.3
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
+   "from": 198.8,
+   "to": 204.5
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
-   "from": 517.9,
-   "to": 529
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
+   "from": 515.15,
+   "to": 526.25
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
-   "from": 570,
-   "to": 572
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
+   "from": 567.25,
+   "to": 569.25
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
-   "from": 575.1,
-   "to": 579.4
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
+   "from": 572.35,
+   "to": 576.65
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
-   "from": 582,
-   "to": 585.8
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
+   "from": 579.25,
+   "to": 581
   }
  ],
  "outputs": [
   {
-   "path": "G:/Hissatsuwaza/tools/promo/out/edited/loop-digest-v2-1080p60.mp4",
+   "path": "G:/Hissatsuwaza/tools/promo/out/edited/loop-digest-v3-1080p60.mp4",
    "width": 1920,
    "height": 1080,
    "bitrate": 16000000

@@ -4,14 +4,14 @@
  "loopBlend": 0,
  "segments": [
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
-   "from": 587.7,
-   "to": 594.7
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
+   "from": 581.9,
+   "to": 588.9
   }
  ],
  "outputs": [
   {
-   "path": "G:/Hissatsuwaza/tools/promo/out/edited/feature-5-v2-1080p60.mp4",
+   "path": "G:/Hissatsuwaza/tools/promo/out/edited/feature-5-v3-1080p60.mp4",
    "width": 1920,
    "height": 1080,
    "bitrate": 16000000

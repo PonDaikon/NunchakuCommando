@@ -4,19 +4,19 @@
  "loopBlend": 0,
  "segments": [
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
-   "from": 565.4,
-   "to": 572
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
+   "from": 562.65,
+   "to": 569.25
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
-   "from": 574.9,
-   "to": 586.8
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
+   "from": 572.15,
+   "to": 581
   }
  ],
  "outputs": [
   {
-   "path": "G:/Hissatsuwaza/tools/promo/out/edited/feature-4-v2-1080p60.mp4",
+   "path": "G:/Hissatsuwaza/tools/promo/out/edited/feature-4-v3-1080p60.mp4",
    "width": 1920,
    "height": 1080,
    "bitrate": 16000000

@@ -4,19 +4,19 @@
  "loopBlend": 0,
  "segments": [
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/scene-echo/game-seekable.mp4",
-   "from": 46.7,
-   "to": 54
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/scene-echo-v3/game-seekable.mp4",
+   "from": 47.2,
+   "to": 54.5
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/scene-echo/game-seekable.mp4",
-   "from": 57.6,
-   "to": 67.2
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/scene-echo-v3/game-seekable.mp4",
+   "from": 58.1,
+   "to": 67.7
   }
  ],
  "outputs": [
   {
-   "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/feature-3-v2.mp4",
+   "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/feature-3-v3.mp4",
    "width": 1280,
    "height": 720,
    "bitrate": 2400000
@@ -24,7 +24,7 @@
  ],
  "posters": [
   {
-   "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/feature-3-v2-poster.webp",
+   "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/feature-3-v3-poster.webp",
    "at": 3.6,
    "width": 1280,
    "quality": 0.82

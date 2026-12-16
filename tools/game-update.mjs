@@ -30,7 +30,7 @@ for (const line of m[1].split(/\r?\n/)) {
 }
 flush();
 const slug = `hissatsuwaza-v${ver.replace(/\./g, '-')}`;
-const meta = { slug, title: `v${ver} アップデート情報`, date: `${date}T18:00:00`, status: args.includes('--publish') ? 'publish' : 'draft', categories: ['update'], featured: 'shot-board.webp', meta: { nc_related_game: 'game:hissatsuwaza' } };
+const meta = { slug, title: `v${ver} アップデート情報`, date: `${date}T18:00:00`, status: args.includes('--publish') ? 'publish' : 'draft', categories: ['update'], featured: 'shot-board-v3.webp', meta: { nc_related_game: 'game:hissatsuwaza' } };
 const intro = `<!-- wp:paragraph -->\n<p>『必殺技発動！』デジタル版 v${ver} の変更点です。</p>\n<!-- /wp:paragraph -->`;
 const dest = path.join(ROOT, 'wordpress/content/posts', `update-v${ver.replace(/\./g, '-')}.html`);
 if (fs.existsSync(dest) && !args.includes('--force')) { console.error(`${path.relative(ROOT, dest)} は既にあります（上書きは --force）`); process.exit(1); }

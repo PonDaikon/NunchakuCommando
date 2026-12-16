@@ -34,7 +34,7 @@
         "kicker": "FEATURE 04 — SIGNATURE MOVES",
         "title": "条件がそろった瞬間、<br>必殺技発動！",
         "body": [
-          "伏せていた必殺技の条件を満たしたら、自分の番に宣言して得点します。点数の高い必殺技ほど条件は難しく、発動するとカットインの演出とともにそのラウンドが終わります。合計10点を先に獲得したプレイヤーの勝利です。",
+          "伏せていた必殺技の条件を満たしたら、自分の番に宣言して得点します。点数の高い必殺技ほど条件は難しく、発動するとカットインの演出とともにそのラウンドが終わります。合計7点を先に獲得したプレイヤーの勝利です。",
           "必殺技は28種類あります。"
         ],
         "cap": "必殺技の発動と、勝利"
@@ -85,7 +85,7 @@
         "kicker": "FEATURE 04 — SIGNATURE STRIKES",
         "title": "Conditions met?<br>Unleash your signature strike!",
         "body": [
-          "When your field meets the conditions, declare your Signature Strike on your turn to score. The more points it is worth, the harder it is to pull off. The round ends with a dramatic cut-in, and the first player to 10 points wins.",
+          "When your field meets the conditions, declare your Signature Strike on your turn to score. The more points it is worth, the harder it is to pull off. The round ends with a dramatic cut-in, and the first player to 7 points wins.",
           "There are 28 different Signature Strikes to master."
         ],
         "cap": "Unleashing a Signature Strike for the win"
@@ -136,7 +136,7 @@
         "kicker": "FEATURE 04 — SIGNATURE STRIKES",
         "title": "조건이 완성되는 순간,<br>필살기 발동!",
         "body": [
-          "필살기의 조건을 채웠다면 내 차례에 발동을 선언하고 득점합니다. 점수가 높은 필살기일수록 조건도 까다롭습니다. 화려한 컷인과 함께 라운드가 끝나고, 먼저 10점을 모은 사람이 승리합니다.",
+          "필살기의 조건을 채웠다면 내 차례에 발동을 선언하고 득점합니다. 점수가 높은 필살기일수록 조건도 까다롭습니다. 화려한 컷인과 함께 라운드가 끝나고, 먼저 7점을 모은 사람이 승리합니다.",
           "필살기는 모두 28종입니다."
         ],
         "cap": "필살기 발동과 승리의 순간"
@@ -187,7 +187,7 @@
         "kicker": "FEATURE 04 — SIGNATURE STRIKES",
         "title": "条件凑齐的瞬间，<br>必杀技发动！",
         "body": [
-          "满足必杀技的条件后，在自己的回合宣言发动即可得分。分数越高，条件越难。伴随华丽的特写演出，这一局就此结束，先拿到10分的玩家获胜。",
+          "满足必杀技的条件后，在自己的回合宣言发动即可得分。分数越高，条件越难。伴随华丽的特写演出，这一局就此结束，先拿到7分的玩家获胜。",
           "必杀技共有28种。"
         ],
         "cap": "发动必杀技，锁定胜局"
@@ -238,7 +238,7 @@
         "kicker": "FEATURE 04 — SIGNATURE STRIKES",
         "title": "條件湊齊的瞬間，<br>必殺技發動！",
         "body": [
-          "滿足必殺技的條件後，在自己的回合宣告發動就能得分。分數越高，條件越難。伴隨華麗的特寫演出，這一局就此結束，先拿到10分的玩家獲勝。",
+          "滿足必殺技的條件後，在自己的回合宣告發動就能得分。分數越高，條件越難。伴隨華麗的特寫演出，這一局就此結束，先拿到7分的玩家獲勝。",
           "必殺技共有28種。"
         ],
         "cap": "發動必殺技，鎖定勝局"
@@ -289,7 +289,7 @@
         "kicker": "FEATURE 04 — SIGNATURE STRIKES",
         "title": "ครบเงื่อนไขเมื่อไร<br>ปลดปล่อยท่าไม้ตาย!",
         "body": [
-          "เมื่อครบเงื่อนไขแล้ว ประกาศใช้ท่าไม้ตายในเทิร์นของคุณเพื่อรับคะแนน ยิ่งคะแนนสูงเงื่อนไขก็ยิ่งยาก รอบจะจบลงพร้อมฉากคัตอินสุดมันส์ ใครได้ครบ 10 คะแนนก่อนชนะ",
+          "เมื่อครบเงื่อนไขแล้ว ประกาศใช้ท่าไม้ตายในเทิร์นของคุณเพื่อรับคะแนน ยิ่งคะแนนสูงเงื่อนไขก็ยิ่งยาก รอบจะจบลงพร้อมฉากคัตอินสุดมันส์ ใครได้ครบ 7 คะแนนก่อนชนะ",
           "ท่าไม้ตายมีทั้งหมด 28 แบบ"
         ],
         "cap": "จังหวะปล่อยท่าไม้ตายคว้าชัย"
