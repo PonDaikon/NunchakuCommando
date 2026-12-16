@@ -228,9 +228,10 @@
 	}
 
 	// 動画: 再生開始・25/50/75%・最後まで（ループする動画は1周目だけ）。1本ごとに1回ずつ
+	// ファイル名の -v2 などは 差しかえの 版番号なので 外す（差しかえても 同じ 動画として 集計する）
 	function videoName(v) {
 		var src = v.currentSrc || v.getAttribute('src') || (v.querySelector('source') || {}).src || '';
-		return src.split('/').pop().split('?')[0].replace(/\.[a-z0-9]+$/i, '') || '(unknown)';
+		return src.split('/').pop().split('?')[0].replace(/\.[a-z0-9]+$/i, '').replace(/-v\d+$/, '') || '(unknown)';
 	}
 	function watchVideo(v) {
 		if (v.__ncWatched) return;

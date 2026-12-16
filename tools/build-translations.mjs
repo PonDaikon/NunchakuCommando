@@ -31,7 +31,7 @@ function hsFeatures(L) {
   const F = HSF[L];
   return F.items.map((it, i) => {
     const n = i + 1, right = i % 2 === 1;
-    const media = `<figure class="wp-block-media-text__media"><span class="nc-video"><video src="{{media:hissatsuwaza/feature-${n}.mp4}}" poster="{{media:hissatsuwaza/feature-${n}-poster.webp}}" muted loop playsinline preload="none" data-autoplay aria-label="${esc(it.cap)}"></video><button type="button" class="nc-sound" aria-pressed="false">${SOUND_ICON}<span class="is-off">${esc(F.soundOn)}</span><span class="is-on">${esc(F.soundOff)}</span></button></span><figcaption>${esc(it.cap)}</figcaption></figure>`;
+    const media = `<figure class="wp-block-media-text__media"><span class="nc-video"><video src="{{media:hissatsuwaza/feature-${n}-v2.mp4}}" poster="{{media:hissatsuwaza/feature-${n}-v2-poster.webp}}" muted loop playsinline preload="none" data-autoplay aria-label="${esc(it.cap)}"></video><button type="button" class="nc-sound" aria-pressed="false">${SOUND_ICON}<span class="is-off">${esc(F.soundOn)}</span><span class="is-on">${esc(F.soundOff)}</span></button></span><figcaption>${esc(it.cap)}</figcaption></figure>`;
     const content = `<div class="wp-block-media-text__content"><p class="nc-kicker">${it.kicker}</p><h3 class="wp-block-heading">${it.title}</h3>${it.body.map((b) => `<p>${b}</p>`).join('')}</div>`;
     return `<!-- wp:html -->\n<div class="wp-block-media-text ${right ? 'has-media-on-the-right ' : ''}is-stacked-on-mobile nc-feature nc-feature--video">${right ? content + media : media + content}</div>\n<!-- /wp:html -->`;
   });
@@ -65,7 +65,7 @@ function gamePage(L, t) {
     meta: {
       nc_tagline: g.tagline, nc_label: 'NOW PLAYING', nc_genre: { en: 'Card game', ko: '카드 게임', 'zh-hans': '卡牌游戏', 'zh-hant': '卡牌遊戲' }[L] || '', nc_kind: 'both', nc_digital_status: 'beta', nc_analog_status: 'sale',
       nc_color: '#f2b024', nc_bg: '#0d0b14', nc_logo: 'media:hissatsuwaza-logo.png', nc_hero_mobile: 'media:hissatsuwaza-kv-tall.webp',
-      nc_loop_video: '{{media:hissatsuwaza/loop.mp4}}', nc_loop_poster: 'media:hissatsuwaza/loop-poster.webp',
+      nc_loop_video: '{{media:hissatsuwaza/loop-v2.mp4}}', nc_loop_poster: 'media:hissatsuwaza/loop-v2-poster.webp',
       nc_pv_url: '', nc_play_url: `https://hissatsuwaza.nunchaku-commando.com/?lang=${L === 'zh-hans' ? 'zh-Hans' : L === 'zh-hant' ? 'zh-Hant' : L}`,
       nc_play_label: g.playLabel, nc_buy_url: 'https://booth.pm/ja/items/7626059', nc_buy_label: g.buyLabel, nc_price_label: g.price,
       nc_players: g.players, nc_time: g.time, nc_age: g.age, nc_platform: g.platform,

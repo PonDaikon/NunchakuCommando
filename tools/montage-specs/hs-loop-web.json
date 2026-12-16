@@ -3,53 +3,58 @@
  "loopBlend": 0.4,
  "segments": [
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
-   "from": 12.9,
-   "to": 15.5
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 44.6,
+   "to": 47.3
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
-   "from": 18.6,
-   "to": 20.6
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 51.15,
+   "to": 56.4
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
-   "from": 23.5,
-   "to": 27.3
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 195.05,
+   "to": 197.2
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
-   "from": 57.3,
-   "to": 59.7
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 198.6,
+   "to": 204.3
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
-   "from": 95.5,
-   "to": 97.7
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 517.9,
+   "to": 529
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
-   "from": 396.7,
-   "to": 399.8
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 570,
+   "to": 572
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
-   "from": 400,
-   "to": 402.4
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 575.1,
+   "to": 579.4
+  },
+  {
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 582,
+   "to": 585.8
   }
  ],
  "outputs": [
   {
-   "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/loop.mp4",
+   "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/loop-v2.mp4",
    "width": 1280,
    "height": 720,
-   "bitrate": 2000000
+   "bitrate": 1900000
   }
  ],
  "posters": [
   {
-   "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/loop-poster.webp",
-   "at": 14,
+   "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/loop-v2-poster.webp",
+   "at": 20,
    "width": 1280,
    "quality": 0.82
   }

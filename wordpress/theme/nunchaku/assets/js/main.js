@@ -67,6 +67,8 @@
 			}
 		}, { threshold: 0.2 });
 		loops.forEach((v) => { v.removeAttribute('autoplay'); vo.observe(v); });
+		// トップの 1 本目: 再生が 始まったら キービジュアルから 動画へ 切りかえる（再生できなければ キービジュアルの まま）
+		document.querySelectorAll('.game-tile__loop').forEach((v) => v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true }));
 	}
 	// 作品ページの プレイ映像: 音を 出す／消す（音を 出せるのは 1 本だけ）
 	document.querySelectorAll('.nc-sound').forEach((b) => {

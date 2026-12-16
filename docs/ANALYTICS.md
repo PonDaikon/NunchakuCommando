@@ -12,7 +12,7 @@
   - 拡張計測: 既定のまま。ただし「ブラウザの履歴イベントに基づくページの変更」はオフ（ゲームの replaceState で余計なページビューが出ないように）。
   - データ保持: イベント・ユーザーとも 14 か月。
   - カスタムディメンション（イベント範囲・18個）: game_name 作品名 / game_id 作品ID / link_position リンクの位置 /
-    page_type ページの種類 / video_title 動画名 / video_position 動画の位置 / video_percent 動画の視聴率 /
+    page_type ページの種類 / video_title 動画名（ファイル名。差し替えの版番号 -v2 などは外す） / video_position 動画の位置 / video_percent 動画の視聴率 /
     language_to 切り替え先の言語 / match_mode 対戦モード / players 対戦人数 / human_players 人間の人数 /
     cpu_level CPUの強さ / timer 制限時間 / rematch 再戦かどうか / result 勝敗 / reason 途中終了の理由 /
     mypage_tab マイページのタブ / launch_source ゲームの起動元。

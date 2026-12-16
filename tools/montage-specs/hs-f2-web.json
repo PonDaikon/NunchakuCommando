@@ -1,30 +1,46 @@
 {
  "fps": 30,
  "audio": true,
+ "loopBlend": 0,
  "segments": [
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
-   "from": 17.8,
-   "to": 28.4
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 194.9,
+   "to": 197.2
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-846/game-seekable.mp4",
-   "from": 56.4,
-   "to": 61.2
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 198.3,
+   "to": 204.5
+  },
+  {
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 205.7,
+   "to": 210.4
+  },
+  {
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 211.1,
+   "to": 221.3
+  },
+  {
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293/game-seekable.mp4",
+   "from": 513,
+   "to": 530.3
   }
  ],
  "outputs": [
   {
-   "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/feature-2.mp4",
+   "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/feature-2-v2.mp4",
    "width": 1280,
    "height": 720,
-   "bitrate": 2400000
+   "bitrate": 2200000
   }
  ],
  "posters": [
   {
-   "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/feature-2-poster.webp",
-   "at": 6.3,
+   "path": "G:/NunchakuCommando/wordpress/content/media/hissatsuwaza/feature-2-v2-poster.webp",
+   "at": 33.3,
    "width": 1280,
    "quality": 0.82
   }

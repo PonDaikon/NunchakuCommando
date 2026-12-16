@@ -1177,27 +1177,17 @@ body:not(.has-hero) .brand__mark { filter: invert(1); }
 
 /* ==========================================================================
    実際のプレイ映像（1.3.0）
-   - トップの 1 本目: キービジュアルは そのまま、右下に 小さな 窓で プレイ映像
+   - トップの 1 本目: 読み込むまでは キービジュアル、再生が 始まったら 同じ 枠いっぱいの プレイ映像（1.4.1）
    - 作品ページの 特徴: 図の かわりに 短い プレイ映像（音は ボタンで 出せる）
    ========================================================================== */
 .game-tile__media { position: relative; }
-.game-tile__clip {
-	position: absolute; right: clamp(12px, 1.8vw, 28px); bottom: clamp(12px, 1.8vw, 28px);
-	width: 40%; aspect-ratio: 16 / 9; overflow: hidden;
-	border-radius: clamp(8px, 0.9vw, 14px); background: #0d0b14;
-	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); outline: 1px solid rgba(255, 255, 255, 0.28); outline-offset: -1px;
-}
-.game-tile__clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
-[data-colorize]:hover .game-tile__clip video { transform: none; }
-.game-tile__clip-label {
-	position: absolute; left: 10px; top: 8px;
-	font-family: var(--display); font-size: 10px; font-weight: 700; font-stretch: 112%; letter-spacing: 0.22em;
-	color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); pointer-events: none;
-}
-@media (max-width: 760px) {
-	.game-tile__clip { width: 50%; right: var(--gutter); bottom: 14px; border-radius: 8px; }
-	.game-tile__clip-label { left: 8px; top: 6px; font-size: 9px; }
-}
+/* 枠は 動画と 同じ 16:9（ゲーム画面の 端を 切らない） */
+.game-tile--lead.has-loop .game-tile__media { aspect-ratio: 16 / 9; }
+.game-tile__loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+/* 属性を 色で 見分ける ゲームなので、動画は 白黒に しない（白黒の キービジュアル → カラーの 映像） */
+[data-colorize] .game-tile__media .game-tile__loop { filter: none; transition: opacity 0.8s var(--ease); }
+.game-tile__loop.is-playing { opacity: 1; }
+[data-colorize]:hover .game-tile__media .game-tile__loop { transform: none; } /* 拡大すると 手札や 点数が 切れる */
 
 .nc-feature--video .wp-block-media-text__media { width: 100%; }
 .nc-feature--video .nc-video { position: relative; display: block; }
