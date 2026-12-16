@@ -16,6 +16,23 @@
 	var DEBUG = false;
 	try { DEBUG = localStorage.getItem('nc.gaDebug') === '1'; } catch (err) { /* 使えないブラウザ */ }
 	if (!PROD && !DEBUG) return;
+	/*
+	 * 自分たちのアクセスは計測しない（gtag.js も同意のバナーも出さない）。一般の人には関係しない
+	 * - Cookie「ga_optout=1」: ?ga_optout=1 を付けて開くか、編集者としてログインすると入る（?ga_optout=0 で解除）。
+	 *   ゲームも止まるように、共通の nc_consent も denied にする
+	 * - 自動テスト（Playwright など）: navigator.webdriver。確認用の道具だけ window.__gaAllowTest = true で送れる
+	 */
+	var OFF = /(?:^|;\s*)ga_optout=1/.test(document.cookie);
+	(function () {
+		var m = /[?&]ga_optout=([01])(?:&|$)/.exec(location.search);
+		var tail = '; path=/; SameSite=Lax' + (PROD ? '; Secure; domain=.nunchaku-commando.com' : '');
+		if (m) OFF = m[1] === '1';
+		if (m || OFF) {
+			document.cookie = 'ga_optout=' + (OFF ? '1; max-age=34560000' : '0; max-age=0') + tail;
+			document.cookie = 'nc_consent=' + (OFF ? 'denied; max-age=31536000' : '0; max-age=0') + tail;
+		}
+		if (navigator.webdriver === true && !window.__gaAllowTest) OFF = true;
+	})();
 	if (DEBUG) { C.config = C.config || {}; C.config.debug_mode = true; }
 
 	var REGION = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
@@ -54,7 +71,7 @@
 	function gtag() { window.dataLayer.push(arguments); }
 	var loaded = false;
 	function load() {
-		if (loaded) return;
+		if (loaded || OFF) return;
 		loaded = true;
 		window.gtag = gtag;
 		gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
@@ -160,6 +177,7 @@
 	});
 
 	function start() {
+		if (OFF) return;
 		var c = getConsent();
 		if (c === 'granted') load();
 		else if (c !== 'denied') needsConsent().then(function (need) { if (need) banner(false); else load(); });

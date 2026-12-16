@@ -14,6 +14,7 @@
 | `tools/shots.mjs` | PC・スマホの撮影（画面の高さごと。読み込めていない画像・横はみ出しも表示） |
 | `tools/shots-sp.mjs` | スマホ幅（360/390/430）の撮影。ファーストビュー＋ページ全体（PowerShell から） |
 | `tools/make-montage.mjs` | 動画の切り出し・つなぎ（ffmpeg なし。ヘッドレス Edge の WebCodecs で H.264＋AAC。区間・ループのつなぎ目・出力サイズ・ポスターを JSON で指定） |
+| `tools/analytics/report.ps1` | GA4・Search Console の週次レポート（読み取り専用。鍵とレポートは `%USERPROFILE%\.nunchaku-commando`） |
 | `tools/remux-mp4.mjs` | ブラウザ録画（断片 mp4）を 再エンコードなしで シークできる mp4 に並べなおす（断片の開始時刻 tfdt どおり） |
 | `tools/compose-nobiruneko.mjs` | のび〜るねこの広報画像を Unity の撮影結果から合成 |
 | `wordpress/local/` | 手元の確認用 WordPress Playground（`npm run wp:local` → http://127.0.0.1:9400 ） |
@@ -24,6 +25,7 @@
 ## 現在の状態（2026-12-16 更新）
 ### 本番に公開済み（https://nunchaku-commando.com ・ Xserver の WordPress）
 - **2026-12-15 に本番を切り替え済み**（Cloudflare の apex → Xserver 85.131.213.131、プロキシ ON、Full (strict)）。旧静的サイト（Hissatsuwaza `apps/site` の Worker）は残してある（切り戻しは docs/OPERATIONS.md 4.6）。
+- **テーマ nunchaku 1.4.2・自分たちのアクセスの除外と定期レポート**（2026-12-16 公開・確認済み）: 管理者・自動テスト・手元の環境・自宅の回線を GA4 の集計から外した（詳細は docs/ANALYTICS.md「自分たちのアクセスの除外」）。GA4 の週次レポート `tools/analytics/report.ps1`（毎週月曜 9:30、タスク NunchakuCommando-Analytics。鍵とレポートは Git の外）。
 - **テーマ nunchaku 1.4.1・プレイ映像の撮り直し**（2026-12-16 公開・確認済み）: トップの1本目は小窓をやめ、読み込みまではキービジュアル → 再生が始まったら同じ枠（16:9）いっぱいの動画へ切り替え（`.game-tile__loop`。`playing` で `is-playing` を付ける）。この動画だけ白黒にしない（属性を色で見分けるゲームのため）・ホバーの拡大もしない。動きを減らす設定ではキービジュアルのまま。動画6本（トップのループ 36.6秒、特長 10.6／40.7／16.9／18.5／7.0秒）を新しい録画に差し替え（ファイル名は `-v2`）。作品ページ5言語・開発日誌（特長2・4）にも反映。GA4 の `video_title` は末尾の `-v<数字>` を外すので、差し替え前と同じ名前で集計が続く。
 - 公開後の確認（2026-12-16・1.4.1）: 5言語のトップと作品ページ・開発日誌を PC（1440）とスマホ幅（390）で確認。読み込み時の mp4 は 0 本、画面外で停止、横はみ出し・エラーなし。6本とも最後まで再生（コマ落ち 0）。実機のスマホは未確認。
 - **テーマ nunchaku 1.4.0・GA4・Search Console**（2026-12-15 公開）: GA4 プロパティ「ヌンチャクコマンドー」（G-GPKVD4K0NR、ゲームと共通）。`assets/js/analytics.js` で作品ページの閲覧・無料プレイ／BOOTH のクリック・動画の再生と進み具合・言語切り替えを作品名と位置つきで計測。EEA・英国・スイスは同意するまで計測しない（5言語のバナー、フッターの「Cookie の設定」）。ログイン中の管理者は計測しない。hreflang に x-default（日本語）を追加。プライバシーポリシーの「2. アクセス解析」を更新（本番に同期済み）。Search Console はドメインプロパティで所有権確認（Cloudflare に TXT を追加のみ）・サイトマップ送信・GA4 とリンク。本番で PC のイベントの受信（リアルタイム）とサイト→ゲームのセッションの継続を確認。詳細は docs/ANALYTICS.md。
@@ -41,7 +43,9 @@
 - 反映方法: テーマは zip（`tar.exe -a -c -f nunchaku.zip nunchaku` を `wordpress/theme` で）を管理画面からアップロード（ログインは原作者。Chrome は `--host-resolver-rules` で Xserver に直接）、内容は PowerShell で `$env:WP_RESOLVE_IP='85.131.213.131'; node tools/wp.mjs sync`（新しい画像のリンクを解決するため 2 回）。
 - 公開後の確認（2026-12-15・1.3.0）: PC（1440）・スマホ（390）・動きを減らす設定で、最初の読み込みで mp4 を 1 本も取りに行かないこと、画面に入った動画だけ読み込んで再生・外れたら停止、音のボタン、5 言語の動画とポスターがすべて 200、実機の Chrome で再生されることを確認。
 ### 本番の問題・確認事項
-- **GA4 のキーイベントが未設定**（play_click・booth_click・match_start・match_complete）。GA4 は受信したイベントが管理画面の一覧に出てから（最長24時間）指定する仕組みのため、2026-12-16 以降に 管理 → データの表示 → イベント → 最近のイベント で星を付ける。
+- **GA4 のキーイベント**: play_click・match_start は 2026-12-16 に指定済み。**booth_click・match_complete は残り**（実際のイベントが届いて 管理 → データの表示 → イベント → 最近のイベント に出たら星を付ける）。
+- **Search Console の API は未接続**: 読み取り用のサービスアカウントを画面から追加できない（Google 側が「メールアドレスが見つかりません」と拒否。2026-12-16）。数日おいて nunchaku-commando.com（ドメイン）の 設定 → ユーザーと権限 で「制限付き」として追加し直す。追加できれば次のレポートから自動で入る。**所有者にはしない**（原作者の判断）。
+- **次の作業（2026-12-18 以降）**: GA4 の通常レポートで、自宅からのアクセスが入っていないことをもう一度確認する。
 - 実機スマホでの GA の受信は未確認（スマホ幅 390 の同意バナーの表示は、EEA を模擬してサイト〔手元〕とゲーム〔本番〕で確認済み）。
 - **Cloudflare 経由だと wp-admin・wp-login・wp-json が 403**（Xserver の WordPressセキュリティ設定「国外アクセス制限」が Cloudflare の海外拠点を弾く）。公開ページは問題なし。回避: REST は `.env.local` に `WP_RESOLVE_IP=85.131.213.131`（日本の回線から直接 Xserver へ）、管理画面は `--host-resolver-rules` 付きの Chrome。設定を外すかは原作者の判断待ち。
 - WordPress 7.2 の更新通知あり（未更新）。CloudSecure WP Security 有効。

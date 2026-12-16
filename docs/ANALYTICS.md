@@ -17,9 +17,8 @@
     cpu_level CPUの強さ / timer 制限時間 / rematch 再戦かどうか / result 勝敗 / reason 途中終了の理由 /
     mypage_tab マイページのタブ / launch_source ゲームの起動元。
   - Search Console とのリンク: nunchaku-commando.com（ドメイン）↔ 上記ストリーム。
-  - **キーイベント（play_click・booth_click・match_start・match_complete）は未設定**: GA4 では受信したイベントが
-    管理画面の「イベント」一覧に出てから（最長 24 時間）星を付けて指定する。2026-12-15 に本番で各イベントの受信を
-    リアルタイムで確認済み。翌日以降に 管理 → データの表示 → イベント → 最近のイベント で星を付けること。
+  - キーイベント: play_click・match_start（2026-12-16 指定）。booth_click・match_complete は、イベントが届いて
+    管理 → データの表示 → イベント → 最近のイベント に出てから星を付ける。
 
 ## 公式サイト側の実装（テーマ 1.4.0）
 
@@ -43,6 +42,31 @@
   article_game / body / main / other。作品は `data-ga-game`（作品タイル・トップのヒーロー・作品ページ・記事の作品欄）。
 - 同じタブで移動するリンクは、送信が終わるまで最長 0.4 秒だけ移動を待つ。
 
+## 自分たちのアクセスの除外（2026-12-16・テーマ 1.4.2）
+
+| 対象 | 方法 |
+|---|---|
+| 自宅の回線 | GA4 のストリームの「内部トラフィックの定義」（ルール名: 自宅回線、`traffic_type=internal`）＋データフィルタ「Internal Traffic」（除外・**有効**）。**IP アドレスは GA4 の管理画面だけに置き、リポジトリには書かない** |
+| 管理者 | ログイン中はタグを出さない。さらに編集者以上がサイトか管理画面を開くと Cookie `ga_optout=1`（400日）が付き、ログアウト後も外れたまま |
+| 自動テスト | `navigator.webdriver` が true なら送らない。計測そのものを試すときだけ、読み込み前に `window.__gaAllowTest = true` |
+| 手元・テスト環境 | 本番のドメイン以外では送らない |
+| スマホなど別の端末 | その端末で一度 `https://nunchaku-commando.com/?ga_optout=1` を開く（戻すときは `?ga_optout=0`） |
+
+- opt-out すると `nc_consent=denied` も入るので、ゲーム側の計測も止まる（ゲームのコードは変更していない）。
+- 自宅の IP が変わったら除外から外れる。管理 → データ ストリーム → タグ設定 → 内部トラフィックの定義 で直し、タグの「公開」まで行う。
+  範囲を広げると一般の人まで消えるので、IPv4 は1つ、IPv6 は自宅の /64 だけにする。
+- フィルタは過去のデータには効かない。有効にした後に除外したデータは戻せない。
+- 確認（2026-12-16）: 自宅からは internal の印つきで送信され、有効化後の GA4 のリアルタイムには出ない。外部のサーバーからの判定は internal にならない。
+  GA4 画面の「テスト」の印は、出る前に原作者の判断で有効にした。
+
+## 定期レポート（2026-12-16）
+
+- `tools/analytics/report.ps1`: 直近28日の GA4（表示・流入元・ページ・作品別の操作・キーイベント）と Search Console（キーワード・順位・改善候補）を
+  `%USERPROFILE%\.nunchaku-commando\reports\<日付>.md` に書く。`-Install` で毎週月曜 9:30 のタスクを登録（登録済み）、`-Uninstall` で解除。
+- 認証: Google Cloud の読み取り専用サービスアカウント（CreativeKazoku と共用）。GA4 は「閲覧者」。鍵は Windows の DPAPI で暗号化してユーザーフォルダーに置く。
+- データが少ない間（28日で100セッション未満）は傾向を判断しない。
+- **Search Console の権限は未付与**（AI_HANDOFF の「本番の問題・確認事項」）。
+
 ## 同意（Cookie）
 
 - `nc_consent=granted|denied`（`.nunchaku-commando.com`・1年）。サイトとゲームで共通。
@@ -54,6 +78,7 @@
 
 ## Search Console
 
+- URL プレフィックスのプロパティ https://nunchaku-commando.com/ も 2026-12-16 に追加（所有権は下のドメインの確認で自動。DNS の変更なし）。
 - ドメインプロパティ **nunchaku-commando.com**（creative.kazoku00 のアカウント）。サブドメインのゲームも含む。
 - 所有権の確認: Cloudflare の DNS に TXT（@、`google-site-verification=…`）を**追加**（既存のレコードは変更なし。
   この TXT は消さないこと）。Cloudflare への OAuth 連携は使っていない。

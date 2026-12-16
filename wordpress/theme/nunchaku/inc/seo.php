@@ -193,6 +193,15 @@ function nc_ga_id(): string {
 	return ( preg_match( '/^G-[A-Z0-9]+$/', $id ) && ! is_user_logged_in() ) ? $id : '';
 }
 
+/** 編集者のブラウザは、ログアウトした後も計測しない（Cookie は assets/js/analytics.js が見る。ゲームは nc_consent を見る） */
+function nc_ga_staff_optout(): void {
+	if ( is_user_logged_in() && current_user_can( 'edit_posts' ) && preg_match( '/(^|\.)nunchaku-commando\.com$/', (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ) {
+		echo '<script>["ga_optout=1; max-age=34560000","nc_consent=denied; max-age=31536000"].forEach(function(c){document.cookie=c+"; path=/; domain=.nunchaku-commando.com; SameSite=Lax; Secure";});</script>' . "\n";
+	}
+}
+add_action( 'wp_head', 'nc_ga_staff_optout', 3 );
+add_action( 'admin_head', 'nc_ga_staff_optout' );
+
 /** 解析で使う作品の名前（言語によらず日本語版のスラッグ） */
 function nc_ga_game_key( int $id ): string {
 	$ja = function_exists( 'pll_get_post' ) ? (int) pll_get_post( $id, 'ja' ) : 0;
