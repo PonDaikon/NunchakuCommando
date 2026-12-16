@@ -96,7 +96,7 @@
     "progTag": "Sign in with Google to save your progress",
     "langs": "Switch languages any time from the top right of the title screen. Matchmaking is shared worldwide, so you can play with people who use a different language.",
     "statement": "No download. No installation. <em>Just play.</em>",
-    "f2p": "Every match mode and every card is free. An optional supporter membership is planned; it will never make your cards stronger.",
+    "f2p": "Every match mode and every card is free. An optional supporter membership is available; it never makes your cards stronger.",
     "origin": "SIGNATURE STRIKE! began as a tabletop card game, crowdfunded in Japan in 2025. The browser version stays true to its rules."
   },
   "pages": {
@@ -140,7 +140,7 @@
     "contact": {
       "title": "Contact",
       "desc": "Contact Nunchaku Commando by form, email or X.",
-      "intro": "Questions about our games, bug reports, press inquiries, events or collaborations: reach us any of these ways.",
+      "intro": "Questions about our games, bug reports, press inquiries, events or collaborations: reach us any of these ways. Writing about our games or streaming them? Please use our <a href=\"{{link:page/press-en}}\">press kit</a>.",
       "formTitle": "Contact form",
       "form": "Send us a message through Google Forms.",
       "formButton": "Open the form",

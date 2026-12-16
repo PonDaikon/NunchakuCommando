@@ -101,7 +101,7 @@ export async function sync(api, { only, langs, match, preview } = {}) {
     let item = found[0];
     if (!item) {
       const ext = path.extname(name).slice(1).toLowerCase();
-      const type = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', mp4: 'video/mp4' }[ext];
+      const type = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', mp4: 'video/mp4', zip: 'application/zip' }[ext];
       const r = await api.req('POST', '/wp/v2/media', fs.readFileSync(file), { 'Content-Type': type, 'Content-Disposition': `attachment; filename="${slug}.${ext}"` });
       item = r.json;
       log('  画像を追加', name, '→', item.id);

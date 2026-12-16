@@ -1,0 +1,49 @@
+PRESS RELEASE - December 17, 2026
+Nunchaku Commando (Japan)
+
+Steal it, stop it, then shout it: 2-5 player card battler SIGNATURE STRIKE! enters open beta in your browser
+Free to play, no download, six languages
+
+Japanese indie circle Nunchaku Commando has launched the open beta of SIGNATURE STRIKE! (Japanese title: Hissatsuwaza Hatsudou!), an online card game for up to five players. It runs in a desktop browser: open the link and play.
+
+WHAT IT IS
+You hold secret Signature Strike cards, each with its own conditions. Build a field of Fire, Water, Wind, Light and Dark cards across the Blade, Magic and Spirit categories, meet a condition before anyone else, and declare your strike. First to 7 points wins.
+
+WHAT MAKES IT DIFFERENT
+- It is never just your opponent's turn. Whenever anyone plays or discards a card, the other players get a chance to interrupt with a spell. Nine spells let you steal the card that was just played, cancel another spell, and more. Think of calling a tile in mahjong.
+- 28 Signature Strikes. The bigger the score, the harder the condition. Wait for that one last card, or spend your turn stopping a rival?
+- No deck building. Everyone draws from the same shared deck, so nobody can buy a stronger one. A tutorial of about four minutes teaches the basics.
+
+MODES
+- Ranked and Random matches (3 players; CPU players fill empty seats)
+- Private matches for 2-5 players with a password, plus spectating
+- CPU matches at three difficulty levels
+- Levels, stats, achievements, rankings and cosmetics that never affect a match (Google sign-in required to save progress)
+
+FROM TABLETOP TO BROWSER
+SIGNATURE STRIKE! began as a tabletop card game, crowdfunded in Japan in 2025 at 108% of its goal. The browser version keeps the tabletop card rules and handles the bookkeeping for you. The standard game is a shorter race to 7 points; the original 10-point Legacy Rules are available in CPU and Private matches.
+
+PRICE
+Free to play: every mode and every card is free. An optional supporter membership (600 yen per year, auto-renewing) removes ads, gives 1.5x XP and unlocks exclusive animations. It never makes your cards stronger. One-time tips are also accepted.
+The game is currently ad-free. In-game ads are planned once our ad service application is approved.
+
+FACT SHEET
+Title: SIGNATURE STRIKE!
+Genre: Online multiplayer card game
+Players: 1-5 (solo against CPU)
+Platform: Desktop web browser (recommended); basic support for phones and tablets
+Languages: English, Japanese, Korean, Simplified Chinese, Traditional Chinese, Thai
+Release: Open beta, December 17, 2026 (v0.25.1)
+Price: Free to play
+Original design: Pondaikon / Developer: Nunchaku Commando
+
+LINKS
+Play: https://hissatsuwaza.nunchaku-commando.com/?lang=en&ref=B6XMPJN2&utm_source=press&utm_medium=referral&utm_campaign=launch
+  (This is the creator's referral link: new players who sign up through it and the creator both receive in-game rewards. If you cannot use referral links, please use https://hissatsuwaza.nunchaku-commando.com/?lang=en)
+Press kit (logos, screenshots, video; no login): https://nunchaku-commando.com/en/press-en/
+Game page: https://nunchaku-commando.com/en/games/hissatsuwaza-en/
+X: https://x.com/Nun_C_
+
+CONTACT
+Pondaikon, Nunchaku Commando
+NunchakuCommando@gmail.com

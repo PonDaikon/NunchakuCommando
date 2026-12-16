@@ -4,3 +4,4 @@ node_modules/
 wordpress/local/tmp/
 wordpress/local/shots/
 *.zip
+wordpress/content/media/press/*.mp4
