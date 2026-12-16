@@ -5,7 +5,7 @@
 // 外国語のページの決まり（docs/LOCALIZATION.md）:
 //   - アナログ版の購入リンク・価格・「デジタル＋アナログ」は書かない（日本語のページだけ）
 //   - 作品名は各言語の正式タイトル（i18n/<lang>.json の game.title）。ゲームへのリンクには ?lang= を付ける
-//   - 画像は media/i18n/<lang>/（ロゴ・実際のゲーム画面・共有用の画像）。作り方は tools/i18n-media.mjs
+//   - 画像は media/game/<lang>/（ロゴ・カード・実際のゲーム画面・共有用の画像）。tools/sync-game-assets.mjs がゲームから取り込む
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,6 +45,7 @@ const meta = (m) => `<!--meta ${JSON.stringify(m)} -->\n`;
 const HSF = JSON.parse(fs.readFileSync(path.join(C, 'games-src/hissatsuwaza-features.json'), 'utf8'));
 const SOUND_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
 // 外国語版: その言語の画面を撮れている場面は静止画、まだの場面は日本語版の映像（注記つき）
+const FEATURE_VER = { 4: 'v4' }; // 動画の版（差し替えたら番号を上げる）
 const FEATURE_STILL = { 1: 'swap', 2: 'spell-check', 4: 'cutin' };
 function hsFeatures(L) {
   const F = HSF[L];
@@ -52,7 +53,7 @@ function hsFeatures(L) {
     const n = i + 1, right = i % 2 === 1;
     const still = L !== 'ja' && FEATURE_STILL[n];
     const cap = it.cap + (L !== 'ja' && !still ? `<br>${F.note}` : '');
-    const media = still ? `<figure class="wp-block-media-text__media"><img src="{{media:${CONF.mediaDir}/${L}/${still}.webp}}" alt="${esc(it.cap)}" width="1920" height="1200" loading="lazy" decoding="async"/><figcaption>${it.cap}</figcaption></figure>` : `<figure class="wp-block-media-text__media"><span class="nc-video"><video src="{{media:hissatsuwaza/feature-${n}-v3.mp4}}" poster="{{media:hissatsuwaza/feature-${n}-v3-poster.webp}}" muted loop playsinline preload="none" data-autoplay aria-label="${esc(it.cap)}"></video><button type="button" class="nc-sound" aria-pressed="false">${SOUND_ICON}<span class="is-off">${esc(F.soundOn)}</span><span class="is-on">${esc(F.soundOff)}</span></button></span><figcaption>${L === 'ja' ? esc(it.cap) : cap}</figcaption></figure>`;
+    const media = still ? `<figure class="wp-block-media-text__media"><img src="{{media:${ART[L].shots[still]}}}" alt="${esc(it.cap)}" width="1920" height="1200" loading="lazy" decoding="async"/><figcaption>${it.cap}</figcaption></figure>` : `<figure class="wp-block-media-text__media"><span class="nc-video"><video src="{{media:hissatsuwaza/feature-${n}-${FEATURE_VER[n] ?? 'v3'}.mp4}}" poster="{{media:hissatsuwaza/feature-${n}-${FEATURE_VER[n] ?? 'v3'}-poster.webp}}" muted loop playsinline preload="none" data-autoplay aria-label="${esc(it.cap)}"></video><button type="button" class="nc-sound" aria-pressed="false">${SOUND_ICON}<span class="is-off">${esc(F.soundOn)}</span><span class="is-on">${esc(F.soundOff)}</span></button></span><figcaption>${L === 'ja' ? esc(it.cap) : cap}</figcaption></figure>`;
     const content = `<div class="wp-block-media-text__content"><p class="nc-kicker">${it.kicker}</p><h3 class="wp-block-heading">${it.title}</h3>${it.body.map((b) => `<p>${b}</p>`).join('')}</div>`;
     return `<!-- wp:html -->\n<div class="wp-block-media-text ${right ? 'has-media-on-the-right ' : ''}is-stacked-on-mobile nc-feature nc-feature--video">${right ? content + media : media + content}</div>\n<!-- /wp:html -->`;
   });
@@ -70,7 +71,7 @@ function gamePage(L, t) {
   const g = t.game;
   const blocks = [
     group('nc-lead', [p('OVERVIEW', 'nc-kicker'), h(g.leadTitle), ...g.lead.map((x) => p(x))]),
-    gallery('nc-shots', ['board', 'title', 'result'].map((k, i) => img(`${CONF.mediaDir}/${L}/${k}.webp`, g.shots[i], g.shots[i]))),
+    gallery('nc-shots', ['board', 'title', 'result'].map((k, i) => img(ART[L].shots[k], g.shots[i], g.shots[i]))),
     ...hsFeatures(L),
     group('nc-block', [p('CARDS', 'nc-kicker'), h(g.cardsTitle), p(g.cards),
       gallery('nc-cards', ['SK10', 'SK24', 'SK14', 'SP1', 'SP7', 'ITM1', 'ITM6', 'ITM15'].map((id, i) => img(ART[L][id], g.cardCaps[i], g.cardCaps[i]))), ...(g.cardNote ? [p(g.cardNote, 'nc-note')] : [])]),
@@ -87,7 +88,7 @@ function gamePage(L, t) {
     featured: ART[L]['kv-wide'], excerpt: g.excerpt,
     meta: {
       nc_tagline: g.tagline, nc_label: 'NOW PLAYING', nc_genre: g.genre, nc_kind: 'digital', nc_digital_status: 'beta', nc_analog_status: '', nc_seo_description: g.seo,
-      nc_color: '#f2b024', nc_bg: '#0d0b14', nc_logo: `media:${CONF.mediaDir}/${L}/logo.webp`, nc_hero_mobile: `media:${ART[L]['kv-tall']}`, nc_og_image: `media:${ART[L].og}`,
+      nc_color: '#f2b024', nc_bg: '#0d0b14', nc_logo: `media:${ART[L].logo}`, nc_hero_mobile: `media:${ART[L]['kv-tall']}`, nc_og_image: `media:${ART[L].og}`,
       nc_loop_video: '', nc_loop_poster: 0, // 日本語版の映像なので外国語のページでは流さない（キービジュアルだけ）
       nc_pv_url: '', nc_play_url: playUrl(L),
       nc_play_label: g.playLabel, nc_buy_url: '', nc_buy_label: '', nc_price_label: g.price,
@@ -149,12 +150,12 @@ function posts(L, t) {
   const pair = ([a, b]) => `<strong>${a}</strong>: ${b}`;
   const w = (file, m, body) => fs.writeFileSync(path.join(C, 'posts', `${file}.${L}.html`), meta({ lang: L, ...m }) + body.join('\n\n') + '\n');
   const common = { nc_related_game: 'game:hissatsuwaza', nc_og_image: `media:${ART[L].og}` };
-  w('guide-how-to-play', { slug: `how-to-play-hissatsuwaza-${L}`, translationOf: 'how-to-play-hissatsuwaza', title: G.title, date: '2026-12-13T15:00:00', categories: ['beginner'], featured: `${CONF.mediaDir}/${L}/spell-check.webp`, excerpt: G.excerpt, meta: common }, [
+  w('guide-how-to-play', { slug: `how-to-play-hissatsuwaza-${L}`, translationOf: 'how-to-play-hissatsuwaza', title: G.title, date: '2026-12-13T15:00:00', categories: ['beginner'], featured: ART[L].shots['spell-check'], excerpt: G.excerpt, meta: common }, [
     p(G.intro), h(G.cardsTitle), ul(G.cards.map(pair)), h(G.turnTitle), ul(G.turn.map(pair), true),
-    h(G.spellTitle), ...G.spell.map((x) => p(x)), img(`${CONF.mediaDir}/${L}/board.webp`, t.game.shots[0], t.game.shots[0]),
+    h(G.spellTitle), ...G.spell.map((x) => p(x)), img(ART[L].shots.board, t.game.shots[0], t.game.shots[0]),
     h(G.endTitle), ul(G.end), h(G.firstTitle), p(G.first),
   ]);
-  w('news-digital-beta', { slug: `hissatsuwaza-digital-beta-${L}`, translationOf: 'hissatsuwaza-digital-beta', title: B.title, date: '2026-12-13T10:00:00', categories: ['news'], featured: `${CONF.mediaDir}/${L}/board.webp`, excerpt: B.excerpt, meta: common }, [
+  w('news-digital-beta', { slug: `hissatsuwaza-digital-beta-${L}`, translationOf: 'hissatsuwaza-digital-beta', title: B.title, date: '2026-12-13T10:00:00', categories: ['news'], featured: ART[L].shots.board, excerpt: B.excerpt, meta: common }, [
     p(B.intro), h(B.listTitle), ul([...B.list, gameLangs(L).join(' / ')]), p(B.note), p(`<a href="${playUrl(L)}">${B.cta}</a>`),
   ]);
 }

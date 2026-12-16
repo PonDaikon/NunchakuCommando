@@ -4,44 +4,44 @@
  "loopBlend": 0.4,
  "segments": [
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
-   "from": 44.8,
-   "to": 47.5
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v4/game-seekable.mp4",
+   "from": 44.84,
+   "to": 47.54
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
-   "from": 51.35,
-   "to": 56.6
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v4/game-seekable.mp4",
+   "from": 51.49,
+   "to": 56.74
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
-   "from": 195.25,
-   "to": 197.4
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v4/game-seekable.mp4",
+   "from": 195.29,
+   "to": 197.44
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
-   "from": 198.8,
-   "to": 204.5
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v4/game-seekable.mp4",
+   "from": 198.85,
+   "to": 204.55
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
-   "from": 515.15,
-   "to": 526.25
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v4/game-seekable.mp4",
+   "from": 515.43,
+   "to": 526.53
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
-   "from": 567.25,
-   "to": 569.25
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v4/game-seekable.mp4",
+   "from": 567.56,
+   "to": 569.56
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
-   "from": 572.35,
-   "to": 576.65
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v4/game-seekable.mp4",
+   "from": 572.73,
+   "to": 577.03
   },
   {
-   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v3/game-seekable.mp4",
-   "from": 579.25,
-   "to": 581
+   "src": "G:/Hissatsuwaza/tools/promo/out/raw/match-promo-9293-v4/game-seekable.mp4",
+   "from": 579.63,
+   "to": 581.38
   }
  ],
  "outputs": [

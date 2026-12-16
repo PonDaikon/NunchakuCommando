@@ -27,22 +27,36 @@
 |---|---|
 | `wordpress/content/i18n/<言語>.json` | 作品ページ・固定ページ・メンバー・記事・プライバシーポリシーの文章 |
 | `wordpress/content/games-src/hissatsuwaza-features.json` / `nobiruneko.json` | 「特徴」・のび〜るねこの文章 |
-| `wordpress/content/languages.json` | `draft`（まだ公開しない言語）・`gameLegalLocalized`（ゲーム本番に各言語の法務ページがあるか）・`mediaDir` |
+| `wordpress/content/languages.json` | `draft`（まだ公開しない言語）・`gameLegalLocalized`（ゲーム本番に各言語の法務ページがあるか） |
 | `wordpress/content/categories.json` | カテゴリー名の訳（`i18n`） |
-| `wordpress/content/media/i18n3/<言語>/` | ロゴ・実際のゲーム画面。`tools/i18n-media.mjs` で作る。撮り直したら `languages.json` の `mediaDir` を次の番号に（同じ名前の画像は差し替わらない） |
-| `wordpress/content/game-assets.json`・`media/game/<言語>/` | ゲームから取り込んだカード画像・メインビジュアル・共有画像（**自動。手で直さない**） |
+| `wordpress/content/game-assets.json`・`media/game/<言語>/` | ゲームから取り込んだロゴ・カード画像・メインビジュアル・共有画像・ゲーム画面（**自動。手で直さない**） |
+| `wordpress/content/game-media.json` | 画面・動画の台帳。『必殺技発動！』のロゴが写っているか、どのロゴで撮ったか（`logo` が null＝写っていない）。`retired` は使うのをやめた画像 |
 | `wordpress/theme/nunchaku/inc/strings.php` / `strings-th.php` | テーマの文言 |
 | `tools/build-translations.mjs` | 上の文章から `content/{games,pages,members,posts}/*.<言語>.html` を書き出す（**書き出されたファイルは直接直さない**） |
 
 反映: `node tools/build-translations.mjs` → 手元で確認 → `node tools/wp.mjs sync --langs en,ko,zh-hans,zh-hant`（2回。日本語の記事の更新日を変えない）。
 
-## カード画像・メインビジュアルの同期（正本はゲーム）
+## ロゴ・カード画像・メインビジュアルの同期（正本はゲーム）
+### ロゴ
+- **正本はゲームのリポジトリ**（Hissatsuwaza の `origin/develop` の `design/logo/official.json` と、そこに書かれた PNG）。`tools/game-logos.mjs` が題名と sha256 を確かめて読む。Drive やメールの画像をこのサイトに直接入れない。
+- 今の正式ロゴは 2026-12-16 版（日本語・韓国語・簡体字・タイ語は FINAL、繁体字は **FINAL_v2**、英語は SIGNATURE STRIKE!）。日本語の初版・v2、繁体字の旧 FINAL は不採用。
+- 加工は余白の切り取りと縮小だけ。**影・発光・装飾を足さない**（テーマの CSS でも足さない。1.5.1 で外した）。
+- アナログ版の商品写真（`work_hissatsu_waza.webp`）のロゴは、実物の箱なので変えない。
+
+### ロゴが変わったとき
+1. ゲームで `official.json` と画像を更新して公開する。
+2. `--check` を実行すると、古いロゴの言語と、前のロゴが写っている画面・動画が全部出る。
+3. 画面は Hissatsuwaza `node tools/site-shots.mjs <フォルダ>` で撮り直し `--shots <フォルダ>`。記事の画像・動画は**新しい名前**で作り、`--stamp <名前>` で台帳に記録し、前の名前を `retired` に足す。
+4. `--publish` → `--check --live`（サイトマップの全ページを見て、前の画像が残っていないか調べる）。
+- 毎週月曜の `tools/analytics/report.ps1` も `--check --live` を行い、`%USERPROFILE%\.nunchaku-commando\reports\site-assets.txt` に結果を書く。
+
+### カード画像・メインビジュアル
 カードの絵・訳を直すのは**ゲームだけ**（Hissatsuwaza の `npm run cards`）。このサイトでは作らず、公開中のゲームから取り込む。
 ```
 node tools/sync-game-assets.mjs --check      # 変わったカードがあるか（ゲームの素材一覧のハッシュで比べる）
 $env:WP_RESOLVE_IP='85.131.213.131'; node tools/sync-game-assets.mjs --publish   # 取り込み → 合成 → ページ作成 → WordPress へ
 ```
-- 一括で変わるもの（5言語）: 作品ページの「カード」の8枚、メインビジュアル（PC 横長・スマホ縦長）、SNS の共有画像。日本語はカードの8枚だけ（メインビジュアルは原本のまま）。
+- 一括で変わるもの（日本語以外の5言語）: 作品ページの「カード」の8枚、メインビジュアル（PC 横長・スマホ縦長）、SNS の共有画像。日本語はカードの8枚だけ（メインビジュアルは原本のまま）。
 - メインビジュアルは `tools/kv-cards.mjs` が、原本の背景・光・影・角度を残してカードの面だけを置き換える（位置は `kv-cards.json`）。AI は使わない。原本の絵を変えたら位置も測り直す。
 - 名前に中身のハッシュが入るので、古い画像がキャッシュに残らない。各ページは自分の言語の画像だけを読む。
 - **ゲームを本番に出すたびに `--check`** を行う（Hissatsuwaza の DEPLOY.md S-4）。実行後は内容を見てコミットする。前の画像はメディアに残る（消すときは管理画面で）。
@@ -57,8 +71,8 @@ $env:WP_RESOLVE_IP='85.131.213.131'; node tools/sync-game-assets.mjs --publish  
 
 ## ゲームに新しい言語を足したとき、このサイトで必要な作業
 1. `inc/i18n.php`（`nc_languages()` と `nc_game_play_url()` の言語コード）、`inc/rest.php`（`$locales`・`$flags`）、`inc/strings.php`（または `strings-<言語>.php`）、`assets/js/analytics.js` の `TEXT`、`assets/css/main.css` の「言語ごとの調整」（書体・行の高さ）。テーマの版を上げて zip をアップロード。
-2. `content/i18n/<言語>.json`・`games-src/*.json`・`categories.json`・`build-translations.mjs` の `GAME_LANG`・`LABELS`、`tools/i18n-media.mjs` の `LOGO`・`CODE`。
-3. ゲームの画面を撮る（Hissatsuwaza `node tools/site-shots.mjs <フォルダ> --langs <言語>`）→ `node tools/i18n-media.mjs --shots <フォルダ> --langs <言語>`。**画面を生成AIで作らない。**
+2. `content/i18n/<言語>.json`・`games-src/*.json`・`categories.json`・`build-translations.mjs` の `GAME_LANG`・`LABELS`、`tools/game-logos.mjs` の `CODE`・`TITLE`、`tools/sync-game-assets.mjs` の `LANGS`。
+3. ゲームの画面を撮る（Hissatsuwaza `node tools/site-shots.mjs <フォルダ> --langs <言語>`）→ `node tools/sync-game-assets.mjs --shots <フォルダ>`。**画面を生成AIで作らない。**
 4. `languages.json` の `draft` に入れて反映 → `node tools/wp.mjs languages`（Polylang に言語を足す）→ sync → 確認 → 公開。
 
 ## 残っていること

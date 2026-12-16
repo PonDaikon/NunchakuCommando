@@ -10,7 +10,7 @@
 | `wordpress/content/` | 記事・固定ページ・作品・メンバー（HTML＋先頭の `<!--meta {...} -->`）、画像（`media/`）、カテゴリー、設定、訳文（`i18n/`） |
 | `tools/wp.mjs` | WordPress REST API で `wordpress/content/` を反映（スラッグで照合して作成・更新。削除はしない） |
 | `tools/build-translations.mjs` | `i18n/<lang>.json` から作品ページ・主な固定ページの各言語版を生成 |
-| `tools/sync-game-assets.mjs` / `tools/kv-cards.mjs` | ゲームの最新のカード画像を取り込み、言語別のメインビジュアル・カード紹介・共有画像をまとめて作り直す |
+| `tools/sync-game-assets.mjs` / `tools/kv-cards.mjs` / `tools/game-logos.mjs` | ゲームの最新の**ロゴ**・カード画像・画面を取り込み、言語別のメインビジュアル・カード紹介・共有画像をまとめて作り直す。`--check --live` で公開中の全ページの更新漏れを調べる |
 | `tools/game-update.mjs` | 『必殺技発動！』の CHANGELOG からアップデート記事の下書きを作る |
 | `tools/shots.mjs` | PC・スマホの撮影（画面の高さごと。読み込めていない画像・横はみ出しも表示） |
 | `tools/shots-sp.mjs` | スマホ幅（360/390/430）の撮影。ファーストビュー＋ページ全体（PowerShell から） |
@@ -21,12 +21,13 @@
 | `wordpress/local/` | 手元の確認用 WordPress Playground（`npm run wp:local` → http://127.0.0.1:9400 ） |
 | `docs/DESIGN.md` / `docs/OPERATIONS.md` | デザイン方針 / 運用・公開・切り替え・切り戻しの手順 |
 | `docs/LOCALIZATION.md` | **多言語の決まり**（正式タイトル・購入導線は日本語だけ・タイ語の公開手順・言語を足すときの作業） |
-| `tools/i18n-media.mjs` / `tools/check-i18n.mjs` / `tools/backup.mjs` | 言語別のロゴ・画面・共有画像を作る / 多言語ページの検査と撮影 / 本番の内容のバックアップ |
+| `tools/i18n-media.mjs` / `tools/check-i18n.mjs` / `tools/backup.mjs` | 共有画像の合成（sync-game-assets が使う） / 多言語ページの検査と撮影 / 本番の内容のバックアップ |
 | `docs/ANALYTICS.md` | **アクセス解析（GA4）・Cookie の同意・Search Console** の設定と実装（ゲームと共通のプロパティ） |
 | `docs/EDITORIAL.md` | **記事の編集方針**（開発日誌は原作者の視点で書く。AI の作業報告や CHANGELOG の文章化にしない）。記事を書く前に必ず読む |
 
-## 現在の状態（2026-12-16 更新）
+## 現在の状態（2026-12-17 更新）
 ### 本番に公開済み（https://nunchaku-commando.com ・ Xserver の WordPress）
+- **『必殺技発動！』の正式ロゴの刷新・テーマ 1.5.1**（2026-12-17 公開・確認済み）: 6言語のロゴ・共有画像・ゲーム画面（各6枚）、トップのループと特長4の動画（`-v4`）、開発日誌・v0.13 の記事の画像を新しいロゴに差し替え。繁体字は FINAL_v2。ロゴの影を外し、スマホのロゴを少し大きくした（のび〜るねこは変更なし）。公開中の102ページに前のロゴが無いこと、6言語×PC/スマホ幅、GA4・canonical・hreflang・noindex を確認。正本はゲームの `design/logo/official.json`（docs/LOCALIZATION.md「ロゴ」）。アナログ版の商品写真は変更していない。反映前のバックアップは `%USERPROFILE%\.nunchaku-commando\backup\20261216-2335`。前のロゴの画像は、どのページからも使っていないがメディアには残っている。
 - **ゲーム v0.23.0（7点先取・発動演出）への対応**（2026-12-16 公開・確認済み）: 現在のブラウザ版の勝利条件を7点先取に（アナログ版の記事は10点のまま）。ゲーム画面を6言語で撮り直し（`media/i18n3/`・`shot-*-v3.webp`）、作品ページの特長の動画5本・トップのループ・開発日誌の動画を `-v3` に差し替え（7点先取の対戦。発動演出はサポーター会員限定のもので、その旨を注記）。更新の記事 /hissatsuwaza-v0-23/。`sync` は大きな動画のアップロードで一時的に失敗することがある（もう一度実行すれば続きから進む）。
 - **2026-12-15 に本番を切り替え済み**（Cloudflare の apex → Xserver 85.131.213.131、プロキシ ON、Full (strict)）。旧静的サイト（Hissatsuwaza `apps/site` の Worker）は残してある（切り戻しは docs/OPERATIONS.md 4.6）。
 - **テーマ nunchaku 1.4.2・自分たちのアクセスの除外と定期レポート**（2026-12-16 公開・確認済み）: 管理者・自動テスト・手元の環境・自宅の回線を GA4 の集計から外した（詳細は docs/ANALYTICS.md「自分たちのアクセスの除外」）。GA4 の週次レポート `tools/analytics/report.ps1`（毎週月曜 9:30、タスク NunchakuCommando-Analytics。鍵とレポートは Git の外）。

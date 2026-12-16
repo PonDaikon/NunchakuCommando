@@ -28,5 +28,14 @@ $b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR((ConvertTo-SecureStri
 try {
     $env:GOOGLE_SA_JSON = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($b)
     & (Join-Path $env:ProgramFiles 'nodejs\node.exe') (Join-Path $PSScriptRoot 'fetch.mjs') '--ga4=570006811' '--gsc=sc-domain:nunchaku-commando.com' "--out=$(Join-Path $store 'reports')"
-    exit $LASTEXITCODE
+    $code = $LASTEXITCODE
+    # 公式サイトに『必殺技発動！』の古いロゴ・カード・画面が残っていないか（docs/LOCALIZATION.md）。結果は reports\site-assets.txt
+    $out = Join-Path $store 'reports\site-assets.txt'
+    try {
+        [Console]::OutputEncoding = [Text.Encoding]::UTF8
+        $r = & (Join-Path $env:ProgramFiles 'nodejs\node.exe') (Join-Path $PSScriptRoot '..\sync-game-assets.mjs') '--check' '--live'
+        $h = if ($LASTEXITCODE -eq 0) { '問題なし' } elseif ($LASTEXITCODE -eq 3) { '要対応: 更新漏れがあります' } else { '確認できませんでした' }
+    } catch { $h = '確認できませんでした'; $r = $_.Exception.Message }
+    @("$(Get-Date -Format 'yyyy-MM-dd HH:mm') $h") + $r | Set-Content $out -Encoding UTF8
+    exit $code
 } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b); Remove-Item Env:\GOOGLE_SA_JSON -ErrorAction SilentlyContinue }

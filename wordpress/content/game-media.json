@@ -1,0 +1,330 @@
+{
+ "_note": "記事・ページで使う画像と動画の台帳（tools/sync-game-assets.mjs --check が照合する）。logo = 写っているロゴの sha256、null = ロゴは写っていない、note = そのままにする理由",
+ "files": {
+  "devlog/before-v01.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/board-pc-now.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/board-prep.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/claw-cutin.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/conditions.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/echo-cutin.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/hunt-cutin.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/hunt-thunder.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/item-cutin.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/mypage.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/phone-board.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/phone-title-v2.webp": {
+   "lang": "ja",
+   "logo": "c02bcee6ca0e0a98e1cb35eca2c2644b3d7594d291c6f2fef3fb6acec61a6edf"
+  },
+  "devlog/ranking.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/reward.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/round-review.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/silence-cutin.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/silence-nullified.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "devlog/skill-cutin-v2.webp": {
+   "lang": "ja",
+   "logo": "c02bcee6ca0e0a98e1cb35eca2c2644b3d7594d291c6f2fef3fb6acec61a6edf"
+  },
+  "devlog/title-pc-v2.webp": {
+   "lang": "ja",
+   "logo": "c02bcee6ca0e0a98e1cb35eca2c2644b3d7594d291c6f2fef3fb6acec61a6edf"
+  },
+  "devlog/titles.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "game/en/shot-board-5ccfb586.webp": {
+   "lang": "en",
+   "logo": null
+  },
+  "game/en/shot-cutin-4257da0e.webp": {
+   "lang": "en",
+   "logo": "2d180fe02d9eb993ba2e336ee0a2c2231927bc250d664bca62b5b17bffb2fbee"
+  },
+  "game/en/shot-result-de062009.webp": {
+   "lang": "en",
+   "logo": null
+  },
+  "game/en/shot-spell-check-5b028776.webp": {
+   "lang": "en",
+   "logo": null
+  },
+  "game/en/shot-swap-776e1946.webp": {
+   "lang": "en",
+   "logo": null
+  },
+  "game/en/shot-title-214f86e2.webp": {
+   "lang": "en",
+   "logo": "2d180fe02d9eb993ba2e336ee0a2c2231927bc250d664bca62b5b17bffb2fbee"
+  },
+  "game/ja/shot-board-af89ebbe.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "game/ja/shot-cutin-175ca811.webp": {
+   "lang": "ja",
+   "logo": "c02bcee6ca0e0a98e1cb35eca2c2644b3d7594d291c6f2fef3fb6acec61a6edf"
+  },
+  "game/ja/shot-result-2e15676a.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "game/ja/shot-spell-check-89fe731e.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "game/ja/shot-swap-516cfb5f.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "game/ja/shot-title-ff409f4f.webp": {
+   "lang": "ja",
+   "logo": "c02bcee6ca0e0a98e1cb35eca2c2644b3d7594d291c6f2fef3fb6acec61a6edf"
+  },
+  "game/ko/shot-board-cb30a94f.webp": {
+   "lang": "ko",
+   "logo": null
+  },
+  "game/ko/shot-cutin-285c628d.webp": {
+   "lang": "ko",
+   "logo": "da740d18d98407170935db5675828946924a1f65643f7b53341aedf7a7f796ed"
+  },
+  "game/ko/shot-result-b4687d4a.webp": {
+   "lang": "ko",
+   "logo": null
+  },
+  "game/ko/shot-spell-check-ec6335c6.webp": {
+   "lang": "ko",
+   "logo": null
+  },
+  "game/ko/shot-swap-29ce9dba.webp": {
+   "lang": "ko",
+   "logo": null
+  },
+  "game/ko/shot-title-030c522c.webp": {
+   "lang": "ko",
+   "logo": "da740d18d98407170935db5675828946924a1f65643f7b53341aedf7a7f796ed"
+  },
+  "game/th/shot-board-525b9b53.webp": {
+   "lang": "th",
+   "logo": null
+  },
+  "game/th/shot-cutin-4eed8cd8.webp": {
+   "lang": "th",
+   "logo": "08cba1954b895137d63975d57e0b7ca9a5d3bc72ef1d23ad281740b05a118fc8"
+  },
+  "game/th/shot-result-4f09372a.webp": {
+   "lang": "th",
+   "logo": null
+  },
+  "game/th/shot-spell-check-cb8b724b.webp": {
+   "lang": "th",
+   "logo": null
+  },
+  "game/th/shot-swap-dc2208ac.webp": {
+   "lang": "th",
+   "logo": null
+  },
+  "game/th/shot-title-173c4afd.webp": {
+   "lang": "th",
+   "logo": "08cba1954b895137d63975d57e0b7ca9a5d3bc72ef1d23ad281740b05a118fc8"
+  },
+  "game/zh-hans/shot-board-5e0ec99f.webp": {
+   "lang": "zh-hans",
+   "logo": null
+  },
+  "game/zh-hans/shot-cutin-356b808f.webp": {
+   "lang": "zh-hans",
+   "logo": "075b32454f4dd932af3056119c1fdacda7ced7dc0681b88c8aafdca01caff21b"
+  },
+  "game/zh-hans/shot-result-ed430601.webp": {
+   "lang": "zh-hans",
+   "logo": null
+  },
+  "game/zh-hans/shot-spell-check-2e1cbe17.webp": {
+   "lang": "zh-hans",
+   "logo": null
+  },
+  "game/zh-hans/shot-swap-8c2608d9.webp": {
+   "lang": "zh-hans",
+   "logo": null
+  },
+  "game/zh-hans/shot-title-19c04456.webp": {
+   "lang": "zh-hans",
+   "logo": "075b32454f4dd932af3056119c1fdacda7ced7dc0681b88c8aafdca01caff21b"
+  },
+  "game/zh-hant/shot-board-4364d8aa.webp": {
+   "lang": "zh-hant",
+   "logo": null
+  },
+  "game/zh-hant/shot-cutin-862ec5c1.webp": {
+   "lang": "zh-hant",
+   "logo": "e4a80c86eb84b2e0c15eef11a8a48e3348567fcde6f9d6dfcd65985363f194f0"
+  },
+  "game/zh-hant/shot-result-70e24d29.webp": {
+   "lang": "zh-hant",
+   "logo": null
+  },
+  "game/zh-hant/shot-spell-check-f3adf68c.webp": {
+   "lang": "zh-hant",
+   "logo": null
+  },
+  "game/zh-hant/shot-swap-02dfdf4e.webp": {
+   "lang": "zh-hant",
+   "logo": null
+  },
+  "game/zh-hant/shot-title-42e28617.webp": {
+   "lang": "zh-hant",
+   "logo": "e4a80c86eb84b2e0c15eef11a8a48e3348567fcde6f9d6dfcd65985363f194f0"
+  },
+  "hissatsuwaza-kv-tall.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "hissatsuwaza-kv-wide.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "hissatsuwaza/feature-1-v3-poster.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "hissatsuwaza/feature-1-v3.mp4": {
+   "lang": "ja",
+   "logo": null
+  },
+  "hissatsuwaza/feature-2-v3-poster.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "hissatsuwaza/feature-2-v3.mp4": {
+   "lang": "ja",
+   "logo": null
+  },
+  "hissatsuwaza/feature-3-v3-poster.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "hissatsuwaza/feature-3-v3.mp4": {
+   "lang": "ja",
+   "logo": null
+  },
+  "hissatsuwaza/feature-4-v4-poster.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "hissatsuwaza/feature-4-v4.mp4": {
+   "lang": "ja",
+   "logo": "c02bcee6ca0e0a98e1cb35eca2c2644b3d7594d291c6f2fef3fb6acec61a6edf"
+  },
+  "hissatsuwaza/feature-5-v3-poster.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "hissatsuwaza/feature-5-v3.mp4": {
+   "lang": "ja",
+   "logo": null
+  },
+  "hissatsuwaza/loop-v4-poster.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "hissatsuwaza/loop-v4.mp4": {
+   "lang": "ja",
+   "logo": "c02bcee6ca0e0a98e1cb35eca2c2644b3d7594d291c6f2fef3fb6acec61a6edf"
+  },
+  "logo_WH.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "manekomo_logo.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "money_otaku_blog_articles.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "money_otaku_blog_screenshot.webp": {
+   "lang": "ja",
+   "logo": null
+  },
+  "shot-private-v2.webp": {
+   "lang": "ja",
+   "logo": "c02bcee6ca0e0a98e1cb35eca2c2644b3d7594d291c6f2fef3fb6acec61a6edf"
+  },
+  "studio-og.jpg": {
+   "lang": "ja",
+   "logo": null
+  },
+  "work_hissatsu_waza.webp": {
+   "lang": "ja",
+   "logo": null,
+   "note": "アナログ版の商品画像。旧ロゴのまま変えない（2026-12-16 原作者の指示）"
+  }
+ },
+ "retired": [
+  "devlog/title-pc.webp",
+  "devlog/phone-title.webp",
+  "devlog/skill-cutin.webp",
+  "shot-private.webp",
+  "shot-title.webp",
+  "shot-title-v3.webp",
+  "shot-cutin-v3.webp",
+  "shot-board-v3.webp",
+  "shot-spell-check-v3.webp",
+  "hissatsuwaza-logo.webp",
+  "hissatsuwaza/loop-v3.mp4",
+  "hissatsuwaza/loop-v3-poster.webp",
+  "hissatsuwaza/feature-4-v3.mp4",
+  "hissatsuwaza/feature-4-v3-poster.webp"
+ ]
+}

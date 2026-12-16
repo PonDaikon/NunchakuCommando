@@ -75,6 +75,15 @@
   }
  },
  "kvVersion": 1,
+ "ogVersion": 2,
+ "logos": {
+  "ja": "c02bcee6ca0e0a98e1cb35eca2c2644b3d7594d291c6f2fef3fb6acec61a6edf",
+  "en": "2d180fe02d9eb993ba2e336ee0a2c2231927bc250d664bca62b5b17bffb2fbee",
+  "ko": "da740d18d98407170935db5675828946924a1f65643f7b53341aedf7a7f796ed",
+  "zh-hans": "075b32454f4dd932af3056119c1fdacda7ced7dc0681b88c8aafdca01caff21b",
+  "zh-hant": "e4a80c86eb84b2e0c15eef11a8a48e3348567fcde6f9d6dfcd65985363f194f0",
+  "th": "08cba1954b895137d63975d57e0b7ca9a5d3bc72ef1d23ad281740b05a118fc8"
+ },
  "ja": {
   "SK10": "cards/SK10.webp",
   "SK24": "cards/SK24.webp",
@@ -83,7 +92,17 @@
   "SP7": "cards/SP7.webp",
   "ITM1": "cards/ITM1.webp",
   "ITM6": "cards/ITM6.webp",
-  "ITM15": "cards/ITM15.webp"
+  "ITM15": "cards/ITM15.webp",
+  "shots": {
+   "board": "game/ja/shot-board-af89ebbe.webp",
+   "spell-check": "game/ja/shot-spell-check-89fe731e.webp",
+   "cutin": "game/ja/shot-cutin-175ca811.webp",
+   "title": "game/ja/shot-title-ff409f4f.webp",
+   "swap": "game/ja/shot-swap-516cfb5f.webp",
+   "result": "game/ja/shot-result-2e15676a.webp"
+  },
+  "logo": "game/ja/logo-81ed7b08.webp",
+  "og": "game/ja/og-c2244aa6.jpg"
  },
  "en": {
   "SK10": "game/en/sk10-4c3ff010.webp",
@@ -96,7 +115,16 @@
   "ITM15": "game/en/itm15-25af50bf.webp",
   "kv-wide": "game/en/kv-wide-86dab573.webp",
   "kv-tall": "game/en/kv-tall-cd64a140.webp",
-  "og": "game/en/og-e3661e98.jpg"
+  "og": "game/en/og-d0e5d322.jpg",
+  "shots": {
+   "board": "game/en/shot-board-5ccfb586.webp",
+   "title": "game/en/shot-title-214f86e2.webp",
+   "swap": "game/en/shot-swap-776e1946.webp",
+   "spell-check": "game/en/shot-spell-check-5b028776.webp",
+   "cutin": "game/en/shot-cutin-4257da0e.webp",
+   "result": "game/en/shot-result-de062009.webp"
+  },
+  "logo": "game/en/logo-82d7042b.webp"
  },
  "ko": {
   "SK10": "game/ko/sk10-1fdb138e.webp",
@@ -109,7 +137,16 @@
   "ITM15": "game/ko/itm15-9d40508a.webp",
   "kv-wide": "game/ko/kv-wide-a853a877.webp",
   "kv-tall": "game/ko/kv-tall-db059ee3.webp",
-  "og": "game/ko/og-c814c133.jpg"
+  "og": "game/ko/og-0dede671.jpg",
+  "shots": {
+   "board": "game/ko/shot-board-cb30a94f.webp",
+   "title": "game/ko/shot-title-030c522c.webp",
+   "swap": "game/ko/shot-swap-29ce9dba.webp",
+   "spell-check": "game/ko/shot-spell-check-ec6335c6.webp",
+   "cutin": "game/ko/shot-cutin-285c628d.webp",
+   "result": "game/ko/shot-result-b4687d4a.webp"
+  },
+  "logo": "game/ko/logo-c5bcd72e.webp"
  },
  "zh-hans": {
   "SK10": "game/zh-hans/sk10-ba5e5b7f.webp",
@@ -122,7 +159,16 @@
   "ITM15": "game/zh-hans/itm15-facea7bb.webp",
   "kv-wide": "game/zh-hans/kv-wide-14e33044.webp",
   "kv-tall": "game/zh-hans/kv-tall-63ffc559.webp",
-  "og": "game/zh-hans/og-98903413.jpg"
+  "og": "game/zh-hans/og-56c8b8db.jpg",
+  "shots": {
+   "board": "game/zh-hans/shot-board-5e0ec99f.webp",
+   "title": "game/zh-hans/shot-title-19c04456.webp",
+   "swap": "game/zh-hans/shot-swap-8c2608d9.webp",
+   "spell-check": "game/zh-hans/shot-spell-check-2e1cbe17.webp",
+   "cutin": "game/zh-hans/shot-cutin-356b808f.webp",
+   "result": "game/zh-hans/shot-result-ed430601.webp"
+  },
+  "logo": "game/zh-hans/logo-dbc2c61a.webp"
  },
  "zh-hant": {
   "SK10": "game/zh-hant/sk10-302f2f4b.webp",
@@ -135,7 +181,16 @@
   "ITM15": "game/zh-hant/itm15-99266a85.webp",
   "kv-wide": "game/zh-hant/kv-wide-4cc1e50c.webp",
   "kv-tall": "game/zh-hant/kv-tall-a08dcb72.webp",
-  "og": "game/zh-hant/og-cc941077.jpg"
+  "og": "game/zh-hant/og-1a0bcf14.jpg",
+  "shots": {
+   "board": "game/zh-hant/shot-board-4364d8aa.webp",
+   "title": "game/zh-hant/shot-title-42e28617.webp",
+   "swap": "game/zh-hant/shot-swap-02dfdf4e.webp",
+   "spell-check": "game/zh-hant/shot-spell-check-f3adf68c.webp",
+   "cutin": "game/zh-hant/shot-cutin-862ec5c1.webp",
+   "result": "game/zh-hant/shot-result-70e24d29.webp"
+  },
+  "logo": "game/zh-hant/logo-8fd8ce88.webp"
  },
  "th": {
   "SK10": "game/th/sk10-06d902d6.webp",
@@ -148,6 +203,15 @@
   "ITM15": "game/th/itm15-ba189b15.webp",
   "kv-wide": "game/th/kv-wide-90eff787.webp",
   "kv-tall": "game/th/kv-tall-babb40b7.webp",
-  "og": "game/th/og-936f1945.jpg"
+  "og": "game/th/og-c54dfe6b.jpg",
+  "shots": {
+   "board": "game/th/shot-board-525b9b53.webp",
+   "title": "game/th/shot-title-173c4afd.webp",
+   "swap": "game/th/shot-swap-dc2208ac.webp",
+   "spell-check": "game/th/shot-spell-check-cb8b724b.webp",
+   "cutin": "game/th/shot-cutin-4eed8cd8.webp",
+   "result": "game/th/shot-result-4f09372a.webp"
+  },
+  "logo": "game/th/logo-104acb7a.webp"
  }
 }
