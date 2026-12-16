@@ -13,9 +13,6 @@ foreach ( nc_category_groups()['news'] as $slug ) {
 }
 $nc_args = array( 'category__in' => $ids ? $ids : array( 0 ), 'posts_per_page' => 20, 'paged' => $paged, 'ignore_sticky_posts' => true );
 $q       = new WP_Query( $nc_args );
-if ( ! $q->have_posts() && function_exists( 'pll_current_language' ) && 'ja' !== pll_current_language( 'slug' ) ) {
-	$q = new WP_Query( array_merge( $nc_args, array( 'lang' => 'ja' ) ) ); // 訳が無ければ日本語の記事
-}
 ?>
 <header class="page-head">
 	<p class="eyebrow">NEWS</p>
@@ -39,6 +36,7 @@ if ( ! $q->have_posts() && function_exists( 'pll_current_language' ) && 'ja' !==
 	<?php else : ?>
 		<p class="empty"><?php nc_e( 'まだ記事がありません。' ); ?></p>
 	<?php endif; ?>
+	<?php nc_ja_articles_link( 'news' ); ?>
 </section>
 <?php
 get_footer();

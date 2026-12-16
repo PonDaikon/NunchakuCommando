@@ -87,6 +87,15 @@ function nc_og_image(): string {
 			return $src[0];
 		}
 	}
+	// 日本語以外の一覧ページなどは、その言語の代表作の画像（既定の画像は日本語のため）
+	$lead = 'ja' === nc_lang() ? null : nc_featured_game();
+	$og   = $lead ? absint( get_post_meta( $lead->ID, 'nc_og_image', true ) ) : 0;
+	if ( $og ) {
+		$src = wp_get_attachment_image_src( $og, 'full' );
+		if ( $src ) {
+			return $src[0];
+		}
+	}
 	$id = absint( get_theme_mod( 'nc_og_image', 0 ) );
 	if ( $id ) {
 		$src = wp_get_attachment_image_src( $id, 'full' );
@@ -144,12 +153,16 @@ add_filter( 'wp_sitemaps_taxonomies', function ( $tax ) {
 add_action( 'wp_head', function () {
 	$title = wp_get_document_title();
 	$desc  = nc_meta_description();
-	$url   = is_singular() ? get_permalink() : ( is_front_page() ? nc_home_url() : home_url( add_query_arg( array(), $GLOBALS['wp']->request ?? '' ) ) );
+	$url   = is_singular() ? get_permalink() : ( is_front_page() ? nc_home_url() : trailingslashit( home_url( $GLOBALS['wp']->request ?? '' ) ) );
 	$img   = nc_og_image();
 	$type  = is_singular( array( 'post' ) ) ? 'article' : 'website';
 	$x     = nc_opt( 'nc_x_account', 'Nun_C_' );
 	$og    = nc_languages()[ nc_lang() ]['og'];
 
+	// 一覧のページ（ブログ・作品一覧・カテゴリー）の canonical（WordPress は個別のページにしか出さない）
+	if ( ! is_singular() && ! is_search() && ! is_404() ) {
+		echo '<link rel="canonical" href="' . esc_url( $url ) . '">' . "\n";
+	}
 	echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
 	echo '<meta property="og:site_name" content="' . esc_attr( get_bloginfo( 'name' ) ) . '">' . "\n";
 	echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
@@ -228,7 +241,7 @@ add_action( 'wp_head', function () {
 			'slug'  => nc_ga_game_key( $g->ID ),
 			'title' => nc_ga_game_title( $g->ID ),
 			'play'  => (string) get_post_meta( $g->ID, 'nc_play_url', true ),
-			'buy'   => (string) get_post_meta( $g->ID, 'nc_buy_url', true ),
+			'buy'   => nc_buy_url( $g->ID ),
 		);
 	}
 	$type = is_front_page() ? 'top' : ( is_singular( 'game' ) ? 'game' : ( is_singular( 'post' ) ? 'post' : ( is_page() ? 'page' : ( is_post_type_archive( 'game' ) ? 'game_list' : ( is_404() ? '404' : 'archive' ) ) ) ) );
@@ -265,7 +278,8 @@ function nc_json_ld(): void {
 			'@context' => 'https://schema.org',
 			'@type'    => 'WebSite',
 			'name'     => get_bloginfo( 'name' ),
-			'url'      => home_url( '/' ),
+			'url'      => nc_home_url(),
+			'inLanguage' => nc_languages()[ nc_lang() ]['locale'],
 		);
 	} elseif ( is_singular( 'game' ) ) {
 		$id   = get_queried_object_id();
@@ -275,6 +289,7 @@ function nc_json_ld(): void {
 			'name'        => get_the_title( $id ),
 			'description' => nc_meta_description(),
 			'url'         => get_permalink( $id ),
+			'inLanguage'  => nc_languages()[ nc_lang() ]['locale'],
 			'image'       => nc_og_image(),
 			'publisher'   => array( '@type' => 'Organization', 'name' => get_bloginfo( 'name' ) ),
 		);
@@ -287,7 +302,7 @@ function nc_json_ld(): void {
 			$game['gamePlatform']        = 'Web browser';
 			$game['applicationCategory'] = 'Game';
 			$game['operatingSystem']     = 'Any';
-			$game['offers']              = array( '@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'JPY', 'url' => $play );
+			$game['offers']              = array( '@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'JPY', 'url' => nc_game_play_url( $play ) );
 		}
 		$data[] = $game;
 	} elseif ( is_singular( 'post' ) ) {
@@ -303,6 +318,7 @@ function nc_json_ld(): void {
 			'author'        => $auth ? array( '@type' => 'Person', 'name' => get_the_title( $auth ) ) : array( '@type' => 'Organization', 'name' => get_bloginfo( 'name' ) ),
 			'publisher'     => array( '@type' => 'Organization', 'name' => get_bloginfo( 'name' ), 'logo' => array( '@type' => 'ImageObject', 'url' => NC_URI . '/assets/img/logo-emblem-black.png' ) ),
 			'mainEntityOfPage' => get_permalink( $id ),
+			'inLanguage'    => nc_languages()[ nc_lang() ]['locale'],
 		);
 	}
 	foreach ( $data as $d ) {

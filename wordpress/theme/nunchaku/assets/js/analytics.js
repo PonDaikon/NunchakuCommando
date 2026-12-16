@@ -41,6 +41,7 @@
 		en: { need: 'We use Google Analytics (cookies) to understand how this site is used. We only measure if you agree.', set: 'Choose whether we may use Google Analytics (cookies) to understand how this site is used.', yes: 'Accept', no: 'Decline', policy: 'Privacy policy' },
 		ko: { need: '이 사이트는 이용 현황을 파악하기 위해 Google 애널리틱스(쿠키)를 사용합니다. 동의하신 경우에만 측정합니다.', set: 'Google 애널리틱스(쿠키)를 이용한 접속 분석에 동의할지 선택할 수 있습니다.', yes: '동의', no: '거부', policy: '개인정보 처리방침' },
 		'zh-hans': { need: '本网站使用 Google Analytics（Cookie）了解网站的使用情况。仅在您同意后才会统计。', set: '您可以选择是否允许我们使用 Google Analytics（Cookie）进行访问统计。', yes: '同意', no: '拒绝', policy: '隐私政策' },
+		th: { need: 'เว็บไซต์นี้ใช้ Google Analytics (คุกกี้) เพื่อดูว่ามีการใช้งานอย่างไร เราจะเก็บสถิติเฉพาะเมื่อคุณยินยอมเท่านั้น', set: 'เลือกได้ว่าจะให้ใช้ Google Analytics (คุกกี้) เพื่อเก็บสถิติการใช้งานหรือไม่', yes: 'ยินยอม', no: 'ไม่ยินยอม', policy: 'นโยบายความเป็นส่วนตัว' },
 		'zh-hant': { need: '本網站使用 Google Analytics（Cookie）了解網站的使用情況。僅在您同意後才會統計。', set: '您可以選擇是否允許我們使用 Google Analytics（Cookie）進行訪問統計。', yes: '同意', no: '拒絕', policy: '隱私權政策' }
 	};
 	function lang() {

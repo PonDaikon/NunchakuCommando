@@ -101,6 +101,7 @@ function nc_game_fields(): array {
 		'nc_platform'       => array( 'label' => '遊べる環境', 'type' => 'text', 'help' => '例: PC のブラウザ（推奨）' ),
 		'nc_languages'      => array( 'label' => '対応言語', 'type' => 'text', 'help' => '例: 日本語・English・한국어・简体中文・繁體中文' ),
 		'nc_credit'         => array( 'label' => 'クレジット', 'type' => 'text', 'help' => '例: 原作・制作：ぽん大根' ),
+		'nc_seo_description' => array( 'label' => '検索結果の説明文（空なら抜粋）', 'type' => 'textarea' ),
 		'nc_featured'       => array( 'label' => 'トップページのファーストビューに表示する', 'type' => 'checkbox' ),
 	);
 }
@@ -112,6 +113,7 @@ function nc_post_fields(): array {
 		'nc_related_game'    => array( 'label' => '関連する作品（攻略記事などから作品へ誘導）', 'type' => 'game' ),
 		'nc_seo_description' => array( 'label' => '検索結果の説明文（空なら抜粋）', 'type' => 'textarea' ),
 		'nc_noindex'         => array( 'label' => '検索エンジンに表示しない（noindex）', 'type' => 'checkbox' ),
+		'nc_og_image'        => array( 'label' => 'SNS で共有したときの画像（OGP・1200×630）', 'type' => 'image', 'help' => '未設定ならアイキャッチ画像を使う' ),
 	);
 }
 
@@ -128,6 +130,7 @@ function nc_page_fields(): array {
 	return array(
 		'nc_seo_description' => array( 'label' => '検索結果の説明文（空なら抜粋）', 'type' => 'textarea' ),
 		'nc_eyebrow'         => array( 'label' => 'ページ見出しの上の小さな英字（例: ABOUT US）', 'type' => 'text' ),
+		'nc_og_image'        => array( 'label' => 'SNS で共有したときの画像（OGP・1200×630）', 'type' => 'image', 'help' => '未設定ならアイキャッチ画像を使う' ),
 	);
 }
 

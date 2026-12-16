@@ -1,6 +1,6 @@
 <?php
 /**
- * テーマの決まった文言の訳（日本語 → English / 한국어 / 简体中文 / 繁體中文）
+ * テーマの決まった文言の訳（日本語 → English / 한국어 / 简体中文 / 繁體中文。ภาษาไทย は strings-th.php）
  * 文言を足したら、ここにも訳を足す（無ければ日本語のまま表示される）。
  * 記事・固定ページ・作品の本文の訳は、Polylang で言語ごとのページとして作る（inc/i18n.php）。
  */
@@ -16,12 +16,12 @@ function nc_strings(): array {
 	}
 	$rows = array(
 		// 日本語 => [ en, ko, zh-hans, zh-hant ]
-		'届け、まだ見ぬ『おもしろい』へ。' => array( 'To the fun no one has seen yet.', '아직 만나지 못한 "재미"에 닿기를.', '传达给尚未见过的“有趣”。', '傳達給尚未見過的「有趣」。' ),
+		'届け、まだ見ぬ『おもしろい』へ。' => array( 'Chasing the fun nobody has found yet.', '아직 아무도 모르는 재미를 찾아서.', '寻找还没人发现的乐趣。', '尋找還沒有人發現的樂趣。' ),
 		'ボードゲームとデジタルゲームをつくる、小さな制作サークルです。' => array( 'We are a small studio making board games and digital games.', '보드게임과 디지털 게임을 만드는 작은 제작 서클입니다.', '我们是一个制作桌游与电子游戏的小型创作社团。', '我們是一個製作桌遊與電子遊戲的小型創作社團。' ),
 		'カードを配る手ざわりも、ブラウザで世界中とつながる手軽さも。遊ぶ人の顔を思い浮かべながら、まだ誰も知らない「おもしろい」を探しています。' => array( 'The feel of dealing cards at a table, and the ease of meeting players worldwide in a browser. We picture the people who will play, and keep looking for kinds of fun nobody has found yet.', '카드를 나눠 주는 손맛도, 브라우저로 전 세계와 이어지는 간편함도. 플레이할 사람들의 얼굴을 떠올리며, 아직 아무도 모르는 "재미"를 찾고 있습니다.', '无论是发牌的手感，还是在浏览器中与世界相连的便利。我们想象着玩家的面孔，寻找尚无人知晓的“有趣”。', '無論是發牌的手感，還是在瀏覽器中與世界相連的便利。我們想像著玩家的面孔，尋找尚無人知曉的「有趣」。' ),
 
-		"アナログからデジタルまで\nおもしろいを、カタチに" => array( "From analog to digital\nShaping fun into form", "아날로그부터 디지털까지\n재미를, 형태로", "从桌游到电子游戏\n把有趣，变成作品", "從桌遊到電子遊戲\n把有趣，變成作品" ),
-		"ボードゲームもデジタルゲームも、遊びの可能性は無限大。\nまだ誰も知らない『おもしろい』を探し続けるゲーム制作サークルです。" => array( "Board games or digital games, the possibilities for play are endless.\nWe are a game studio that keeps searching for kinds of fun nobody has found yet.", "보드게임도 디지털 게임도, 놀이의 가능성은 무한대.\n아직 아무도 모르는 \"재미\"를 계속 찾아가는 게임 제작 서클입니다.", "无论桌游还是电子游戏，游戏的可能性都是无限的。\n我们是一个不断寻找尚无人知晓的“有趣”的游戏创作社团。", "無論桌遊還是電子遊戲，遊戲的可能性都是無限的。\n我們是一個不斷尋找尚無人知曉的「有趣」的遊戲創作社團。" ),
+		"アナログからデジタルまで\nおもしろいを、カタチに" => array( "From tabletop to digital\nWe turn fun into games", "보드게임부터 디지털 게임까지\n재미를 게임으로 만듭니다", "从桌游到电子游戏\n把乐趣做成游戏", "從桌遊到電子遊戲\n把樂趣做成遊戲" ),
+		"ボードゲームもデジタルゲームも、遊びの可能性は無限大。\nまだ誰も知らない『おもしろい』を探し続けるゲーム制作サークルです。" => array( "Whether on a table or on a screen, there is no limit to how we can play.\nWe are a small studio forever looking for the next kind of fun.", "보드게임도 디지털 게임도, 놀이의 가능성은 끝이 없습니다.\n우리는 아직 아무도 모르는 재미를 찾아다니는 게임 제작 서클입니다.", "无论桌游还是电子游戏，玩法的可能性没有尽头。\n我们是一个不断寻找未知乐趣的游戏创作社团。", "無論桌遊還是電子遊戲，玩法的可能性沒有盡頭。\n我們是一個不斷尋找未知樂趣的遊戲創作社團。" ),
 
 		'ジャンル'     => array( 'Genre', '장르', '游戏类型', '遊戲類型' ),
 		'発売・公開時期' => array( 'Release', '발매 시기', '发售时间', '發售時間' ),
@@ -59,21 +59,23 @@ function nc_strings(): array {
 		'ページが見つかりません。' => array( 'Page not found.', '페이지를 찾을 수 없습니다.', '找不到页面。', '找不到頁面。' ),
 		'URL が変わったか、削除された可能性があります。' => array( 'The URL may have changed, or the page may have been removed.', 'URL이 바뀌었거나 삭제되었을 수 있습니다.', '网址可能已更改，或页面已被删除。', '網址可能已變更，或頁面已被刪除。' ),
 		'トップへ'     => array( 'Home', '홈으로', '返回首页', '返回首頁' ),
-		'お知らせ、アップデート情報、イベント情報。' => array( 'Announcements, updates and events.', '공지, 업데이트 정보, 이벤트 정보.', '公告、更新信息与活动信息。', '公告、更新資訊與活動資訊。' ),
-		'アップデート情報、遊び方と攻略、カード紹介、開発日誌。' => array( 'Updates, guides and strategy, card spotlights, and the dev journal.', '업데이트 정보, 플레이 방법과 공략, 카드 소개, 개발 일지.', '更新信息、玩法与攻略、卡牌介绍、开发日志。', '更新資訊、玩法與攻略、卡牌介紹、開發日誌。' ),
-		'はじめての方向けのガイドから、カードの使い方、勝つための考え方まで。' => array( 'From a first-time guide to how the cards work and how to think about winning.', '처음 하는 분을 위한 가이드부터 카드 사용법, 이기기 위한 사고방식까지.', '从新手指南到卡牌用法，再到取胜思路。', '從新手指南到卡牌用法，再到取勝思路。' ),
-		'読んだら、すぐに遊ぶ' => array( 'Read it, then play', '읽었다면 바로 플레이', '读完马上玩', '讀完馬上玩' ),
-		'ヌンチャクコマンドーが制作したボードゲーム・デジタルゲーム。' => array( 'Board games and digital games made by Nunchaku Commando.', '눈차쿠 코만도가 제작한 보드게임・디지털 게임.', '双节棍突击队制作的桌游与电子游戏。', '雙節棍突擊隊製作的桌遊與電子遊戲。' ),
-		'ヌンチャクコマンドーが制作したボードゲーム・デジタルゲームの一覧。' => array( 'All board games and digital games made by Nunchaku Commando.', '눈차쿠 코만도가 제작한 보드게임・디지털 게임 목록.', '双节棍突击队制作的桌游与电子游戏一览。', '雙節棍突擊隊製作的桌遊與電子遊戲一覽。' ),
-		'ボードゲーム・デジタルゲームの制作サークル「ヌンチャクコマンドー」の公式サイト。代表作は、ブラウザで基本プレイ無料のカードゲーム『必殺技発動！』。' => array( 'Official site of Nunchaku Commando, a studio making board games and digital games. Our flagship title is the free-to-play browser card game “Hissatsuwaza Hatsudou!”.', '보드게임・디지털 게임 제작 서클 "눈차쿠 코만도"의 공식 사이트. 대표작은 브라우저에서 기본 플레이 무료인 카드 게임 『필살기 발동!』.', '桌游与电子游戏创作社团“双节棍突击队”的官方网站。代表作是可在浏览器中免费游玩的卡牌游戏《必杀技发动！》。', '桌遊與電子遊戲創作社團「雙節棍突擊隊」的官方網站。代表作是可在瀏覽器中免費遊玩的卡牌遊戲《必殺技發動！》。' ),
+		'お知らせ、アップデート情報、イベント情報。' => array( 'Announcements and updates.', '공지와 업데이트 소식.', '公告与更新信息。', '公告與更新資訊。' ),
+		'アップデート情報、遊び方と攻略、カード紹介、開発日誌。' => array( 'Updates and guides.', '업데이트 소식과 플레이 가이드.', '更新信息与玩法指南。', '更新資訊與玩法指南。' ),
+		'はじめての方向けのガイドから、カードの使い方、勝つための考え方まで。' => array( 'Start with the basics, then find your own way to win.', '기본 규칙부터 익히고, 나만의 승리 공식을 찾아보세요.', '先掌握基础，再找到属于你的取胜之道。', '先掌握基礎，再找到屬於你的致勝之道。' ),
+		'読んだら、すぐに遊ぶ' => array( 'PLAY NOW', '지금 플레이', '马上开玩', '馬上開玩' ),
+		'ヌンチャクコマンドーが制作したボードゲーム・デジタルゲーム。' => array( 'Games made by Nunchaku Commando.', '눈차쿠 코만도가 만든 게임.', '双节棍突击队制作的游戏。', '雙節棍突擊隊製作的遊戲。' ),
+		'ヌンチャクコマンドーが制作したボードゲーム・デジタルゲームの一覧。' => array( 'All games by Nunchaku Commando, an indie studio from Japan, including the free-to-play online card game SIGNATURE STRIKE!', '무료 온라인 카드 게임 『필살기 발동!』을 비롯한 일본 인디 게임 제작 서클 눈차쿠 코만도의 작품 목록.', '日本独立游戏社团“双节棍突击队”的全部作品，包括免费在线卡牌游戏《必杀技发动！》。', '日本獨立遊戲社團「雙節棍突擊隊」的全部作品，包括免費線上卡牌遊戲《必殺技發動！》。' ),
+		'ボードゲーム・デジタルゲームの制作サークル「ヌンチャクコマンドー」の公式サイト。代表作は、ブラウザで基本プレイ無料のカードゲーム『必殺技発動！』。' => array( 'Official site of Nunchaku Commando, an indie game studio from Japan and the maker of SIGNATURE STRIKE!, a free-to-play online card game for your browser.', '일본의 인디 게임 제작 서클 눈차쿠 코만도의 공식 사이트. 브라우저에서 무료로 즐기는 온라인 카드 게임 『필살기 발동!』을 만들고 있습니다.', '日本独立游戏社团“双节棍突击队”官方网站。代表作为可在浏览器中免费游玩的在线卡牌游戏《必杀技发动！》。', '日本獨立遊戲社團「雙節棍突擊隊」官方網站。代表作為可在瀏覽器中免費遊玩的線上卡牌遊戲《必殺技發動！》。' ),
 
-		'ブラウザで無料プレイ' => array( 'Play free in your browser', '브라우저에서 무료 플레이', '在浏览器中免费游玩', '在瀏覽器中免費遊玩' ),
-		'無料でプレイ'    => array( 'Play free', '무료 플레이', '免费游玩', '免費遊玩' ),
+		'ブラウザで無料プレイ' => array( 'PLAY FOR FREE', '브라우저에서 무료 플레이', '在浏览器中免费开玩', '在瀏覽器中免費開玩' ),
+		'無料でプレイ' => array( 'Play for free', '무료로 플레이', '免费开玩', '免費開玩' ),
 		'ゲームの詳細を見る' => array( 'Game details', '게임 자세히 보기', '查看游戏详情', '查看遊戲詳情' ),
 		'購入する'      => array( 'Buy', '구매하기', '购买', '購買' ),
-		'ダウンロード不要'  => array( 'No download', '다운로드 불필요', '无需下载', '無需下載' ),
-		'アカウント登録なしで遊べます' => array( 'No account needed', '계정 등록 없이 플레이 가능', '无需注册账号', '無需註冊帳號' ),
+		'ダウンロード不要' => array( 'No download', '다운로드 불필요', '无需下载', '免下載' ),
+		'アカウント登録なしで遊べます' => array( 'No sign-in needed except for Ranked Match', '랭크 매치 외에는 로그인 없이 플레이 가능', '除排位赛外无需登录', '除排位賽外不必登入' ),
 		'再生する'      => array( 'Play video', '재생', '播放', '播放' ),
+		'遊び方' => array( 'HOW TO PLAY', '플레이 방법', '玩法说明', '玩法說明' ),
+		'日本語の記事をすべて見る' => array( 'All articles (in Japanese)', '모든 글 보기 (일본어)', '查看全部文章（日文）', '查看全部文章（日文）' ),
 		'この作品の記事'   => array( 'Articles about this game', '이 작품의 글', '本作相关文章', '本作相關文章' ),
 		'この記事のゲーム'  => array( 'The game in this article', '이 글의 게임', '本文介绍的游戏', '本文介紹的遊戲' ),
 
@@ -92,14 +94,14 @@ function nc_strings(): array {
 		'デジタル＋アナログ' => array( 'Digital + tabletop', '디지털+아날로그', '电子+实体', '電子+實體' ),
 		'デジタル版'     => array( 'Digital', '디지털판', '电子版', '電子版' ),
 		'アナログ版'     => array( 'Tabletop', '아날로그판', '实体版', '實體版' ),
-		'開発中'       => array( 'in development', '개발 중', '开发中', '開發中' ),
-		'ベータ公開中'    => array( 'open beta', '베타 공개 중', '公测中', '公測中' ),
-		'公開中'       => array( 'available', '공개 중', '已上线', '已上線' ),
-		'公開終了'      => array( 'ended', '공개 종료', '已结束', '已結束' ),
-		'予約受付中'     => array( 'pre-order', '예약 접수 중', '预约中', '預約中' ),
-		'発売中'       => array( 'on sale', '판매 중', '发售中', '發售中' ),
-		'在庫切れ'      => array( 'sold out', '품절', '缺货', '缺貨' ),
-		'販売終了'      => array( 'discontinued', '판매 종료', '停售', '停售' ),
+		'開発中'       => array( 'In development', '개발 중', '开发中', '開發中' ),
+		'ベータ公開中'    => array( 'Open beta', '베타 공개 중', '公测中', '公測中' ),
+		'公開中'       => array( 'Available', '공개 중', '已上线', '已上線' ),
+		'公開終了'      => array( 'Ended', '공개 종료', '已结束', '已結束' ),
+		'予約受付中'     => array( 'Pre-order', '예약 접수 중', '预约中', '預約中' ),
+		'発売中'       => array( 'On sale', '판매 중', '发售中', '發售中' ),
+		'在庫切れ'      => array( 'Sold out', '품절', '缺货', '缺貨' ),
+		'販売終了'      => array( 'Discontinued', '판매 종료', '停售', '停售' ),
 
 		// カテゴリー
 		'お知らせ'      => array( 'Announcements', '공지', '公告', '公告' ),
@@ -114,6 +116,11 @@ function nc_strings(): array {
 	$s = array();
 	foreach ( $rows as $ja => $t ) {
 		$s[ $ja ] = array( 'en' => $t[0], 'ko' => $t[1], 'zh-hans' => $t[2], 'zh-hant' => $t[3] );
+	}
+	// タイ語は別のファイル（訳が無い文言は英語で出す）
+	$th = require __DIR__ . '/strings-th.php';
+	foreach ( $s as $ja => $t ) {
+		$s[ $ja ]['th'] = $th[ $ja ] ?? $t['en'];
 	}
 	return $s;
 }

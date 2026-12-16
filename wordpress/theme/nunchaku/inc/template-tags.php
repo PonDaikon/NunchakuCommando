@@ -17,9 +17,10 @@ function nc_game_states( int $id ): array {
 	$d   = (string) get_post_meta( $id, 'nc_digital_status', true );
 	$a   = (string) get_post_meta( $id, 'nc_analog_status', true );
 	if ( $d && isset( $labels['digital'][ $d ] ) ) {
-		$out[] = nc_t( 'デジタル版' ) . ' ' . nc_t( $labels['digital'][ $d ] );
+		// 日本語以外はアナログ版を案内しないので、「デジタル版」とは書かない
+		$out[] = ( 'ja' === nc_lang() ? nc_t( 'デジタル版' ) . ' ' : '' ) . nc_t( $labels['digital'][ $d ] );
 	}
-	if ( $a && isset( $labels['analog'][ $a ] ) ) {
+	if ( $a && 'ja' === nc_lang() && isset( $labels['analog'][ $a ] ) ) {
 		$out[] = nc_t( 'アナログ版' ) . ' ' . nc_t( $labels['analog'][ $a ] );
 	}
 	return $out;
@@ -28,6 +29,9 @@ function nc_game_states( int $id ): array {
 /** 作品の種類の表示 */
 function nc_game_kind_label( int $id ): string {
 	$k = (string) get_post_meta( $id, 'nc_kind', true );
+	if ( 'both' === $k && 'ja' !== nc_lang() ) {
+		$k = 'digital';
+	}
 	return array(
 		'digital' => nc_t( 'デジタルゲーム' ),
 		'analog'  => nc_t( 'アナログゲーム' ),
@@ -116,6 +120,14 @@ function nc_term_name( WP_Term $t ): string {
 	return 'ja' === nc_lang() ? $t->name : nc_t( $t->name );
 }
 
+/** 日本語以外の一覧の下に出す、日本語の記事すべてへのリンク */
+function nc_ja_articles_link( string $slug ): void {
+	$page = 'ja' === nc_lang() ? null : get_page_by_path( $slug );
+	if ( $page ) {
+		echo '<p class="ja-more"><a class="link-more" href="' . esc_url( get_permalink( $page ) ) . '" hreflang="ja">' . esc_html( nc_t( '日本語の記事をすべて見る' ) ) . '<span aria-hidden="true">→</span></a></p>';
+	}
+}
+
 /** ニュース・攻略・開発日誌の区分（トップや一覧の振り分けに使う） */
 function nc_category_groups(): array {
 	return array(
@@ -126,7 +138,8 @@ function nc_category_groups(): array {
 }
 
 /**
- * 記事の取得。今の言語の記事が無ければ日本語の記事を出す（ブログは日本語が先で、訳は後から足すため）
+ * 記事の取得。今の言語の記事が無ければ日本語の記事を出す（ブログは日本語が先で、訳は後から足すため）。
+ * トップページと作品ページの区画では使わない（外国語のページに日本語の記事の見出しを並べない）
  */
 function nc_posts_with_fallback( array $args ): array {
 	$posts = get_posts( $args );
@@ -159,7 +172,7 @@ function nc_group_posts( string $group, int $n = 5, array $exclude = array() ): 
 	if ( ! $ids ) {
 		return array();
 	}
-	return nc_posts_with_fallback(
+	return get_posts(
 		array(
 			'posts_per_page'      => $n,
 			'category__in'        => $ids,
@@ -203,6 +216,7 @@ function nc_video( string $url, string $poster = '' ): string {
 
 /** 外部リンクのボタン */
 function nc_button( string $url, string $label, string $variant = 'solid', bool $external = true ): string {
+	$url = nc_game_play_url( $url );
 	if ( ! $url ) {
 		return '';
 	}

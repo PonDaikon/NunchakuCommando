@@ -5,7 +5,7 @@
  * 認証: WordPress の「アプリケーションパスワード」（ユーザー → プロフィール）。値はリポジトリに入れない
  *       （手元の .env.local に置く。tools/wp.mjs が読む）。
  * 追加する項目:
- *   - nc_lang          … この投稿の言語（Polylang があるとき。ja / en / ko / zh-hans / zh-hant）
+ *   - nc_lang          … この投稿の言語（Polylang があるとき。ja / en / ko / zh-hans / zh-hant / th）
  *   - nc_translations  … 翻訳の紐付け（{"ja": 12, "en": 34}）。読み書きできる
  * カスタムフィールドは register_post_meta（inc/content-types.php）で meta として読み書きできる。
  */
@@ -83,6 +83,23 @@ add_action( 'rest_api_init', function () {
 			'schema'          => array( 'type' => 'string' ),
 		)
 	);
+	register_rest_field(
+		'category',
+		'nc_translations',
+		array(
+			'get_callback'    => fn( $obj ) => function_exists( 'pll_get_term_translations' ) ? (object) pll_get_term_translations( $obj['id'] ) : (object) array(),
+			'update_callback' => function ( $value ) {
+				if ( function_exists( 'pll_save_term_translations' ) && is_array( $value ) ) {
+					$map = array_filter( array_map( 'absint', array_intersect_key( $value, nc_languages() ) ) );
+					if ( $map ) {
+						pll_save_term_translations( $map );
+					}
+				}
+				return true;
+			},
+			'schema'          => array( 'type' => 'object' ),
+		)
+	);
 } );
 
 /** REST で作品の一覧を取るとき、表示順（menu_order）で並べられるようにする */
@@ -94,9 +111,22 @@ add_filter( 'rest_game_collection_params', function ( $params ) {
 /**
  * 初期設定（管理者だけ）: Polylang の言語を作り、URL の方式を決める。何度呼んでも同じ結果になる。
  *   POST /wp-json/nc/v1/setup-languages
- * 既定の言語（日本語）は URL に付けない。他の言語は /en/ /ko/ /zh-hans/ /zh-hant/。
+ * 既定の言語（日本語）は URL に付けない。他の言語は /en/ /ko/ /zh-hans/ /zh-hant/ /th/。
  * ブラウザの言語による自動の振り分けはしない（検索エンジンが全言語を読めるように）。
  */
+/** サイトにある言語と公開している言語（tools/wp.mjs が、まだ無い言語を飛ばすために読む） */
+add_action( 'rest_api_init', function () {
+	register_rest_route(
+		'nc/v1',
+		'/languages',
+		array(
+			'methods'             => 'GET',
+			'permission_callback' => fn() => current_user_can( 'edit_posts' ),
+			'callback'            => fn() => array( 'languages' => function_exists( 'pll_languages_list' ) ? pll_languages_list() : array( 'ja' ), 'live' => nc_live_langs() ),
+		)
+	);
+} );
+
 add_action( 'rest_api_init', function () {
 	register_rest_route(
 		'nc/v1',
@@ -109,8 +139,8 @@ add_action( 'rest_api_init', function () {
 					return new WP_Error( 'nc_no_polylang', 'Polylang が有効ではありません', array( 'status' => 400 ) );
 				}
 				$model   = PLL()->model;
-				$locales = array( 'ja' => 'ja', 'en' => 'en_US', 'ko' => 'ko_KR', 'zh-hans' => 'zh_CN', 'zh-hant' => 'zh_TW' );
-				$flags   = array( 'ja' => 'jp', 'en' => 'us', 'ko' => 'kr', 'zh-hans' => 'cn', 'zh-hant' => 'tw' );
+				$locales = array( 'ja' => 'ja', 'en' => 'en_US', 'ko' => 'ko_KR', 'zh-hans' => 'zh_CN', 'zh-hant' => 'zh_TW', 'th' => 'th' );
+				$flags   = array( 'ja' => 'jp', 'en' => 'us', 'ko' => 'kr', 'zh-hans' => 'cn', 'zh-hant' => 'tw', 'th' => 'th' );
 				$done    = array();
 				$order   = 0;
 				foreach ( nc_languages() as $slug => $l ) {

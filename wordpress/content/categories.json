@@ -1,11 +1,11 @@
 [
-  { "slug": "news", "name": "お知らせ", "description": "ヌンチャクコマンドーからのお知らせ。" },
-  { "slug": "update", "name": "アップデート情報", "description": "『必殺技発動！』デジタル版の更新内容。" },
-  { "slug": "guide", "name": "ゲーム攻略", "description": "勝つための考え方とカードの使いどころ。" },
-  { "slug": "beginner", "name": "初心者向けガイド", "description": "はじめて遊ぶ方のための遊び方。" },
-  { "slug": "devlog", "name": "開発日誌", "description": "制作の裏側。" },
-  { "slug": "cards", "name": "カード紹介", "description": "カードの効果と使いどころ。" },
-  { "slug": "boardgame-making", "name": "ボードゲーム制作", "description": "アナログゲームの制作記録。" },
-  { "slug": "event", "name": "イベント情報", "description": "出展・試遊会などのイベント。" },
-  { "slug": "archive-legacy", "name": "過去の記事", "description": "以前のサイトで公開していた、現在は提供していないサービスの記事（非公開）。" }
+  {"slug":"news","name":"お知らせ","description":"ヌンチャクコマンドーからのお知らせ。","i18n":{"en":["Announcements","Announcements from Nunchaku Commando."],"ko":["공지","눈차쿠 코만도의 공지."],"zh-hans":["公告","双节棍突击队的公告。"],"zh-hant":["公告","雙節棍突擊隊的公告。"],"th":["ประกาศ","ประกาศจาก Nunchaku Commando"]}},
+  {"slug":"update","name":"アップデート情報","description":"『必殺技発動！』デジタル版の更新内容。"},
+  {"slug":"guide","name":"ゲーム攻略","description":"勝つための考え方とカードの使いどころ。"},
+  {"slug":"beginner","name":"初心者向けガイド","description":"はじめて遊ぶ方のための遊び方。","i18n":{"en":["Beginner’s guide","Guides for new players."],"ko":["초보자 가이드","처음 하는 분을 위한 가이드."],"zh-hans":["新手指南","给新玩家的玩法指南。"],"zh-hant":["新手指南","給新玩家的玩法指南。"],"th":["คู่มือมือใหม่","วิธีเล่นสำหรับผู้เริ่มต้น"]}},
+  {"slug":"devlog","name":"開発日誌","description":"制作の裏側。"},
+  {"slug":"cards","name":"カード紹介","description":"カードの効果と使いどころ。"},
+  {"slug":"boardgame-making","name":"ボードゲーム制作","description":"アナログゲームの制作記録。"},
+  {"slug":"event","name":"イベント情報","description":"出展・試遊会などのイベント。"},
+  {"slug":"archive-legacy","name":"過去の記事","description":"以前のサイトで公開していた、現在は提供していないサービスの記事（非公開）。"}
 ]

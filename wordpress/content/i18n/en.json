@@ -1,103 +1,340 @@
 {
-  "catch": "To the fun no one has seen yet.",
+  "catch": "Chasing the fun nobody has found yet.",
   "game": {
-    "title": "Hissatsuwaza Hatsudou!",
-    "excerpt": "A card game for 2–5 players: build your field from attributes and categories, and unleash your finishing move before anyone else. Free to play in your browser.",
-    "tagline": "Combine attributes and spells, and unleash your finishing move before anyone else.",
-    "playLabel": "Play free in your browser",
-    "buyLabel": "Buy the tabletop edition on BOOTH",
+    "title": "SIGNATURE STRIKE!",
+    "excerpt": "A free-to-play browser card game for 2–5 players. Combine elements and card types, meet the conditions, and unleash your signature strike before anyone else.",
+    "seo": "SIGNATURE STRIKE! is a free-to-play online card game for 2–5 players. Play in your browser with no download: challenge friends, compete in ranked matches, or practice against the CPU.",
+    "tagline": "Build your strategy. Combine the elements. Unleash your signature strike.",
+    "genre": "Online card game",
+    "playLabel": "PLAY FOR FREE",
     "price": "Free to play",
-    "players": "2–5 (digital: vs CPU and online)",
-    "time": "30–40 min",
+    "players": "2–5 (vs CPU and online)",
     "age": "10+",
-    "platform": "PC browser (recommended). Basic support for phones and tablets",
-    "credit": "Original game & production: Pondaikon (Nunchaku Commando)",
-    "leadTitle": "Fill your field.<br>Call it the moment the conditions are met.",
+    "platform": "Web browser. Best on PC; also playable on phones and tablets",
+    "credit": "Game design & production: Pondaikon (Nunchaku Commando)",
+    "leadTitle": "Build your strategy.<br>Unleash your signature strike.",
     "lead": [
-      "Hissatsuwaza Hatsudou! is a card game where you lay item cards with attributes and categories on your field, meet the conditions of the skill cards hidden in front of you, and score points. Spell cards that interrupt other players turn every move into a battle of reads. The first player to reach 10 points wins.",
-      "The tabletop edition reached 108% of its crowdfunding goal in 2025. This browser version follows its rules faithfully — no download, no account, just play."
+      "SIGNATURE STRIKE! is a free-to-play browser card game for 2–5 players. Combine elements and card types on your field to meet the conditions of your Signature Strikes, then call it out to score. The first player to 10 points wins.",
+      "Your rivals won’t just sit and watch. Spell cards let anyone cut in at any moment to steal an item, cancel a spell or flip a whole set of cards face down. Reading the table matters as much as the hand you draw.",
+      "Challenge friends, compete in ranked matches, or hone your skills against the CPU. There is nothing to install: open your browser and play. You only need to sign in with Google for ranked matches and to save your progress."
     ],
-    "shots": ["The battle screen (PC). Your progress on each skill condition is shown beside your field.", "Activating a skill", "Spell check: interrupt, or let it pass?"],
-    "f1alt": "Skill card “Elemental Harmony”",
-    "f1title": "The way to win changes every round.",
-    "f1": [
-      "At the start of each round you receive three skill cards. Conditions vary — “3 or more cards of the same attribute”, “3 or more items + 3 or more spells” and more. The higher the score, the harder the condition. Which of your three you chase changes how you play the very same hand.",
-      "Five attributes — Fire, Water, Wind, Light and Dark — and three categories — Blade, Magic and Spirit. There are 28 different skills."
+    "shots": [
+      "A match in progress. Your progress toward each Signature Strike is tracked beside your field.",
+      "The title screen",
+      "End of a round: every hand is revealed"
     ],
-    "f2alt": "Spell card “Seal of Silence”",
-    "f2title": "Cut in on your opponent’s move.",
-    "f2": [
-      "Every time someone places or discards a card, a “spell check” follows. Claws of Plunder steals the item just played, Seal of Silence cancels a spell, and Element Hunt flips every card of a chosen attribute or category face down. Like calling a tile in mahjong, the game can turn even when it is not your turn.",
-      "There are 9 spells. Spells you cast stay on your field and count toward skills that need spells."
+    "cardsTitle": "96 cards, one perfect combination",
+    "cards": "34 item cards (17 kinds), 30 spell cards (9 kinds) and 32 Signature Strike cards (28 kinds). Every card is available from your very first match. There is nothing to collect or buy.",
+    "cardNote": "Card artwork currently shows Japanese text. Select any card in the game to read its name and effect in English.",
+    "cardCaps": [
+      "Element Burst (Signature Strike, 5 pts)",
+      "Overcraft (Signature Strike, 5 pts)",
+      "Aero Arcana (Signature Strike, 5 pts)",
+      "Claws of Plunder (spell)",
+      "Echoing Incantation (spell)",
+      "Fire Spirit (Fire / Spirit)",
+      "Scorchflash Claymore (Fire / Blade)",
+      "Holy Feather (Light / Magic)"
     ],
-    "cardsTitle": "96 cards",
-    "cards": "34 item cards (17 kinds), 30 spell cards (9 kinds) and 32 skill cards (28 kinds). The digital edition uses the artwork and text of the tabletop cards as they are; the name and text of the selected card are shown in your language.",
-    "cardCaps": ["Element Burst (skill, 5 pts)", "Overcraft (skill, 5 pts)", "Aero Arcana (skill, 5 pts)", "Claws of Plunder (spell)", "Echoing Incantation (spell)", "Fire Spirit (Fire / Spirit)", "Scorchflash Claymore (Fire / Blade)", "Holy Feather (Light / Magic)"],
-    "stepsTitle": "A turn",
+    "stepsTitle": "How a turn works",
     "steps": [
-      ["Draw", "Draw from the deck until you have 5 cards in hand."],
-      ["Swap (optional)", "Discard any cards you don’t need and draw the same number. Other players may cast spells on what you discard."],
-      ["Play a card", "Place one card from your hand on your field. Another spell check follows."],
-      ["Hissatsuwaza Hatsudou!", "If you meet the condition of one of your hidden skills, declare it and score. The round ends and the next begins. 10 points wins."]
+      [
+        "Draw",
+        "Draw until you have five cards in hand."
+      ],
+      [
+        "Swap (optional)",
+        "Discard the cards you don’t need and draw the same number. Watch out: rivals can cast spells on what you throw away."
+      ],
+      [
+        "Play a card",
+        "Place one card on your field. Everyone else gets a chance to respond with a spell."
+      ],
+      [
+        "Strike!",
+        "Met the conditions of a Signature Strike you are holding? Declare it and score. That ends the round. Reach 10 points to win."
+      ]
     ],
-    "modesTitle": "Alone, or with anyone in the world.",
+    "modesTitle": "Play solo, with friends, or against the world.",
     "modes": [
-      ["vs CPU", "2–5 players, with Easy, Normal or Hard CPUs. Pick a time-limit preset and learn the rules at your own pace."],
-      ["Random Match", "Online, three players. One button finds opponents, and CPUs fill in when there aren’t enough people. No sign-in needed."],
-      ["Ranked Match", "Three humans, no CPUs. Climb from BRONZE to MASTER with your rating (RP). Requires Google sign-in."],
-      ["Private Match", "Everyone who enters the same passphrase joins a 2–5 player room. Empty seats can be filled with CPUs — great for friends or streaming."],
-      ["Spectate", "Up to 10 spectators per private room. Spectators only see public information — never hands or hidden skills."]
+      [
+        "vs CPU",
+        "Matches for 2–5 players against Easy, Normal or Hard opponents. Adjust the time limit and learn at your own pace."
+      ],
+      [
+        "Random Match",
+        "Three-player online matches at the press of a button. CPU players fill any empty seats, so you are never stuck waiting. No sign-in needed."
+      ],
+      [
+        "Ranked Match",
+        "Three-player matches that decide your rating, from BRONZE up to MASTER. Human opponents come first; CPU players join only when there aren’t enough people. Requires Google sign-in."
+      ],
+      [
+        "Private Match",
+        "Share a password and play with friends in a room for 2–5. CPU players can take the spare seats."
+      ],
+      [
+        "Spectate",
+        "Up to 10 people can watch each private match. Hands and hidden Signature Strikes stay secret, so it is safe for streaming."
+      ]
     ],
-    "progTitle": "The more you play, the more you keep.",
+    "progTitle": "Every match counts.",
     "prog": [
-      ["Level & stats", "Matches earn experience and Crystals, and raise your player level. Check your win rate and how often you’ve used each skill on My Page."],
-      ["Achievements, titles & cosmetics", "Use the same skill 10 or 100 times to earn its title. Trade Crystals for icons, nameplates and other cosmetics."],
-      ["Rankings", "Ranked by level, wins, streaks, skills and spells used and more. Only your player name and numbers are shown, and you can opt out."]
+      [
+        "Levels & stats",
+        "Earn XP and Crystals as you play. Track your win rate and how often you have landed each Signature Strike."
+      ],
+      [
+        "Titles & cosmetics",
+        "Unlock titles through achievements, and trade Crystals for icons, nameplates and more. Cosmetics never affect a match."
+      ],
+      [
+        "Rankings",
+        "See where you stand in levels, wins, win streaks and more. Only your player name and results are shown, and you can opt out."
+      ]
     ],
-    "progTag": "Saving your records requires Google sign-in",
-    "langs": "Switch languages at the top right of the title screen. Matchmaking is not split by language, so players of any language can share a room. Card images remain in Japanese; the selected card’s name and text appear in your language.",
-    "statement": "Every mode, <em>free to play</em>.",
-    "f2p": "vs CPU, online matches and every card — all free."
+    "progTag": "Sign in with Google to save your progress",
+    "langs": "Switch languages any time from the top right of the title screen. Matchmaking is shared worldwide, so you can play with people who use a different language.",
+    "statement": "No download. No installation. <em>Just play.</em>",
+    "f2p": "Every match mode and every card is free. An optional supporter membership is planned; it will never make your cards stronger.",
+    "origin": "SIGNATURE STRIKE! began as a tabletop card game, crowdfunded in Japan in 2025. The browser version stays true to its rules."
   },
   "pages": {
     "home": "Home",
+    "homeDesc": "Official site of Nunchaku Commando, an indie game studio from Japan. Play SIGNATURE STRIKE!, our free-to-play online card game, right in your browser.",
     "news": "News",
+    "newsDesc": "News, updates and events from Nunchaku Commando, the studio behind the online card game SIGNATURE STRIKE!.",
     "blog": "Blog",
-    "blogNote": "Articles are currently published in Japanese.",
+    "blogNote": "Guides and updates for SIGNATURE STRIKE! and our other games.",
     "about": {
       "title": "About Nunchaku Commando",
-      "desc": "Nunchaku Commando is a small studio making board games and digital games. Our flagship title is the 2–5 player card game Hissatsuwaza Hatsudou!.",
-      "intro": "Nunchaku Commando is a small studio making board games and digital games. We care about both: the time spent dealing cards around a table, and the ease of opening a browser to play someone anywhere in the world.",
+      "desc": "Nunchaku Commando is an indie game studio from Japan and the maker of SIGNATURE STRIKE!, a free-to-play online card game for 2–5 players.",
+      "intro": "Nunchaku Commando is a small indie studio from Japan making board games and digital games. We love gathering around a table to deal the cards, and we love opening a browser to find an opponent on the other side of the world.",
       "historyTitle": "Our story",
       "history": [
-        ["Aug 2025", "The crowdfunding campaign for Hissatsuwaza Hatsudou! ended at ¥217,000 against a ¥200,000 goal (108%)."],
-        ["Aug 2025", "Announced our booth at Game Market 2025 Autumn."],
-        ["Oct 2025", "Launched our official website and blog."],
-        ["Dec 2026", "Released the digital edition (browser game) of Hissatsuwaza Hatsudou! as a beta, with vs CPU, online play and five languages. Moved the official site to nunchaku-commando.com."]
+        [
+          "Aug 2025",
+          "The Japanese crowdfunding campaign for our first card game, the tabletop version of SIGNATURE STRIKE!, reached 108% of its goal."
+        ],
+        [
+          "Oct 2025",
+          "Launched our official website and blog."
+        ],
+        [
+          "Dec 2026",
+          "Released the browser version of SIGNATURE STRIKE! in open beta, with CPU matches, online play and multiple languages."
+        ]
       ],
       "worksTitle": "Games",
-      "works": "<a href=\"{{link:game/hissatsuwaza-en}}\">Hissatsuwaza Hatsudou!</a> — a 2–5 player card game where you build your field from attributes and categories and unleash your finishing move before anyone else. The tabletop edition is on sale on BOOTH; the digital edition is free to play in your browser.",
-      "teamTitle": "Members",
-      "team": "Centered on Pondaikon, who designs and produces our games, we bring together ideas, photography and plenty of cheering. <a href=\"{{link:page/team-en}}\">Meet the team →</a>",
+      "works": "<a href=\"{{link:game/hissatsuwaza-en}}\">SIGNATURE STRIKE!</a> is a free-to-play online card game for 2–5 players. Combine elements and card types, and unleash your signature strike before anyone else.",
+      "teamTitle": "Team",
+      "team": "Led by Pondaikon, who designs and produces our games, we each bring what we do best: ideas, photography and plenty of cheering. <a href=\"{{link:page/team-en}}\">Meet the team →</a>",
       "opTitle": "Operator",
-      "op": "This site and the digital edition of Hissatsuwaza Hatsudou! are operated by Creative Kazoku (sole proprietorship). See the <a href=\"{{link:page/operator}}\">operator information</a> (Japanese)."
+      "op": "This site and SIGNATURE STRIKE! are operated by Creative Kazoku, a sole proprietorship in Japan. See <a href=\"{{link:page/operator-en}}\">Operator information</a> for details."
     },
     "team": {
       "title": "Team",
-      "desc": "Members of Nunchaku Commando.",
-      "lead": "We bring what we’re good at, and make fun things together."
+      "desc": "Meet the members of Nunchaku Commando.",
+      "lead": "Everyone brings what they do best, and together we make things that are fun."
     },
     "contact": {
       "title": "Contact",
-      "desc": "How to contact Nunchaku Commando (form, email, X).",
-      "intro": "For questions about our games, bug reports, press, events or collaborations, please reach us through any of the following.",
+      "desc": "Contact Nunchaku Commando by form, email or X.",
+      "intro": "Questions about our games, bug reports, press inquiries, events or collaborations: reach us any of these ways.",
       "formTitle": "Contact form",
-      "form": "We use Google Forms.",
+      "form": "Send us a message through Google Forms.",
       "formButton": "Open the form",
       "mailTitle": "Email",
-      "billingTitle": "Supporter membership and payments (digital edition)",
-      "billing": "Please contact the operator, Creative Kazoku, at <a href=\"mailto:info@creative-kazoku.jp\">info@creative-kazoku.jp</a>. For orders and shipping of the tabletop edition, please contact us via the <a href=\"https://booth.pm/ja/items/7626059\" target=\"_blank\" rel=\"noreferrer noopener\">BOOTH product page</a>.",
-      "note": "Depending on the inquiry, a reply may take some time or we may be unable to answer."
+      "billingTitle": "Supporter membership and payments",
+      "billing": "For anything about the SIGNATURE STRIKE! supporter membership or payments, email the operator, Creative Kazoku, at <a href=\"mailto:info@creative-kazoku.jp\">info@creative-kazoku.jp</a>.",
+      "note": "Replies may take some time, and there are some inquiries we may not be able to answer."
+    },
+    "operator": {
+      "title": "Operator information",
+      "desc": "Operator information for the official Nunchaku Commando website.",
+      "rows": [
+        [
+          "Website",
+          "Nunchaku Commando Official Site"
+        ],
+        [
+          "URL",
+          "https://nunchaku-commando.com/"
+        ],
+        [
+          "Studio",
+          "Nunchaku Commando"
+        ],
+        [
+          "Main title",
+          "SIGNATURE STRIKE! (game design & production: Pondaikon)"
+        ],
+        [
+          "Operator",
+          "Creative Kazoku (sole proprietorship, Japan)"
+        ],
+        [
+          "Contact",
+          "See the <a href=\"{{link:page/contact-en}}\">Contact</a> page."
+        ]
+      ],
+      "relatedTitle": "Related pages",
+      "related": [
+        "Privacy policy (this site)",
+        "Legal notice under Japan’s Act on Specified Commercial Transactions (SIGNATURE STRIKE!)",
+        "Terms of Service (SIGNATURE STRIKE!)"
+      ]
     }
+  },
+  "members": {
+    "pondaikon": [
+      "Pondaikon",
+      "Producer & jack-of-all-trades",
+      "Web, board games, design, photography, video: the type who wants to try making everything. Designer and producer of SIGNATURE STRIKE!."
+    ],
+    "chigurus": [
+      "Chigurus",
+      "Idea man",
+      "Brings wide-ranging knowledge that makes every project richer and deeper. Also a great talker."
+    ],
+    "ochayunomi": [
+      "Ochayunomi",
+      "Photographer",
+      "Stays close to each person’s story and captures it all in sharp focus. Popular with all ages."
+    ],
+    "inori": [
+      "Inori",
+      "Supporter",
+      "Keeps things lively."
+    ]
+  },
+  "posts": {
+    "guide": {
+      "title": "How to play SIGNATURE STRIKE! in five minutes",
+      "excerpt": "The three kinds of cards, how a turn works, and how to win.",
+      "intro": "In SIGNATURE STRIKE!, you line up cards on your field and score by meeting the conditions of the Signature Strikes hidden in front of you. The first player to 10 points wins.",
+      "cardsTitle": "Three kinds of cards",
+      "cards": [
+        [
+          "Item cards",
+          "Each has an element (Fire, Water, Wind, Light or Dark) and a category (Blade, Magic or Spirit). Place them on your field to build toward a Signature Strike."
+        ],
+        [
+          "Spell cards",
+          "Use these to cut in on rivals or shake up the table. Spells you use stay on your field. They have no element or category."
+        ],
+        [
+          "Signature Strike cards",
+          "You get three at the start of each round and keep them secret. Meet the conditions on one to unleash it and score the points shown."
+        ]
+      ],
+      "turnTitle": "How a turn works",
+      "turn": [
+        [
+          "Draw",
+          "Draw until you have five cards in hand."
+        ],
+        [
+          "Swap (optional)",
+          "Discard any number of cards and draw the same number."
+        ],
+        [
+          "Play a card",
+          "Place one card from your hand on your field."
+        ],
+        [
+          "Strike!",
+          "If you meet the conditions of a Signature Strike, declare it to score. If not, end your turn."
+        ]
+      ],
+      "spellTitle": "Spell checks",
+      "spell": [
+        "Whenever someone discards a card or places one on the field, the other players each get one chance to cast a spell, starting to that player’s left. If a spell is cast, a new spell check begins for that spell, and the previous one does not resume.",
+        "Players with no usable spell are skipped automatically. Online, you can turn Auto Pass off to bluff that you might have one."
+      ],
+      "endTitle": "How rounds and games end",
+      "end": [
+        "The round ends as soon as someone unleashes a Signature Strike. Only one player can score each round.",
+        "If the deck runs out, the round ends in a draw at the end of that turn and nobody scores.",
+        "Signature Strikes you have scored stay with you. All other cards are shuffled back and dealt again.",
+        "The first player to 10 points wins. For five players we recommend playing to 7 points, or the highest score after three rounds."
+      ],
+      "firstTitle": "Start with a CPU match",
+      "first": "The game shows how close you are to each Signature Strike, so you can learn as you play. We suggest starting with the Easy CPU, or with the in-game tutorial."
+    },
+    "beta": {
+      "title": "SIGNATURE STRIKE! is now playable in your browser (beta)",
+      "excerpt": "Our free-to-play card game is in open beta. Play online or against the CPU with no download.",
+      "intro": "SIGNATURE STRIKE!, our card game for 2–5 players, is now in open beta as a browser game. We are improving it with feedback from everyone who plays.",
+      "listTitle": "What you can play",
+      "list": [
+        "CPU matches for 2–5 players, with three difficulty levels",
+        "Online play: Random, Ranked and Private matches, plus spectating",
+        "Levels, stats, achievements, titles, cosmetics and rankings (Google sign-in required to save your progress)"
+      ],
+      "note": "It is free to play and there is nothing to download. We recommend a PC browser; phones and tablets are also supported.",
+      "cta": "Play in your browser →"
+    }
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "desc": "Privacy policy of the official Nunchaku Commando website: analytics, advertising, cookies and contact.",
+    "note": "This is a translation for reference. If it differs from the Japanese version, the Japanese version takes precedence. <a href=\"{{link:page/privacy-policy}}\">Read the Japanese version</a>",
+    "sections": [
+      [
+        "",
+        [
+          "Nunchaku Commando (operated by Creative Kazoku; “we”) handles the information of visitors to our official website, https://nunchaku-commando.com/ (the “Site”), as follows. For the browser game SIGNATURE STRIKE!, see the <a href=\"{GAME}\">game’s privacy policy</a>."
+        ]
+      ],
+      [
+        "1. Information we collect",
+        [
+          "<strong>Inquiries</strong>: the name, contact details and message you send through our form (Google Forms), by email or on X. We use them only to reply and to handle your inquiry.",
+          "<strong>Access information</strong>: pages viewed, referrer, browser and device type, IP address and so on. Our server and delivery network (Cloudflare) record these automatically.",
+          "<strong>Identifiers such as cookies</strong>: external services may use these for analytics (see 2 below) and advertising."
+        ]
+      ],
+      [
+        "2. Analytics",
+        [
+          "The Site uses Google Analytics, provided by Google LLC. To improve the Site and the game, we measure pages viewed, where visitors come from, device and browser type, approximate region, and actions on the Site (viewing game pages, clicking links to play or to our shop, playing videos and how far they are watched, and switching languages). This uses a cookie (_ga) and does not identify you. We do not send personal information such as names or email addresses, and we do not use advertising cookies or Google signals.",
+          "The browser game SIGNATURE STRIKE! (hissatsuwaza.nunchaku-commando.com) uses the same Google Analytics property, so a visit that moves from the Site to the game is measured continuously.",
+          "<strong>Consent and opting out</strong>: if you visit from the EEA, the UK or Switzerland, we measure only if you agree in the prompt shown on screen. In other regions, you can stop measurement at any time from “Cookie settings” at the bottom of the page. Your choice is stored for one year in the cookie “nc_consent”, shared by the Site and the game. You can also disable cookies in your browser or use the <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noreferrer noopener\">Google Analytics opt-out add-on</a>. See also <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noreferrer noopener\">how Google uses information from sites that use its services</a>."
+        ]
+      ],
+      [
+        "3. Advertising",
+        [
+          "The Site may use Google AdSense, a third-party advertising service. Third-party vendors, including Google, use cookies to serve ads based on your past visits to this and other websites. Google’s advertising cookies enable it and its partners to serve ads based on those visits.",
+          "You can turn off personalized ads in <a href=\"https://adssettings.google.com/\" target=\"_blank\" rel=\"noreferrer noopener\">Google’s Ads Settings</a>, and opt out of third-party vendors’ cookies at <a href=\"https://www.aboutads.info/\" target=\"_blank\" rel=\"noreferrer noopener\">www.aboutads.info</a>."
+        ]
+      ],
+      [
+        "4. External services",
+        [
+          "We use Cloudflare, Inc. for delivery and security, Google Forms for inquiries, and YouTube embeds for videos (not loaded until you press play). Each service handles information under its own privacy policy."
+        ]
+      ],
+      [
+        "5. Disclosure to third parties",
+        [
+          "Except where required by law, we do not provide personal information to third parties without your consent."
+        ]
+      ],
+      [
+        "6. Disclaimer",
+        [
+          "We try to keep the information on the Site accurate but do not guarantee its accuracy or safety. We are not responsible for the content of external websites we link to."
+        ]
+      ],
+      [
+        "7. Changes and contact",
+        [
+          "We may revise this policy when necessary and will announce changes on this page. Please use the <a href=\"{CONTACT}\">Contact</a> page for inquiries.",
+          "Established: December 13, 2026 / Revised: December 15, 2026"
+        ]
+      ]
+    ]
   }
 }

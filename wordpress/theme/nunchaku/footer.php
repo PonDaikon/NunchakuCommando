@@ -21,7 +21,7 @@ $nc_games = get_posts( array( 'post_type' => 'game', 'posts_per_page' => 6, 'ord
 					<li><a href="<?php echo esc_url( get_permalink( $g ) ); ?>"><?php echo esc_html( get_the_title( $g ) ); ?></a></li>
 					<?php $play = (string) get_post_meta( $g->ID, 'nc_play_url', true ); ?>
 					<?php if ( $play ) : ?>
-						<li><a href="<?php echo esc_url( $play ); ?>" target="_blank" rel="noopener"><?php echo esc_html( nc_t( '無料でプレイ' ) ); ?> ↗</a></li>
+						<li><a href="<?php echo esc_url( nc_game_play_url( $play ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( nc_t( '無料でプレイ' ) ); ?> ↗</a></li>
 					<?php endif; ?>
 				<?php endforeach; ?>
 				<li><a href="<?php echo esc_url( get_post_type_archive_link( 'game' ) ); ?>"><?php nc_e( '作品一覧' ); ?></a></li>

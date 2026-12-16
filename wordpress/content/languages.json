@@ -1,0 +1,8 @@
+{
+  "_note": "draft = まだ公開しない言語（ゲーム本番が対応したら外して sync）。gameLegalLocalized = ゲーム本番に /legal/<言語>/ があるか（本番の版を上げたら true にして build-translations → sync）。docs/LOCALIZATION.md",
+  "mediaDir": "i18n",
+  "draft": [
+    "th"
+  ],
+  "gameLegalLocalized": false
+}

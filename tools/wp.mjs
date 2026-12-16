@@ -11,6 +11,10 @@
 // 使い方:
 //   node tools/wp.mjs check                 … 接続と権限の確認
 //   node tools/wp.mjs sync [--only posts]   … wordpress/content/ の内容を反映（スラッグで照合して作成・更新。削除はしない）
+//     --langs en,ko  … その言語のページだけを書き換える（ほかの言語は紐付けのために ID を調べるだけ）。日本語の記事の更新日を変えたくないとき
+//     --match 文字列 … ファイル名にその文字を含むものだけを書き換える
+//     --preview      … 下書きの言語（content/languages.json の draft）も公開で書く（手元の WordPress だけ）
+//     公開していない言語（draft）は下書きで書く。サイトに無い言語は飛ばす
 //   node tools/wp.mjs languages             … Polylang の言語を作る（初回だけ）
 import fs from 'node:fs';
 import dns from 'node:dns';
@@ -80,7 +84,11 @@ function readDir(dir) {
 }
 
 // ---------------------------------------------------------------- 同期
-export async function sync(api, { only } = {}) {
+export async function sync(api, { only, langs, match, preview } = {}) {
+  const draft = preview ? [] : JSON.parse(fs.readFileSync(path.join(CONTENT, 'languages.json'), 'utf8')).draft;
+  if (preview && !/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(api.base)) throw new Error('--preview は手元の WordPress だけで使えます');
+  const site = await api.get('/nc/v1/languages').then((r) => r.languages).catch(() => ['ja', 'en', 'ko', 'zh-hans', 'zh-hant']); // テーマ 1.4 以前は一覧が無い
+  const write = (it) => (!langs || langs.includes(it.lang || 'ja')) && (!match || path.basename(it.file).includes(match));
   const log = (...a) => console.log(...a);
   const mediaCache = new Map();
 
@@ -144,6 +152,18 @@ export async function sync(api, { only } = {}) {
       if (!t) { t = await api.post('/wp/v2/categories', { name: c.name, slug: c.slug, description: c.description || '' }); log('カテゴリーを追加', c.slug); }
       else await api.post(`/wp/v2/categories/${t.id}`, { name: c.name, description: c.description || '' });
       cats[c.slug] = t.id;
+      // カテゴリーの訳（スラッグは <slug>-<言語>）
+      const map = { ja: t.id };
+      for (const [L, [name, description]] of Object.entries(c.i18n || {})) {
+        if (!site.includes(L)) continue;
+        const slug = `${c.slug}-${L}`;
+        let tt = (await api.get(`/wp/v2/categories?slug=${slug}&lang=${L}&_fields=id,slug`).catch(() => []))[0];
+        const b = { name, description, nc_lang: L };
+        tt = tt ? await api.post(`/wp/v2/categories/${tt.id}`, b) : await api.post('/wp/v2/categories', { ...b, slug });
+        cats[slug] = tt.id;
+        map[L] = tt.id;
+      }
+      if (Object.keys(map).length > 1) await api.post(`/wp/v2/categories/${t.id}`, { nc_lang: 'ja', nc_translations: map });
     }
   }
 
@@ -152,10 +172,11 @@ export async function sync(api, { only } = {}) {
     const q = `/wp/v2/${rest}?slug=${encodeURIComponent(item.slug)}&status=publish,draft,private,future&_fields=id,slug,nc_lang${lang !== 'ja' ? `&lang=${lang}` : ''}`;
     const list = await api.get(q).catch(() => []);
     const existing = list.find((x) => !x.nc_lang || x.nc_lang === lang) || null;
+    if (!write(item)) return existing; // 書き換えない（紐付けのための ID だけ）
     const body = {
       title: item.title,
       slug: item.slug,
-      status: item.status || 'publish',
+      status: item.status || (draft.includes(lang) ? 'draft' : 'publish'),
       content: await expand(item.content),
       ...(item.excerpt !== undefined ? { excerpt: await expand(item.excerpt) } : {}),
       ...(item.date ? { date: item.date } : {}),
@@ -172,22 +193,22 @@ export async function sync(api, { only } = {}) {
   }
   async function linkTranslations(rest, items, saved) {
     const groups = {};
-    items.forEach((it, i) => { if (it.translationOf || it.lang === 'ja' || !it.lang) { const key = it.translationOf || it.slug; (groups[key] ||= {})[it.lang || 'ja'] = saved[i].id; } });
+    items.forEach((it, i) => { if (saved[i] && (it.translationOf || it.lang === 'ja' || !it.lang)) { const key = it.translationOf || it.slug; (groups[key] ||= {})[it.lang || 'ja'] = saved[i].id; } });
     for (const map of Object.values(groups)) {
-      if (Object.keys(map).length < 2) continue;
-      await api.post(`/wp/v2/${rest}/${map.ja || Object.values(map)[0]}`, { nc_translations: map });
+      if (Object.keys(map).length < 2 || !items.some((it) => write(it) && (it.translationOf || it.slug) && Object.values(map).includes(saved[items.indexOf(it)]?.id))) continue;
+      await api.post(`/wp/v2/${rest}/${Object.entries(map).find(([L]) => L !== 'ja')?.[1]}`, { nc_translations: map }); // 日本語の投稿の更新日は変えない
     }
   }
 
   for (const [dir, rest] of [['games', 'game'], ['members', 'member'], ['pages', 'pages'], ['posts', 'posts']]) {
     if (only && only !== dir) continue;
-    const items = readDir(dir);
+    const items = readDir(dir).filter((it) => site.includes(it.lang || 'ja'));
     // 日本語を先に（翻訳の紐付けのため）
     items.sort((a, b) => (a.lang && a.lang !== 'ja' ? 1 : 0) - (b.lang && b.lang !== 'ja' ? 1 : 0));
     const saved = [];
     for (const it of items) {
       const extra = {};
-      if (rest === 'posts') extra.categories = (it.categories || []).map((s) => cats[s]).filter(Boolean);
+      if (rest === 'posts') extra.categories = (it.categories || []).map((s) => (it.lang && cats[`${s}-${it.lang}`]) || cats[s]).filter(Boolean);
       if (it.parent) extra.parent = (await api.get(`/wp/v2/pages?slug=${it.parent}&_fields=id`))[0]?.id ?? 0;
       saved.push(await upsert(rest, it, extra));
     }
@@ -196,7 +217,7 @@ export async function sync(api, { only } = {}) {
 
   // サイトの設定（トップページ・投稿ページなど）。"page:slug" は固定ページの ID に置き換える
   const sf = path.join(CONTENT, 'settings.json');
-  if ((!only || only === 'settings') && fs.existsSync(sf)) {
+  if ((only === 'settings' || (!only && !langs && !match)) && fs.existsSync(sf)) {
     const conf = JSON.parse(fs.readFileSync(sf, 'utf8'));
     const body = {};
     for (const [k, v] of Object.entries(conf)) {
@@ -218,7 +239,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } else if (cmd === 'languages') {
     console.log(await api.post('/nc/v1/setup-languages', {}));
   } else if (cmd === 'sync') {
-    await sync(api, { only: opt('only') });
+    await sync(api, { only: opt('only'), langs: opt('langs')?.split(','), match: opt('match'), preview: rest.includes('--preview') });
   } else {
     console.error('使い方: node tools/wp.mjs check | languages | sync [--only games|members|pages|posts|categories]');
     process.exit(1);

@@ -5,7 +5,10 @@
  * - 記事・固定ページ・作品の翻訳は、無料プラグイン Polylang で言語ごとに別のページとして作り、互いに紐付ける。
  *   （Polylang が無いときは日本語だけで動く）
  * - テーマ内の決まった文言（ボタン・見出しなど）は inc/strings.php の辞書で訳す。nc_t( '日本語' ) で呼ぶ。
- * - 言語のスラッグ: ja / en / ko / zh-hans / zh-hant（Polylang の「言語」で同じスラッグにする）
+ * - 言語のスラッグ: ja / en / ko / zh-hans / zh-hant / th（Polylang の「言語」で同じスラッグにする）
+ * - 公開しているのは、トップページの訳（固定ページ home）が「公開」の言語だけ（nc_live_langs）。
+ *   下書きの間は、切り替えの一覧・hreflang・サイトマップに出さない。
+ * - ゲームへのリンクには、見ているページの言語を ?lang= で付ける（nc_game_play_url）。
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,6 +23,7 @@ function nc_languages(): array {
 		'ko'      => array( 'label' => '한국어', 'short' => 'KO', 'locale' => 'ko', 'og' => 'ko_KR' ),
 		'zh-hans' => array( 'label' => '简体中文', 'short' => '简', 'locale' => 'zh-Hans', 'og' => 'zh_CN' ),
 		'zh-hant' => array( 'label' => '繁體中文', 'short' => '繁', 'locale' => 'zh-Hant', 'og' => 'zh_TW' ),
+		'th'      => array( 'label' => 'ภาษาไทย', 'short' => 'TH', 'locale' => 'th', 'og' => 'th_TH' ),
 	);
 }
 
@@ -32,6 +36,62 @@ function nc_lang(): string {
 		}
 	}
 	return 'ja';
+}
+
+/** 公開している言語（トップページの訳が「公開」になっている言語。日本語はいつも公開） */
+function nc_live_langs(): array {
+	static $live = null;
+	if ( null !== $live ) {
+		return $live;
+	}
+	$live  = array( 'ja' );
+	$front = (int) get_option( 'page_on_front' );
+	if ( ! $front || ! function_exists( 'pll_get_post_translations' ) ) {
+		return $live;
+	}
+	foreach ( pll_get_post_translations( $front ) as $slug => $id ) {
+		if ( 'ja' !== $slug && 'publish' === get_post_status( $id ) ) {
+			$live[] = $slug;
+		}
+	}
+	return $live;
+}
+
+/**
+ * ゲーム（hissatsuwaza.nunchaku-commando.com）の URL に、今のページの言語を付ける。
+ * すでに lang があるとき・法務ページなど下の階層のページは変えない。utm_* や ref などの値はそのまま残る。
+ */
+function nc_game_play_url( string $url ): string {
+	$p = wp_parse_url( $url );
+	if ( ! $p || 'hissatsuwaza.nunchaku-commando.com' !== ( $p['host'] ?? '' ) || ! in_array( $p['path'] ?? '/', array( '', '/' ), true ) ) {
+		return $url;
+	}
+	parse_str( $p['query'] ?? '', $q );
+	if ( ! empty( $q['lang'] ) ) {
+		return $url;
+	}
+	$codes = array( 'ja' => 'ja', 'en' => 'en', 'ko' => 'ko', 'zh-hans' => 'zh-Hans', 'zh-hant' => 'zh-Hant', 'th' => 'th' );
+	return add_query_arg( 'lang', $codes[ nc_lang() ] ?? 'ja', $url );
+}
+
+/** 本文の中のゲームへのリンクにも言語を付ける */
+add_filter( 'the_content', function ( $html ) {
+	return preg_replace_callback(
+		'~href="(https://hissatsuwaza\.nunchaku-commando\.com[^"]*)"~',
+		fn( $m ) => 'href="' . esc_url( nc_game_play_url( html_entity_decode( $m[1], ENT_QUOTES, 'UTF-8' ) ) ) . '"',
+		$html
+	);
+}, 20 );
+
+/** アナログ版の購入リンクは日本語のページだけに出す */
+function nc_buy_url( int $id ): string {
+	return 'ja' === nc_lang() ? (string) get_post_meta( $id, 'nc_buy_url', true ) : '';
+}
+
+/** 作品（ID）の、今の言語版の ID（訳が無ければそのまま） */
+function nc_local_id( int $id ): int {
+	$t = function_exists( 'pll_get_post' ) ? (int) pll_get_post( $id ) : 0;
+	return $t && 'publish' === get_post_status( $t ) ? $t : $id;
 }
 
 /** テーマの文言を現在の言語で返す（辞書に無ければ日本語のまま） */
@@ -64,7 +124,7 @@ function nc_page_url( string $slug ): string {
 		$id = $page->ID;
 		if ( function_exists( 'pll_get_post' ) ) {
 			$t  = pll_get_post( $id );
-			$id = $t ? $t : $id;
+			$id = $t && 'publish' === get_post_status( $t ) ? $t : $id;
 		}
 		return get_permalink( $id );
 	}
@@ -108,9 +168,13 @@ function nc_language_switcher( string $class = 'lang-switch', bool $short = fals
 		return;
 	}
 	$langs = nc_languages();
+	$live  = nc_live_langs();
 	echo '<ul class="' . esc_attr( $class ) . '">';
 	foreach ( $items as $it ) {
 		$slug  = $it['slug'];
+		if ( ! in_array( $slug, $live, true ) && ! $it['current_lang'] ) {
+			continue; // まだ公開していない言語
+		}
 		$label = $short ? ( $langs[ $slug ]['short'] ?? $slug ) : ( $langs[ $slug ]['label'] ?? $it['name'] );
 		$title = $langs[ $slug ]['label'] ?? $it['name'];
 		$attrs = $it['current_lang'] ? ' aria-current="true"' : '';
@@ -160,8 +224,23 @@ add_action( 'wp', function () {
 	add_filter( 'option_blogdescription', fn( $v ) => nc_t( (string) $v ), 99 );
 } );
 
-/** hreflang に x-default（日本語版）を加える（Polylang の無料版は出さないため） */
+/**
+ * hreflang: 中国語は地域（zh-CN / zh-TW）でなく文字（zh-Hans / zh-Hant）で示す・公開していない言語は出さない・
+ * x-default（日本語版）を加える（Polylang の無料版は出さないため）
+ */
 add_filter( 'pll_rel_hreflang_attributes', function ( $hreflangs ) {
+	if ( is_array( $hreflangs ) ) {
+		$live = nc_live_langs();
+		$out  = array();
+		foreach ( $hreflangs as $code => $url ) {
+			$slug = array( 'zh-CN' => 'zh-hans', 'zh' => 'zh-hans', 'zh-TW' => 'zh-hant' )[ $code ] ?? strtolower( 'x-default' === $code ? 'ja' : $code );
+			$slug = isset( nc_languages()[ $slug ] ) ? $slug : strtolower( substr( $code, 0, 2 ) );
+			if ( in_array( $slug, $live, true ) ) {
+				$out[ in_array( $slug, array( 'zh-hans', 'zh-hant' ), true ) ? nc_languages()[ $slug ]['locale'] : $code ] = $url;
+			}
+		}
+		$hreflangs = $out;
+	}
 	if ( is_array( $hreflangs ) && ! isset( $hreflangs['x-default'] ) && isset( $hreflangs['ja'] ) ) {
 		$hreflangs['x-default'] = $hreflangs['ja'];
 	}

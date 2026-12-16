@@ -14,7 +14,8 @@ while ( have_posts() ) :
 	$m         = fn( $k ) => (string) get_post_meta( $gid, $k, true );
 	$play      = $m( 'nc_play_url' );
 	$play_lbl  = $m( 'nc_play_label' ) ?: nc_t( 'ブラウザで無料プレイ' );
-	$buy       = $m( 'nc_buy_url' );
+	$buy       = nc_buy_url( $gid ); // 日本語のページだけ
+	$howto     = 'ja' !== nc_lang() && $play && str_contains( (string) get_post_field( 'post_content', $gid ), 'id="how-to-play"' );
 	$buy_lbl   = $m( 'nc_buy_label' ) ?: nc_t( '購入する' );
 	$logo      = (int) get_post_meta( $gid, 'nc_logo', true );
 	$mobile    = (int) get_post_meta( $gid, 'nc_hero_mobile', true );
@@ -63,6 +64,7 @@ while ( have_posts() ) :
 				<div class="game-hero__actions">
 					<?php echo nc_button( $play, $play_lbl, 'accent' ); // phpcs:ignore ?>
 					<?php echo nc_button( $buy, $buy_lbl, 'ghost' ); // phpcs:ignore ?>
+					<?php echo $howto ? nc_button( '#how-to-play', nc_t( '遊び方' ), 'ghost', false ) : ''; // phpcs:ignore ?>
 				</div>
 				<?php if ( $m( 'nc_price_label' ) && $play ) : ?>
 					<p class="game-hero__note"><?php echo esc_html( $m( 'nc_price_label' ) . ' ・ ' . nc_t( 'ダウンロード不要' ) . ' ・ ' . nc_t( 'アカウント登録なしで遊べます' ) ); ?></p>
@@ -114,7 +116,7 @@ while ( have_posts() ) :
 		</section>
 
 		<?php
-		$nc_rel = nc_posts_with_fallback(
+		$nc_rel = get_posts(
 			array(
 				'posts_per_page' => 3,
 				'meta_key'       => 'nc_related_game',

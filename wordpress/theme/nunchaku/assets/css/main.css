@@ -1214,3 +1214,31 @@ body:not(.has-hero) .brand__mark { filter: invert(1); }
 	.nc-feature--video .wp-block-media-text__media { width: 100%; }
 	.nc-sound { right: 8px; bottom: 8px; padding: 6px 10px 6px 8px; font-size: 11px; }
 }
+
+/* ---------------------------------------------------------------- 言語ごとの調整 */
+/* 各言語の書体（日本語の書体で中国語・韓国語の字形が混ざらないように） */
+:lang(ko) { --sans: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif; --serif: 'Noto Serif KR', 'Nanum Myeongjo', 'Batang', serif; }
+:lang(zh-Hans) { --sans: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif; --serif: 'Songti SC', 'Noto Serif SC', 'SimSun', serif; }
+:lang(zh-Hant) { --sans: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; --serif: 'Songti TC', 'Noto Serif TC', 'PMingLiU', serif; }
+:lang(en) { --serif: Georgia, 'Times New Roman', serif; }
+:lang(en) :is(.hero__catch, .closing__copy, .site-footer__copy, .nc-statement) { letter-spacing: 0.02em; }
+:lang(en) .hero__catch, :lang(ko) .hero__catch { max-width: 22em; letter-spacing: 0.04em; }
+/* タイ語: 声調記号・母音が上下に付くので、行の高さを広げ、字間は空けない（合字が崩れる） */
+:lang(th) { --sans: 'Noto Sans Thai', 'Sukhumvit Set', 'Leelawadee UI', 'Leelawadee', Tahoma, system-ui, sans-serif; --serif: 'Noto Sans Thai', 'Sukhumvit Set', 'Leelawadee UI', 'Leelawadee', Tahoma, sans-serif; }
+:lang(th) body { letter-spacing: 0; word-break: normal; line-break: auto; }
+:lang(th) body :is(h1, h2, h3, h4, p, li, a, dt, dd, th, td, figcaption, span, strong, button) { letter-spacing: 0; }
+:lang(th) :is(h1, h2, h3, h4, .game-hero__title, .section-head__title, .page-head__title, .game-tile__title, .post-tile__title, .guides__title, .guides__name, .studio__statement, .nc-statement, .closing__copy, .site-footer__copy, .member__name, .game-facts__title) { line-height: 1.6; word-break: normal; overflow-wrap: break-word; }
+:lang(th) .hero__catch { max-width: 22em; line-height: 1.8; word-break: normal; }
+:is(:lang(en), :lang(th), :lang(ko)) .studio__line { word-break: normal; overflow-wrap: break-word; }
+:lang(ko) .studio__line { word-break: keep-all; }
+:lang(th) :is(.eyebrow, .nc-kicker, .hero__note, .game-hero__note, .game-hero__tagline, .hero__tagline, .link-more, .btn) { letter-spacing: 0 !important; }
+:lang(th) :is(.game-tile__meta, .game-tile__states li, .game-tile__excerpt, .link-more, .hero__note, .game-hero__note, .post-row__cat, .guides__cat, .post-tile__meta, .member__role, .filter a, figcaption, .nc-note, .nc-tag) { font-size: 14px !important; line-height: 1.7; }
+:lang(th) .game-tile__title { font-size: clamp(24px, 2.3vw, 36px); }
+/* 横書きの言語: PC では一文を左上に置く（右上だとカードの絵に重なって読めない） */
+@media (min-width: 761px) {
+	:is(:lang(en), :lang(ko), :lang(th)) .hero__catch { left: var(--gutter); right: auto; text-align: left; }
+}
+/* 固定ヘッダーの分だけ手前で止める（「遊び方」ボタン） */
+#how-to-play { scroll-margin-top: calc(var(--header-h) + 16px); }
+.ja-more { padding: 0 var(--gutter) var(--space-s); }
+.news .ja-more { padding: var(--space-s) 0 0; }

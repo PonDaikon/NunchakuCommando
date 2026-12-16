@@ -11,6 +11,7 @@
 2. `node tools/wp.mjs check` → `node tools/wp.mjs sync [--only posts]`。スラッグで照合して作成・更新する（削除はしない。消すときは管理画面でゴミ箱へ）。
 3. ゲームを更新したとき: `node tools/game-update.mjs <版>` で CHANGELOG から下書きを作り、読み直して整えてから sync。
 4. 訳: `wordpress/content/i18n/<lang>.json` を直して `node tools/build-translations.mjs` → sync。
+   外国語のページの決まり・公開していない言語・新しい言語の足し方は docs/LOCALIZATION.md。`sync --langs en,ko,…` でその言語だけを書き換える。
 
 `.env.local` の例（値は管理画面で作る）:
 ```
@@ -22,6 +23,9 @@ WP_APP_PASSWORD=（ユーザー → プロフィール → アプリケーショ
 ## 2. テーマの更新
 - `wordpress/theme/nunchaku/style.css` の Version を上げ、フォルダを zip にして 管理画面 → 外観 → テーマ → 新規追加 → アップロード（同じ名前は「上書き」）。
 - zip の作り方（PowerShell）: `Compress-Archive -Path wordpress/theme/nunchaku -DestinationPath nunchaku.zip -Force`（zip はコミットしない）。
+
+### バックアップ（本番の内容を大きく変える前に必ず）
+`$env:WP_RESOLVE_IP='85.131.213.131'; node tools/backup.mjs` — 記事・固定ページ・作品・メンバー・カテゴリー・メディアの一覧・設定を REST で読み、`%USERPROFILE%\.nunchaku-commando\backup\<日時>\` に JSON で保存する（読み取りだけ。リポジトリには入れない）。戻すときは、その JSON の `content.raw`・`meta`・`status` を REST で書き戻す。テーマは前の版のコミットから zip を作り直してアップロードする。
 
 ## 3. 手元での確認
 - `npm run wp:local` → http://127.0.0.1:9400 （WordPress Playground。データは起動ごとに作り直し）。

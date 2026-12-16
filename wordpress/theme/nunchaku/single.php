@@ -7,7 +7,7 @@ while ( have_posts() ) :
 	the_post();
 	$pid  = get_the_ID();
 	$cat  = nc_primary_category( $pid );
-	$game = (int) get_post_meta( $pid, 'nc_related_game', true );
+	$game = nc_local_id( (int) get_post_meta( $pid, 'nc_related_game', true ) );
 	$auth = nc_post_author( $pid );
 	?>
 	<article class="article">
@@ -40,7 +40,6 @@ while ( have_posts() ) :
 		<?php if ( $game && 'publish' === get_post_status( $game ) ) : ?>
 			<?php
 			$play = (string) get_post_meta( $game, 'nc_play_url', true );
-			$buy  = (string) get_post_meta( $game, 'nc_buy_url', true );
 			?>
 			<aside class="article-game" data-ga-game="<?php echo esc_attr( nc_ga_game_key( $game ) ); ?>" style="<?php echo esc_attr( nc_game_style( $game ) ); ?>">
 				<div class="article-game__media"><?php echo nc_thumb( $game, 'nc-card' ); // phpcs:ignore ?></div>
