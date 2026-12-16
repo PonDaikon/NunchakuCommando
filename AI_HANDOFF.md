@@ -19,6 +19,8 @@
 | `tools/compose-nobiruneko.mjs` | のび〜るねこの広報画像を Unity の撮影結果から合成 |
 | `wordpress/local/` | 手元の確認用 WordPress Playground（`npm run wp:local` → http://127.0.0.1:9400 ） |
 | `docs/DESIGN.md` / `docs/OPERATIONS.md` | デザイン方針 / 運用・公開・切り替え・切り戻しの手順 |
+| `docs/LOCALIZATION.md` | **多言語の決まり**（正式タイトル・購入導線は日本語だけ・タイ語の公開手順・言語を足すときの作業） |
+| `tools/i18n-media.mjs` / `tools/check-i18n.mjs` / `tools/backup.mjs` | 言語別のロゴ・画面・共有画像を作る / 多言語ページの検査と撮影 / 本番の内容のバックアップ |
 | `docs/ANALYTICS.md` | **アクセス解析（GA4）・Cookie の同意・Search Console** の設定と実装（ゲームと共通のプロパティ） |
 | `docs/EDITORIAL.md` | **記事の編集方針**（開発日誌は原作者の視点で書く。AI の作業報告や CHANGELOG の文章化にしない）。記事を書く前に必ず読む |
 
@@ -39,7 +41,9 @@
 - 公開後の確認（2026-12-15）: 公開URLで PC（1440）・スマホ（360/390/430）を撮影、全ページ画像の読み込みOK・横はみ出しなし、5言語表示OK、動画 4 本が Chrome で再生されること・Cloudflare 経由で mp4 の範囲リクエスト（206）が通ることを確認。
 - 管理者ユーザー名は creative.kazoku。アプリケーションパスワード「claude-sync」は `.env.local` にだけ保存。
 ### 手元とGitHubにあるが、本番には未反映
-- なし（2026-12-16 時点で本番とリポジトリは一致。本番の WordPress 上で直接変えた内容はない）。
+- **多言語化の改善とテーマ 1.5.0（2026-12-16。手元の WordPress で確認済み・本番は未反映）**: 正式タイトル・新しい英語ロゴ・言語別の実画面と共有画像・外国語のアナログ版購入導線の削除・紹介文の書き直し・`?lang=` の引き継ぎ・hreflang／canonical・タイ語（下書き）。本番の内容のバックアップは `%USERPROFILE%\.nunchaku-commando\backup\20261216-1803`。
+  - 反映の順番: ① `sync --only games|pages|members --langs en,ko,zh-hans,zh-hant`（各2回） ② 原作者が管理画面からテーマ 1.5.0 の zip をアップロード ③ `node tools/wp.mjs languages` → 全体の sync（2回。タイ語は下書き）。**記事の翻訳は②の後**（1.4.2 のままだと日本語の作品カードが出る）。
+  - タイ語の公開は、ゲーム本番がタイ語に対応してから（docs/LOCALIZATION.md）。
 - 反映方法: テーマは zip（`tar.exe -a -c -f nunchaku.zip nunchaku` を `wordpress/theme` で）を管理画面からアップロード（ログインは原作者。Chrome は `--host-resolver-rules` で Xserver に直接）、内容は PowerShell で `$env:WP_RESOLVE_IP='85.131.213.131'; node tools/wp.mjs sync`（新しい画像のリンクを解決するため 2 回）。
 - 公開後の確認（2026-12-15・1.3.0）: PC（1440）・スマホ（390）・動きを減らす設定で、最初の読み込みで mp4 を 1 本も取りに行かないこと、画面に入った動画だけ読み込んで再生・外れたら停止、音のボタン、5 言語の動画とポスターがすべて 200、実機の Chrome で再生されることを確認。
 ### 本番の問題・確認事項
