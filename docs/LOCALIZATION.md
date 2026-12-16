@@ -29,13 +29,25 @@
 | `wordpress/content/games-src/hissatsuwaza-features.json` / `nobiruneko.json` | 「特徴」・のび〜るねこの文章 |
 | `wordpress/content/languages.json` | `draft`（まだ公開しない言語）・`gameLegalLocalized`（ゲーム本番に各言語の法務ページがあるか）・`mediaDir` |
 | `wordpress/content/categories.json` | カテゴリー名の訳（`i18n`） |
-| `wordpress/content/media/i18n/<言語>/` | ロゴ・実際のゲーム画面・共有用の画像。`tools/i18n-media.mjs` で作る |
+| `wordpress/content/media/i18n2/<言語>/` | ロゴ・実際のゲーム画面。`tools/i18n-media.mjs` で作る。撮り直したら `languages.json` の `mediaDir` を次の番号に（同じ名前の画像は差し替わらない） |
+| `wordpress/content/game-assets.json`・`media/game/<言語>/` | ゲームから取り込んだカード画像・メインビジュアル・共有画像（**自動。手で直さない**） |
 | `wordpress/theme/nunchaku/inc/strings.php` / `strings-th.php` | テーマの文言 |
 | `tools/build-translations.mjs` | 上の文章から `content/{games,pages,members,posts}/*.<言語>.html` を書き出す（**書き出されたファイルは直接直さない**） |
 
 反映: `node tools/build-translations.mjs` → 手元で確認 → `node tools/wp.mjs sync --langs en,ko,zh-hans,zh-hant`（2回。日本語の記事の更新日を変えない）。
 
-## 公開していない言語（今はタイ語）
+## カード画像・メインビジュアルの同期（正本はゲーム）
+カードの絵・訳を直すのは**ゲームだけ**（Hissatsuwaza の `npm run cards`）。このサイトでは作らず、公開中のゲームから取り込む。
+```
+node tools/sync-game-assets.mjs --check      # 変わったカードがあるか（ゲームの素材一覧のハッシュで比べる）
+$env:WP_RESOLVE_IP='85.131.213.131'; node tools/sync-game-assets.mjs --publish   # 取り込み → 合成 → ページ作成 → WordPress へ
+```
+- 一括で変わるもの（5言語）: 作品ページの「カード」の8枚、メインビジュアル（PC 横長・スマホ縦長）、SNS の共有画像。日本語はカードの8枚だけ（メインビジュアルは原本のまま）。
+- メインビジュアルは `tools/kv-cards.mjs` が、原本の背景・光・影・角度を残してカードの面だけを置き換える（位置は `kv-cards.json`）。AI は使わない。原本の絵を変えたら位置も測り直す。
+- 名前に中身のハッシュが入るので、古い画像がキャッシュに残らない。各ページは自分の言語の画像だけを読む。
+- **ゲームを本番に出すたびに `--check`** を行う（Hissatsuwaza の DEPLOY.md S-4）。実行後は内容を見てコミットする。前の画像はメディアに残る（消すときは管理画面で）。
+
+## 公開していない言語（今は無し。タイ語は 2026-12-16 に公開）
 `languages.json` の `draft` にある言語は下書きで書き込まれ、言語の切り替え・hreflang に出ない（テーマは、トップページの訳が「公開」の言語だけを出す）。
 
 **タイ語を公開する手順**（ゲーム本番がタイ語に対応したら）:
@@ -50,6 +62,6 @@
 4. `languages.json` の `draft` に入れて反映 → `node tools/wp.mjs languages`（Polylang に言語を足す）→ sync → 確認 → 公開。
 
 ## 残っていること
-- キービジュアルとカード一覧の画像は日本語のカード（ゲームの各言語カード画像の量産の承認待ち）。
+- 「豪華な呪文発動演出」の紹介文は用意済み（`games-src/hissatsuwaza-spellfx.json`）。ゲーム本番に公開したら `languages.json` の `gameSpellFx` を `true` にして `node tools/build-translations.mjs` → sync。
 - 「特徴」の 03（反響する詠唱）・05（報酬）の映像は日本語版（注記つき）。
 - 訳はネイティブの確認を受けていない。

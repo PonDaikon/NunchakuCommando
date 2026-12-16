@@ -1,0 +1,153 @@
+{
+ "_note": "tools/sync-game-assets.mjs が書き出す（手で直さない）",
+ "source": {
+  "ja": {
+   "SK10": "c53270ac77e0c44b",
+   "SK24": "2b6e7ffe16e63687",
+   "SK14": "06d5cfda25b8afb5",
+   "SP1": "a621b67b39f0a889",
+   "SP7": "0e8dacce84659af4",
+   "ITM1": "6add0d3d30129c1b",
+   "ITM6": "221f17dbdd689ee2",
+   "ITM15": "014bb580790297dc",
+   "SK28": "c7d613e35bd02734",
+   "SP4": "f7cf506a9e058745"
+  },
+  "en": {
+   "SK10": "4c3ff010a264b0e7",
+   "SK24": "085c4361e81db1a6",
+   "SK14": "19908bd5ecb14402",
+   "SP1": "0d84c3783cef81d3",
+   "SP7": "9497dfc506af0d8f",
+   "ITM1": "3c47d7a49c7b04d5",
+   "ITM6": "b747f36c738a7663",
+   "ITM15": "25af50bfddbfdeed",
+   "SK28": "94189cadb9f818a6",
+   "SP4": "5b652ad643eade49"
+  },
+  "ko": {
+   "SK10": "1fdb138ea32e8900",
+   "SK24": "2386bd83715ae73a",
+   "SK14": "6ab0d43c520e2a20",
+   "SP1": "275bad17fdcf2327",
+   "SP7": "5d4a03d219084f2b",
+   "ITM1": "c3f013371f44d917",
+   "ITM6": "d006f6fe33808e52",
+   "ITM15": "9d40508a26a751d8",
+   "SK28": "44d8640417e18506",
+   "SP4": "0eaaa71c631d7415"
+  },
+  "zh-hans": {
+   "SK10": "ba5e5b7f0c2a6d71",
+   "SK24": "19b8357e412af994",
+   "SK14": "0d2b6b3702710a02",
+   "SP1": "d49312a98a5e1aa6",
+   "SP7": "ac46c57f5bac1664",
+   "ITM1": "167749302635de04",
+   "ITM6": "85f57df05c79d5c9",
+   "ITM15": "facea7bb8a9985c9",
+   "SK28": "3f5e262dfc226a2a",
+   "SP4": "aa4cdec9ad0f77d0"
+  },
+  "zh-hant": {
+   "SK10": "302f2f4b1a0c92af",
+   "SK24": "c811c18ec0071999",
+   "SK14": "57949844e78946aa",
+   "SP1": "d6d403103c9f7c9b",
+   "SP7": "5284d057e895ba61",
+   "ITM1": "9bd09f42391a22b1",
+   "ITM6": "5dd88234ce51d45c",
+   "ITM15": "99266a858119983b",
+   "SK28": "beaa68beac2ca961",
+   "SP4": "ec9248a05f6b2590"
+  },
+  "th": {
+   "SK10": "06d902d607255231",
+   "SK24": "f1bccc4c36547c41",
+   "SK14": "ac345c1bb6289a72",
+   "SP1": "6a7b11bc584fd552",
+   "SP7": "e4841fb05cc8088c",
+   "ITM1": "40347d6c0bc0ffb1",
+   "ITM6": "f585d09b684711d2",
+   "ITM15": "ba189b15cfd8a8f5",
+   "SK28": "9b916f4c9a463f50",
+   "SP4": "f242b3d7f674a8b3"
+  }
+ },
+ "kvVersion": 1,
+ "ja": {
+  "SK10": "cards/SK10.webp",
+  "SK24": "cards/SK24.webp",
+  "SK14": "cards/SK14.webp",
+  "SP1": "cards/SP1.webp",
+  "SP7": "cards/SP7.webp",
+  "ITM1": "cards/ITM1.webp",
+  "ITM6": "cards/ITM6.webp",
+  "ITM15": "cards/ITM15.webp"
+ },
+ "en": {
+  "SK10": "game/en/sk10-4c3ff010.webp",
+  "SK24": "game/en/sk24-085c4361.webp",
+  "SK14": "game/en/sk14-19908bd5.webp",
+  "SP1": "game/en/sp1-0d84c378.webp",
+  "SP7": "game/en/sp7-9497dfc5.webp",
+  "ITM1": "game/en/itm1-3c47d7a4.webp",
+  "ITM6": "game/en/itm6-b747f36c.webp",
+  "ITM15": "game/en/itm15-25af50bf.webp",
+  "kv-wide": "game/en/kv-wide-86dab573.webp",
+  "kv-tall": "game/en/kv-tall-cd64a140.webp",
+  "og": "game/en/og-e3661e98.jpg"
+ },
+ "ko": {
+  "SK10": "game/ko/sk10-1fdb138e.webp",
+  "SK24": "game/ko/sk24-2386bd83.webp",
+  "SK14": "game/ko/sk14-6ab0d43c.webp",
+  "SP1": "game/ko/sp1-275bad17.webp",
+  "SP7": "game/ko/sp7-5d4a03d2.webp",
+  "ITM1": "game/ko/itm1-c3f01337.webp",
+  "ITM6": "game/ko/itm6-d006f6fe.webp",
+  "ITM15": "game/ko/itm15-9d40508a.webp",
+  "kv-wide": "game/ko/kv-wide-a853a877.webp",
+  "kv-tall": "game/ko/kv-tall-db059ee3.webp",
+  "og": "game/ko/og-c814c133.jpg"
+ },
+ "zh-hans": {
+  "SK10": "game/zh-hans/sk10-ba5e5b7f.webp",
+  "SK24": "game/zh-hans/sk24-19b8357e.webp",
+  "SK14": "game/zh-hans/sk14-0d2b6b37.webp",
+  "SP1": "game/zh-hans/sp1-d49312a9.webp",
+  "SP7": "game/zh-hans/sp7-ac46c57f.webp",
+  "ITM1": "game/zh-hans/itm1-16774930.webp",
+  "ITM6": "game/zh-hans/itm6-85f57df0.webp",
+  "ITM15": "game/zh-hans/itm15-facea7bb.webp",
+  "kv-wide": "game/zh-hans/kv-wide-14e33044.webp",
+  "kv-tall": "game/zh-hans/kv-tall-63ffc559.webp",
+  "og": "game/zh-hans/og-98903413.jpg"
+ },
+ "zh-hant": {
+  "SK10": "game/zh-hant/sk10-302f2f4b.webp",
+  "SK24": "game/zh-hant/sk24-c811c18e.webp",
+  "SK14": "game/zh-hant/sk14-57949844.webp",
+  "SP1": "game/zh-hant/sp1-d6d40310.webp",
+  "SP7": "game/zh-hant/sp7-5284d057.webp",
+  "ITM1": "game/zh-hant/itm1-9bd09f42.webp",
+  "ITM6": "game/zh-hant/itm6-5dd88234.webp",
+  "ITM15": "game/zh-hant/itm15-99266a85.webp",
+  "kv-wide": "game/zh-hant/kv-wide-4cc1e50c.webp",
+  "kv-tall": "game/zh-hant/kv-tall-a08dcb72.webp",
+  "og": "game/zh-hant/og-cc941077.jpg"
+ },
+ "th": {
+  "SK10": "game/th/sk10-06d902d6.webp",
+  "SK24": "game/th/sk24-f1bccc4c.webp",
+  "SK14": "game/th/sk14-ac345c1b.webp",
+  "SP1": "game/th/sp1-6a7b11bc.webp",
+  "SP7": "game/th/sp7-e4841fb0.webp",
+  "ITM1": "game/th/itm1-40347d6c.webp",
+  "ITM6": "game/th/itm6-f585d09b.webp",
+  "ITM15": "game/th/itm15-ba189b15.webp",
+  "kv-wide": "game/th/kv-wide-90eff787.webp",
+  "kv-tall": "game/th/kv-tall-babb40b7.webp",
+  "og": "game/th/og-936f1945.jpg"
+ }
+}

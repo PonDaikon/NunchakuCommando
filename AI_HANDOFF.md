@@ -10,6 +10,7 @@
 | `wordpress/content/` | 記事・固定ページ・作品・メンバー（HTML＋先頭の `<!--meta {...} -->`）、画像（`media/`）、カテゴリー、設定、訳文（`i18n/`） |
 | `tools/wp.mjs` | WordPress REST API で `wordpress/content/` を反映（スラッグで照合して作成・更新。削除はしない） |
 | `tools/build-translations.mjs` | `i18n/<lang>.json` から作品ページ・主な固定ページの各言語版を生成 |
+| `tools/sync-game-assets.mjs` / `tools/kv-cards.mjs` | ゲームの最新のカード画像を取り込み、言語別のメインビジュアル・カード紹介・共有画像をまとめて作り直す |
 | `tools/game-update.mjs` | 『必殺技発動！』の CHANGELOG からアップデート記事の下書きを作る |
 | `tools/shots.mjs` | PC・スマホの撮影（画面の高さごと。読み込めていない画像・横はみ出しも表示） |
 | `tools/shots-sp.mjs` | スマホ幅（360/390/430）の撮影。ファーストビュー＋ページ全体（PowerShell から） |
@@ -40,8 +41,10 @@
 - 必殺技発動！のキービジュアル・ファーストビュー・掲載画像は変更なし。Polylang 3.9.3・5言語・記事/固定ページ・ads.txt（Xserver の ads.txt設定）。
 - 公開後の確認（2026-12-15）: 公開URLで PC（1440）・スマホ（360/390/430）を撮影、全ページ画像の読み込みOK・横はみ出しなし、5言語表示OK、動画 4 本が Chrome で再生されること・Cloudflare 経由で mp4 の範囲リクエスト（206）が通ることを確認。
 - 管理者ユーザー名は creative.kazoku。アプリケーションパスワード「claude-sync」は `.env.local` にだけ保存。
+- **テーマ 1.5.0・タイ語の公開・言語別のカード（2026-12-16 公開・確認済み）**: 6言語。メインビジュアル（PC・スマホ）・カード紹介・共有画像・ゲーム画面が表示言語のものになった。カードの正本はゲームで、`tools/sync-game-assets.mjs` が一括で取り込む。公開URLで6言語×PC/スマホ幅の表示・画像・hreflang・横はみ出しを確認。作品ページの URL は `/<言語>/game/hissatsuwaza-<言語>/`。
 ### 手元とGitHubにあるが、本番には未反映
-- **多言語化の改善とテーマ 1.5.0（2026-12-16。手元の WordPress で確認済み・本番は未反映）**: 正式タイトル・新しい英語ロゴ・言語別の実画面と共有画像・外国語のアナログ版購入導線の削除・紹介文の書き直し・`?lang=` の引き継ぎ・hreflang／canonical・タイ語（下書き）。本番の内容のバックアップは `%USERPROFILE%\.nunchaku-commando\backup\20261216-1803`。
+- 「豪華な呪文発動演出」の紹介文（`gameSpellFx`。ゲーム本番への公開待ち）。
+- 【反映済み・記録】**多言語化の改善とテーマ 1.5.0（2026-12-16）**: 正式タイトル・新しい英語ロゴ・言語別の実画面と共有画像・外国語のアナログ版購入導線の削除・紹介文の書き直し・`?lang=` の引き継ぎ・hreflang／canonical・タイ語（下書き）。本番の内容のバックアップは `%USERPROFILE%\.nunchaku-commando\backup\20261216-1803`。
   - 反映の順番: ① `sync --only games|pages|members --langs en,ko,zh-hans,zh-hant`（各2回） ② 原作者が管理画面からテーマ 1.5.0 の zip をアップロード ③ `node tools/wp.mjs languages` → 全体の sync（2回。タイ語は下書き）。**記事の翻訳は②の後**（1.4.2 のままだと日本語の作品カードが出る）。
   - タイ語の公開は、ゲーム本番がタイ語に対応してから（docs/LOCALIZATION.md）。
 - 反映方法: テーマは zip（`tar.exe -a -c -f nunchaku.zip nunchaku` を `wordpress/theme` で）を管理画面からアップロード（ログインは原作者。Chrome は `--host-resolver-rules` で Xserver に直接）、内容は PowerShell で `$env:WP_RESOLVE_IP='85.131.213.131'; node tools/wp.mjs sync`（新しい画像のリンクを解決するため 2 回）。

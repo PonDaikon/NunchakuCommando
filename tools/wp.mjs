@@ -145,7 +145,7 @@ export async function sync(api, { only, langs, match, preview } = {}) {
 
   // カテゴリー
   const cats = {};
-  if (!only || only === 'categories' || only === 'posts') {
+  if (!only || /categories|posts/.test(only)) {
     const defs = JSON.parse(fs.readFileSync(path.join(CONTENT, 'categories.json'), 'utf8'));
     for (const c of defs) {
       let t = (await api.get(`/wp/v2/categories?slug=${c.slug}&_fields=id,slug`))[0];
@@ -201,7 +201,7 @@ export async function sync(api, { only, langs, match, preview } = {}) {
   }
 
   for (const [dir, rest] of [['games', 'game'], ['members', 'member'], ['pages', 'pages'], ['posts', 'posts']]) {
-    if (only && only !== dir) continue;
+    if (only && !only.split(',').includes(dir)) continue;
     const items = readDir(dir).filter((it) => site.includes(it.lang || 'ja'));
     // 日本語を先に（翻訳の紐付けのため）
     items.sort((a, b) => (a.lang && a.lang !== 'ja' ? 1 : 0) - (b.lang && b.lang !== 'ja' ? 1 : 0));

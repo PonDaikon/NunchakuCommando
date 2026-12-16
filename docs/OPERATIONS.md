@@ -10,6 +10,7 @@
    - 本文の `{{media:ファイル名}}` は `wordpress/content/media/` の画像（自動でアップロード）、`{{link:post/スラッグ}}` `{{link:page/スラッグ}}` `{{link:game/スラッグ}}` はそのページの URL に置き換わる。
 2. `node tools/wp.mjs check` → `node tools/wp.mjs sync [--only posts]`。スラッグで照合して作成・更新する（削除はしない。消すときは管理画面でゴミ箱へ）。
 3. ゲームを更新したとき: `node tools/game-update.mjs <版>` で CHANGELOG から下書きを作り、読み直して整えてから sync。
+   ゲームのカード画像が変わったら `node tools/sync-game-assets.mjs --check` → `--publish`（docs/LOCALIZATION.md）。
 4. 訳: `wordpress/content/i18n/<lang>.json` を直して `node tools/build-translations.mjs` → sync。
    外国語のページの決まり・公開していない言語・新しい言語の足し方は docs/LOCALIZATION.md。`sync --langs en,ko,…` でその言語だけを書き換える。
 

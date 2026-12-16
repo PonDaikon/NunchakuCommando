@@ -12,6 +12,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const C = path.join(ROOT, 'wordpress/content');
 /** 公開の設定: draft = まだ公開しない言語、gameLegalLocalized = ゲーム本番に各言語の法務ページがあるか */
+// カード・キービジュアル・共有画像の名前（tools/sync-game-assets.mjs がゲームから取り込む）
+const ART = JSON.parse(fs.readFileSync(path.join(C, 'game-assets.json'), 'utf8'));
+const SPELLFX = JSON.parse(fs.readFileSync(path.join(C, 'games-src/hissatsuwaza-spellfx.json'), 'utf8'));
 const CONF = JSON.parse(fs.readFileSync(path.join(C, 'languages.json'), 'utf8'));
 const GAME = 'https://hissatsuwaza.nunchaku-commando.com/';
 const GAME_LANG = { ja: 'ja', en: 'en', ko: 'ko', 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant', th: 'th' };
@@ -59,7 +62,8 @@ function hsFeatures(L) {
   const ja = path.join(C, 'games', 'hissatsuwaza.html');
   const src = fs.readFileSync(ja, 'utf8');
   const out = src.replace(/<!-- nc:features -->[\s\S]*?<!-- \/nc:features -->/, () => `<!-- nc:features -->\n${hsFeatures('ja').join('\n\n')}\n<!-- /nc:features -->`);
-  if (out !== src) fs.writeFileSync(ja, out);
+  const out2 = out.replace(/<!-- nc:spellfx -->[\s\S]*?<!-- \/nc:spellfx -->/, () => `<!-- nc:spellfx -->\n${CONF.gameSpellFx ? row(...SPELLFX.ja) + '\n' : ''}<!-- /nc:spellfx -->`);
+  if (out2 !== src) fs.writeFileSync(ja, out2);
 }
 
 function gamePage(L, t) {
@@ -69,10 +73,10 @@ function gamePage(L, t) {
     gallery('nc-shots', ['board', 'title', 'result'].map((k, i) => img(`${CONF.mediaDir}/${L}/${k}.webp`, g.shots[i], g.shots[i]))),
     ...hsFeatures(L),
     group('nc-block', [p('CARDS', 'nc-kicker'), h(g.cardsTitle), p(g.cards),
-      gallery('nc-cards', ['SK10', 'SK24', 'SK14', 'SP1', 'SP7', 'ITM1', 'ITM6', 'ITM15'].map((id, i) => img(`cards/${id}.webp`, g.cardCaps[i], g.cardCaps[i]))), p(g.cardNote, 'nc-note')]),
+      gallery('nc-cards', ['SK10', 'SK24', 'SK14', 'SP1', 'SP7', 'ITM1', 'ITM6', 'ITM15'].map((id, i) => img(ART[L][id], g.cardCaps[i], g.cardCaps[i]))), ...(g.cardNote ? [p(g.cardNote, 'nc-note')] : [])]),
     group('nc-block', [p('HOW TO PLAY', 'nc-kicker'), hid(g.stepsTitle, 'how-to-play'), list(g.steps.map(([a, b]) => `<strong>${a}</strong>${b}`), 'nc-steps', true)]),
     group('nc-block nc-index', [p('MODES', 'nc-kicker'), h(g.modesTitle), ...g.modes.map(([a, b]) => row(a, b))]),
-    group('nc-block nc-index', [p('PROGRESSION', 'nc-kicker'), h(g.progTitle), ...g.prog.map(([a, b], i) => row(a, b, i === g.prog.length - 1 ? g.progTag : null))]),
+    group('nc-block nc-index', [p('PROGRESSION', 'nc-kicker'), h(g.progTitle), ...g.prog.map(([a, b], i) => row(a, b, i === g.prog.length - 1 ? g.progTag : null)), ...(CONF.gameSpellFx ? [row(...SPELLFX[L])] : [])]),
     group('nc-block', [p('LANGUAGES', 'nc-kicker'), p(gameLangs(L).map((x) => `<span>${x}</span>`).join(''), 'nc-langs'), p(g.langs)]),
     p(g.statement, 'nc-statement'),
     p(g.f2p),
@@ -80,10 +84,10 @@ function gamePage(L, t) {
   ];
   const m = {
     slug: `hissatsuwaza-${L}`, lang: L, translationOf: 'hissatsuwaza', title: g.title, menu_order: 1,
-    featured: 'hissatsuwaza-kv-wide.webp', excerpt: g.excerpt,
+    featured: ART[L]['kv-wide'], excerpt: g.excerpt,
     meta: {
       nc_tagline: g.tagline, nc_label: 'NOW PLAYING', nc_genre: g.genre, nc_kind: 'digital', nc_digital_status: 'beta', nc_analog_status: '', nc_seo_description: g.seo,
-      nc_color: '#f2b024', nc_bg: '#0d0b14', nc_logo: `media:${CONF.mediaDir}/${L}/logo.webp`, nc_hero_mobile: 'media:hissatsuwaza-kv-tall.webp', nc_og_image: `media:${CONF.mediaDir}/${L}/og.jpg`,
+      nc_color: '#f2b024', nc_bg: '#0d0b14', nc_logo: `media:${CONF.mediaDir}/${L}/logo.webp`, nc_hero_mobile: `media:${ART[L]['kv-tall']}`, nc_og_image: `media:${ART[L].og}`,
       nc_loop_video: '', nc_loop_poster: 0, // 日本語版の映像なので外国語のページでは流さない（キービジュアルだけ）
       nc_pv_url: '', nc_play_url: playUrl(L),
       nc_play_label: g.playLabel, nc_buy_url: '', nc_buy_label: '', nc_price_label: g.price,
@@ -98,16 +102,16 @@ function pages(L, t) {
   const P = t.pages;
   const w = (slug, order, title, metaExtra, body) => fs.writeFileSync(path.join(C, 'pages', `${String(order).padStart(2, '0')}-${slug}.${L}.html`),
     meta({ slug: `${slug}-${L}`, lang: L, translationOf: slug, title, menu_order: order, ...metaExtra }) + body.join('\n\n') + '\n');
-  w('home', 0, P.home, { meta: { nc_seo_description: P.homeDesc, nc_og_image: `media:${CONF.mediaDir}/${L}/og.jpg` } }, []);
-  w('about', 1, P.about.title, { featured: 'studio-og.jpg', meta: { nc_og_image: `media:${CONF.mediaDir}/${L}/og.jpg`, nc_eyebrow: 'ABOUT US', nc_seo_description: P.about.desc } }, [
+  w('home', 0, P.home, { meta: { nc_seo_description: P.homeDesc, nc_og_image: `media:${ART[L].og}` } }, []);
+  w('about', 1, P.about.title, { featured: 'studio-og.jpg', meta: { nc_og_image: `media:${ART[L].og}`, nc_eyebrow: 'ABOUT US', nc_seo_description: P.about.desc } }, [
     p(t.catch, 'nc-statement'), p(P.about.intro), h(P.about.historyTitle),
     `<!-- wp:table -->\n<figure class="wp-block-table"><table><tbody>${P.about.history.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></figure>\n<!-- /wp:table -->`,
     h(P.about.worksTitle), p(P.about.works), h(P.about.teamTitle), p(P.about.team), h(P.about.opTitle), p(P.about.op),
   ]);
-  w('team', 2, P.team.title, { meta: { nc_og_image: `media:${CONF.mediaDir}/${L}/og.jpg`, nc_eyebrow: 'TEAM', nc_seo_description: P.team.desc } }, [p(P.team.lead)]);
-  w('news', 3, P.news, { meta: { nc_eyebrow: 'NEWS', nc_seo_description: P.newsDesc, nc_og_image: `media:${CONF.mediaDir}/${L}/og.jpg` } }, []);
-  w('blog', 4, P.blog, { meta: { nc_eyebrow: 'BLOG', nc_seo_description: P.blogNote, nc_og_image: `media:${CONF.mediaDir}/${L}/og.jpg` } }, [p(P.blogNote)]);
-  w('contact', 5, P.contact.title, { meta: { nc_og_image: `media:${CONF.mediaDir}/${L}/og.jpg`, nc_eyebrow: 'CONTACT', nc_seo_description: P.contact.desc } }, [
+  w('team', 2, P.team.title, { meta: { nc_og_image: `media:${ART[L].og}`, nc_eyebrow: 'TEAM', nc_seo_description: P.team.desc } }, [p(P.team.lead)]);
+  w('news', 3, P.news, { meta: { nc_eyebrow: 'NEWS', nc_seo_description: P.newsDesc, nc_og_image: `media:${ART[L].og}` } }, []);
+  w('blog', 4, P.blog, { meta: { nc_eyebrow: 'BLOG', nc_seo_description: P.blogNote, nc_og_image: `media:${ART[L].og}` } }, [p(P.blogNote)]);
+  w('contact', 5, P.contact.title, { meta: { nc_og_image: `media:${ART[L].og}`, nc_eyebrow: 'CONTACT', nc_seo_description: P.contact.desc } }, [
     p(P.contact.intro), h(P.contact.formTitle), p(P.contact.form),
     `<!-- wp:buttons -->\n<div class="wp-block-buttons"><!-- wp:button -->\n<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://docs.google.com/forms/d/e/1FAIpQLScThoeQUnzuR9xTudSJF424t-OvWLq1HFkv8IJWnQvqvHyUFQ/viewform" target="_blank" rel="noreferrer noopener">${P.contact.formButton} ↗</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->`,
     h(P.contact.mailTitle), p('<a href="mailto:NunchakuCommando@gmail.com">NunchakuCommando@gmail.com</a>'),
@@ -144,7 +148,7 @@ function posts(L, t) {
   const ul = (items, ordered) => `<!-- wp:list${ordered ? ' {"ordered":true}' : ''} -->\n<${ordered ? 'ol' : 'ul'} class="wp-block-list">${items.map((i) => `<!-- wp:list-item -->\n<li>${html(i)}</li>\n<!-- /wp:list-item -->`).join('\n')}</${ordered ? 'ol' : 'ul'}>\n<!-- /wp:list -->`;
   const pair = ([a, b]) => `<strong>${a}</strong>: ${b}`;
   const w = (file, m, body) => fs.writeFileSync(path.join(C, 'posts', `${file}.${L}.html`), meta({ lang: L, ...m }) + body.join('\n\n') + '\n');
-  const common = { nc_related_game: 'game:hissatsuwaza', nc_og_image: `media:${CONF.mediaDir}/${L}/og.jpg` };
+  const common = { nc_related_game: 'game:hissatsuwaza', nc_og_image: `media:${ART[L].og}` };
   w('guide-how-to-play', { slug: `how-to-play-hissatsuwaza-${L}`, translationOf: 'how-to-play-hissatsuwaza', title: G.title, date: '2026-12-13T15:00:00', categories: ['beginner'], featured: `${CONF.mediaDir}/${L}/spell-check.webp`, excerpt: G.excerpt, meta: common }, [
     p(G.intro), h(G.cardsTitle), ul(G.cards.map(pair)), h(G.turnTitle), ul(G.turn.map(pair), true),
     h(G.spellTitle), ...G.spell.map((x) => p(x)), img(`${CONF.mediaDir}/${L}/board.webp`, t.game.shots[0], t.game.shots[0]),
